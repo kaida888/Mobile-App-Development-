@@ -59,8 +59,8 @@ data class ShoppingItem(
 data class Expense(
     @DocumentId val id: String = "",
     val paidBy: String = "",
-    val amount: Double = 0.0,
-    val splitBetween: List<String> = emptyList(),
+    val amount: Double = 0.0,                       // The total amount
+    val shares: Map<String, Double> = emptyMap(),   // The amount for each person (user ID -> amount)
     val date: Timestamp? = null,
     val note: String = ""
 )
