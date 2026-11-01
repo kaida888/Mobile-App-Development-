@@ -1,6 +1,6 @@
 package com.example.jnckitchen.data
 
-import com.example.household1006.util.InviteCodeGenerator
+import com.example.jnckitchen.util.InviteCodeGenerator
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
@@ -17,10 +17,10 @@ class HouseholdRepository(
     private val households = db.collection("households")
 
     /** Create a household. The creator becomes the first member and gets a fresh invite code. */
-    suspend fun createHousehold(name: String): Household {
+    suspend fun createHousehold(name: String): HouseholdId {
         val uid = auth.currentUser?.uid ?: error("Not signed in")
         val ref = households.document()
-        val household = Household(
+        val household = HouseholdId(
             name = name.trim(),
             inviteCode = uniqueInviteCode(),
             memberIds = listOf(uid)
@@ -31,7 +31,7 @@ class HouseholdRepository(
     }
 
     /** Join with a code. Throws IllegalArgumentException if no household has that code. */
-    suspend fun joinHousehold(code: String): Household {
+    suspend fun joinHousehold(code: String): HouseholdId {
         val uid = auth.currentUser?.uid ?: error("Not signed in")
         val snap = households
             .whereEqualTo("inviteCode", code.trim().uppercase())
@@ -45,19 +45,19 @@ class HouseholdRepository(
         doc.reference.update("memberIds", FieldValue.arrayUnion(uid)).await()
         db.collection("users").document(uid).update("householdId", doc.id).await()
 
-        return doc.reference.get().await().toObject(Household::class.java)
+        return doc.reference.get().await().toObject(HouseholdId::class.java)
             ?: error("Household not found")
     }
 
     /** Live updates (e.g. when someone new joins). */
-    fun observeHousehold(householdId: String): Flow<Household?> = callbackFlow {
+    fun observeHousehold(householdId: String): Flow<HouseholdId?> = callbackFlow {
         val registration = households.document(householdId)
             .addSnapshotListener { snap, error ->
                 if (error != null) {
                     close(error)
                     return@addSnapshotListener
                 }
-                trySend(snap?.toObject(Household::class.java))
+                trySend(snap?.toObject(HouseholdId::class.java))
             }
         awaitClose { registration.remove() }
     }
