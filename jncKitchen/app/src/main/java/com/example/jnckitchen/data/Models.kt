@@ -10,7 +10,8 @@ data class User(
     @DocumentId val id: String = "",
     val name: String = "",
     val avatar: String = "",
-    val householdId: String = ""
+    val householdId: String = "",
+    val fcmToken: String = ""      // The phone's address for push notifications
 )
 
 data class HouseholdId(
