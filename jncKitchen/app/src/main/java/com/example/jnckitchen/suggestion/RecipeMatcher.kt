@@ -12,6 +12,7 @@ data class RecipeMatch(
     val notEnough: List<Ingredient>,     // The ingredients we have but too little
     val missing: List<Ingredient>,       // The ingredients that are not in the fridge
     val expiringSoonUsed: List<String>,  // The ingredients that expire in 3 days or less
+    val soonestExpiryDays: Int?,         // The days until the first used ingredient expires (null = nothing expires)
     val canCook: Boolean,                // This is true if nothing is missing or not enough
     val matchPercent: Int                // The match from 0 to 100 (only counts "have")
 )
@@ -42,15 +43,16 @@ object RecipeMatcher {
             .groupBy { normalizeName(it.name) }
 
         // This checks every recipe, hides the ones missing too much, then sorts them.
-        // The order is: can cook now -> uses food that expires soon -> higher match %
+        // The order is: can cook now -> uses the soonest expiring food -> higher match %
+        // (so inside the "can cook" group, the recipe that saves the food expiring first is on top)
         return recipes
             .filter { it.ingredients.isNotEmpty() }
-            .map { matchOne(it, fridge, soonLimit) }
+            .map { matchOne(it, fridge, soonLimit, nowMillis) }
             .filter { it.missing.size + it.notEnough.size <= MAX_MISSING }
             .filter { it.have.isNotEmpty() || it.notEnough.isNotEmpty() } // (it has to use at least one thing we have)
             .sortedWith(
                 compareByDescending<RecipeMatch> { it.canCook }
-                    .thenByDescending { it.expiringSoonUsed.isNotEmpty() }
+                    .thenBy(nullsLast()) { it.soonestExpiryDays }  // (fewer days first, recipes with no expiry go last)
                     .thenByDescending { it.matchPercent }
                     .thenBy { it.recipe.name.lowercase() }
             )
@@ -60,12 +62,14 @@ object RecipeMatcher {
     private fun matchOne(
         recipe: Recipe,
         fridge: Map<String, List<Item>>,
-        soonLimit: Long
+        soonLimit: Long,
+        nowMillis: Long
     ): RecipeMatch {
         val have = mutableListOf<Ingredient>()
         val notEnough = mutableListOf<Ingredient>()
         val missing = mutableListOf<Ingredient>()
         val expiringSoon = mutableListOf<String>()
+        var soonestExpiryMillis: Long? = null   // The earliest expiry date of the food this recipe uses
 
         for (ingredient in recipe.ingredients) {
             val inFridge = fridge[normalizeName(ingredient.name)]
@@ -76,6 +80,14 @@ object RecipeMatcher {
 
             if (inFridge.any { expiresBy(it, soonLimit) }) {
                 expiringSoon += ingredient.name
+            }
+
+            // This keeps the earliest expiry date we have seen so far.
+            for (item in inFridge) {
+                val expiry = item.expiryDate?.toDate()?.time ?: continue
+                if (soonestExpiryMillis == null || expiry < soonestExpiryMillis) {
+                    soonestExpiryMillis = expiry
+                }
             }
 
             // The amounts are changed to the same unit first (kg to g, l to ml).
@@ -99,6 +111,7 @@ object RecipeMatcher {
             notEnough = notEnough,
             missing = missing,
             expiringSoonUsed = expiringSoon,
+            soonestExpiryDays = soonestExpiryMillis?.let { ((it - nowMillis) / TimeUnit.DAYS.toMillis(1)).toInt() },
             canCook = notEnough.isEmpty() && missing.isEmpty(),
             matchPercent = have.size * 100 / recipe.ingredients.size
         )
