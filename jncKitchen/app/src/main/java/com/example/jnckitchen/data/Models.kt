@@ -48,8 +48,10 @@ data class CleaningDuty(
 //Shopping list
 data class ShoppingItem(
     @DocumentId val id: String = "",
+    val name: String = "",
     val checked: Boolean = false,
-    val addedBy: String = ""
+    val addedBy: String = "",
+    val shared: Boolean = true
 )
 
 //Spiltbill
