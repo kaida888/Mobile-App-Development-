@@ -42,7 +42,7 @@ data class CleaningDuty(
     @DocumentId val id: String = "",
     val assignedTo: String = "",
     val weekOf: String = "",
-    val doneL: Boolean = false
+    val done: Boolean = false
 )
 
 //Shopping list
