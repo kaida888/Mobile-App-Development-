@@ -2,7 +2,7 @@ package com.example.jnckitchen.data
 
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentId
-import com.google.firebase.firestore.ServerTimeStamp
+import com.google.firebase.firestore.ServerTimestamp
 
 //Firestore needs a no-argument constructor
 
@@ -33,7 +33,7 @@ data class Item(
     val expiryDate: Timestamp? = null,
     val addedBy: String = "",
     val sharedItem: Double = 0.0,
-    val owners: List<Owner> = emptyList()
+    val owners: List<Owner> = emptyList(),
     val totalQuantity: Double = 0.0
 )
 
@@ -42,7 +42,7 @@ data class CleaningDuty(
     @DocumentId val id: String = "",
     val assignedTo: String = "",
     val weekOf: String = "",
-    val doneL Boolean = false
+    val doneL: Boolean = false
 )
 
 //Shopping list
