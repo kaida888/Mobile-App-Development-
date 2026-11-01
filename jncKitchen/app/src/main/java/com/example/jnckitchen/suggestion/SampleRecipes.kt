@@ -7,11 +7,17 @@ import com.example.jnckitchen.data.Recipe
 // (the real recipes will be added in the Firebase console later)
 // The ingredient names are lowercase and singular so they match the fridge items.
 // The units are only g, ml, or pcs.
+// The cooking time is in minutes. (rough guess, can be changed later)
+// The difficulty is only "easy", "medium", or "hard" (lowercase).
+// The servings is how many people the recipe is for.
 object SampleRecipes {
 
     val all: List<Recipe> = listOf(
         Recipe(
             name = "Egg fried rice",
+            cookingMinutes = 15,
+            difficulty = "medium",
+            servings = 2,
             ingredients = listOf(
                 Ingredient("rice", 300.0, "g"),
                 Ingredient("egg", 2.0, "pcs"),
@@ -28,6 +34,9 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Cheese omelette",
+            cookingMinutes = 10,
+            difficulty = "easy",
+            servings = 1,
             ingredients = listOf(
                 Ingredient("egg", 3.0, "pcs"),
                 Ingredient("milk", 50.0, "ml"),
@@ -41,6 +50,9 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Tomato and egg stir-fry",
+            cookingMinutes = 15,
+            difficulty = "easy",
+            servings = 2,
             ingredients = listOf(
                 Ingredient("tomato", 2.0, "pcs"),
                 Ingredient("egg", 3.0, "pcs"),
@@ -54,6 +66,9 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Pancakes",
+            cookingMinutes = 20,
+            difficulty = "medium",
+            servings = 4,
             ingredients = listOf(
                 Ingredient("flour", 200.0, "g"),
                 Ingredient("milk", 300.0, "ml"),
@@ -68,6 +83,9 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Chicken curry",
+            cookingMinutes = 40,
+            difficulty = "medium",
+            servings = 4,
             ingredients = listOf(
                 Ingredient("chicken", 500.0, "g"),
                 Ingredient("potato", 2.0, "pcs"),
@@ -83,6 +101,9 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Tomato spaghetti",
+            cookingMinutes = 25,
+            difficulty = "easy",
+            servings = 2,
             ingredients = listOf(
                 Ingredient("pasta", 200.0, "g"),
                 Ingredient("tomato", 3.0, "pcs"),
@@ -97,6 +118,9 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Vegetable soup",
+            cookingMinutes = 30,
+            difficulty = "easy",
+            servings = 4,
             ingredients = listOf(
                 Ingredient("carrot", 2.0, "pcs"),
                 Ingredient("potato", 2.0, "pcs"),
@@ -111,6 +135,9 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Banana smoothie",
+            cookingMinutes = 5,
+            difficulty = "easy",
+            servings = 2,
             ingredients = listOf(
                 Ingredient("banana", 2.0, "pcs"),
                 Ingredient("milk", 300.0, "ml"),
