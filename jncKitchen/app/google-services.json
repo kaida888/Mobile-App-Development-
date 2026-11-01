@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "846402901144",
+    "project_id": "jnckitchen-mobiledev-app",
+    "storage_bucket": "jnckitchen-mobiledev-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:846402901144:android:1e52eaa09dbd8bb5a46ced",
+        "android_client_info": {
+          "package_name": "com.example.jnckitchen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOE1inznU84SAeqsuphxZOV37p2ymXC28"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
