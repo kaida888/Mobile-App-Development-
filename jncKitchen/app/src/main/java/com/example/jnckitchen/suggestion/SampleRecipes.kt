@@ -3,20 +3,20 @@ package com.example.jnckitchen.suggestion
 import com.example.jnckitchen.data.Ingredient
 import com.example.jnckitchen.data.Recipe
 
-// These are 8 starter recipes for testing the matcher.
+// These are 12 starter recipes for testing the matcher.
 // (the real recipes are in the Firebase console, added with seed-recipes.js)
 // Every recipe is for 1 serving. (the team decided this)
 // The ingredient names are lowercase and singular so they match the fridge items.
 // The units are only g, ml, or pcs. (0.5 pcs means half, like half an onion)
-// The cooking time is in minutes. (rough guess, can be changed later)
-// The difficulty is only "easy", "medium", or "hard" (lowercase).
+// The cooking time is in minutes, and the calories are for 1 serving (kcal).
+// (both are rough estimates, they can be changed later)
 object SampleRecipes {
 
     val all: List<Recipe> = listOf(
         Recipe(
             name = "Egg fried rice",
             cookingMinutes = 15,
-            difficulty = "medium",
+            calories = 650,
             servings = 1,
             ingredients = listOf(
                 Ingredient("rice", 150.0, "g"),
@@ -35,7 +35,7 @@ object SampleRecipes {
         Recipe(
             name = "Cheese omelette",
             cookingMinutes = 10,
-            difficulty = "easy",
+            calories = 250,
             servings = 1,
             ingredients = listOf(
                 Ingredient("egg", 2.0, "pcs"),
@@ -51,7 +51,7 @@ object SampleRecipes {
         Recipe(
             name = "Tomato and egg stir-fry",
             cookingMinutes = 15,
-            difficulty = "easy",
+            calories = 270,
             servings = 1,
             ingredients = listOf(
                 Ingredient("tomato", 1.0, "pcs"),
@@ -67,7 +67,7 @@ object SampleRecipes {
         Recipe(
             name = "Pancakes",
             cookingMinutes = 20,
-            difficulty = "medium",
+            calories = 390,
             servings = 1,
             ingredients = listOf(
                 Ingredient("flour", 50.0, "g"),
@@ -84,7 +84,7 @@ object SampleRecipes {
         Recipe(
             name = "Chicken curry",
             cookingMinutes = 40,
-            difficulty = "medium",
+            calories = 610,
             servings = 1,
             ingredients = listOf(
                 Ingredient("chicken", 150.0, "g"),
@@ -102,7 +102,7 @@ object SampleRecipes {
         Recipe(
             name = "Tomato spaghetti",
             cookingMinutes = 25,
-            difficulty = "easy",
+            calories = 520,
             servings = 1,
             ingredients = listOf(
                 Ingredient("pasta", 100.0, "g"),
@@ -119,7 +119,7 @@ object SampleRecipes {
         Recipe(
             name = "Vegetable soup",
             cookingMinutes = 30,
-            difficulty = "easy",
+            calories = 180,
             servings = 1,
             ingredients = listOf(
                 Ingredient("carrot", 1.0, "pcs"),
@@ -136,7 +136,7 @@ object SampleRecipes {
         Recipe(
             name = "Banana smoothie",
             cookingMinutes = 5,
-            difficulty = "easy",
+            calories = 240,
             servings = 1,
             ingredients = listOf(
                 Ingredient("banana", 1.0, "pcs"),
@@ -146,6 +146,97 @@ object SampleRecipes {
             steps = listOf(
                 "Put everything in a blender.",
                 "Blend until smooth."
+            )
+        ),
+        Recipe(
+            name = "Soto ayam",
+            cookingMinutes = 60,
+            calories = 450,
+            servings = 1,
+            ingredients = listOf(
+                Ingredient("chicken", 150.0, "g"),
+                Ingredient("bean sprout", 50.0, "g"),
+                Ingredient("egg", 1.0, "pcs"),
+                Ingredient("rice vermicelli", 30.0, "g"),
+                Ingredient("shallot", 3.0, "pcs"),
+                Ingredient("garlic", 2.0, "pcs"),
+                Ingredient("turmeric", 5.0, "g"),
+                Ingredient("lemongrass", 1.0, "pcs")
+            ),
+            steps = listOf(
+                "Boil the chicken and lemongrass in 500 ml of water for 30 minutes, then take the chicken out and shred it.",
+                "Blend the shallot, garlic and turmeric, then fry the paste until fragrant.",
+                "Add the paste to the broth and simmer for 10 minutes.",
+                "Boil the egg, and soak the vermicelli in hot water until soft.",
+                "Put the vermicelli, bean sprouts, chicken and egg in a bowl, then pour the hot broth on top."
+            )
+        ),
+        Recipe(
+            name = "Sushi",
+            cookingMinutes = 45,
+            calories = 550,
+            servings = 1,
+            ingredients = listOf(
+                Ingredient("rice", 100.0, "g"),
+                Ingredient("nori", 2.0, "pcs"),
+                Ingredient("salmon", 80.0, "g"),
+                Ingredient("cucumber", 0.5, "pcs"),
+                Ingredient("rice vinegar", 15.0, "ml"),
+                Ingredient("sugar", 5.0, "g"),
+                Ingredient("soy sauce", 15.0, "ml")
+            ),
+            steps = listOf(
+                "Cook the rice, then mix in the rice vinegar and sugar while it's warm and let it cool.",
+                "Cut the salmon and cucumber into long strips.",
+                "Put a nori sheet on a bamboo mat, spread rice on it, add the salmon and cucumber.",
+                "Roll it tightly, then cut it into pieces.",
+                "Serve with soy sauce."
+            )
+        ),
+        Recipe(
+            name = "Sapo tahu",
+            cookingMinutes = 30,
+            calories = 380,
+            servings = 1,
+            ingredients = listOf(
+                Ingredient("tofu", 200.0, "g"),
+                Ingredient("chicken", 80.0, "g"),
+                Ingredient("carrot", 0.5, "pcs"),
+                Ingredient("bok choy", 50.0, "g"),
+                Ingredient("mushroom", 30.0, "g"),
+                Ingredient("garlic", 2.0, "pcs"),
+                Ingredient("oyster sauce", 15.0, "ml"),
+                Ingredient("cornstarch", 5.0, "g")
+            ),
+            steps = listOf(
+                "Cut the tofu and fry it until golden.",
+                "Fry the garlic, add the chicken and cook until it turns white.",
+                "Add the carrot, mushroom, bok choy and 150 ml of water, cook for 5 minutes.",
+                "Add the oyster sauce and the tofu.",
+                "Thicken with the cornstarch mixed in a little water, then serve hot."
+            )
+        ),
+        Recipe(
+            name = "Rendang",
+            cookingMinutes = 180,
+            calories = 750,
+            servings = 1,
+            ingredients = listOf(
+                Ingredient("beef", 150.0, "g"),
+                Ingredient("coconut milk", 200.0, "ml"),
+                Ingredient("shallot", 4.0, "pcs"),
+                Ingredient("garlic", 3.0, "pcs"),
+                Ingredient("chili", 3.0, "pcs"),
+                Ingredient("ginger", 10.0, "g"),
+                Ingredient("galangal", 10.0, "g"),
+                Ingredient("lemongrass", 1.0, "pcs")
+            ),
+            steps = listOf(
+                "Blend the shallot, garlic, chili, ginger and galangal into a paste.",
+                "Fry the paste with the lemongrass until fragrant.",
+                "Add the beef and stir until it's coated.",
+                "Pour in the coconut milk and cook on low heat, stirring often.",
+                "Keep cooking for about 2.5 to 3 hours until the sauce is dry and dark brown."
             )
         )
     )
