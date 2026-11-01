@@ -131,4 +131,24 @@ class RecipeMatcherTest {
         )
         assertTrue(result[0].canCook)
     }
+
+    // This checks that inside the "can cook" group, the food that expires first comes first.
+    @Test
+    fun soonestExpiringFoodComesFirst() {
+        val result = suggest(
+            listOf(
+                item("milk", 500.0, "ml", expiresInDays = 1),
+                item("egg", 5.0, expiresInDays = 3),
+                item("rice", 500.0, "g")
+            ),
+            listOf(
+                recipe("Plain rice", ing("rice", 200.0, "g")),           // (nothing expires)
+                recipe("Boiled eggs", ing("egg", 2.0)),                  // (eggs expire in 3 days)
+                recipe("Warm milk", ing("milk", 200.0, "ml"))            // (milk expires in 1 day)
+            )
+        )
+        assertEquals(listOf("Warm milk", "Boiled eggs", "Plain rice"), result.map { it.recipe.name })
+        assertEquals(1, result[0].soonestExpiryDays)
+        assertEquals(null, result[2].soonestExpiryDays)
+    }
 }
