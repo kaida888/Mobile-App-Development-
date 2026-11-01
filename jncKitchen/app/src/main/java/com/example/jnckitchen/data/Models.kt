@@ -64,11 +64,22 @@ data class Expense(
     val note: String = ""
 )
 
+// One line of a recipe, e.g. 2 pcs egg or 300 g rice.
+// name: lowercase and singular ("egg", not "Eggs") so it matches fridge items.
+data class Ingredient(
+    val name: String = "",
+    val quantity: Double = 0.0,
+    val unit: String = ""
+)
+
 data class Recipe(
     @DocumentId val id: String = "",
     val name: String = "",
-    val ingredients: List<String> = emptyList(),
-    val steps: List<String> = emptyList()
+    val ingredients: List<Ingredient> = emptyList(),
+    val steps: List<String> = emptyList(),
+    val cookingMinutes: Int = 0,      // The cooking time in minutes (0 = not set yet)
+    val difficulty: String = "",      // This is only "easy", "medium", or "hard"
+    val servings: Int = 0             // The number of people the recipe is for
 )
 
 
