@@ -1,0 +1,74 @@
+package com.example.jnckitchen.data
+
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentId
+import com.google.firebase.firestore.ServerTimeStamp
+
+//Firestore needs a no-argument constructor
+
+data class User(
+    @DocumentId val id: String = "",
+    val name: String = "",
+    val avatar: String = "",
+    val householdId: String = ""
+)
+
+data class HouseholdId(
+    @DocumentId val id: String = "",
+    val name: String = "",
+    val inviteCode: String = "",
+    val memberIds: List<String> = emptyList()
+)
+data class Owner(
+    val userId: String = "",
+    val quantity: Double = 0.0
+)
+//For food item
+//For sharedItem = the shared quantity
+//totalQuantity = sharedItem + sum of all owners' quantity
+data class Item(
+    @DocumentId val id: String = "",
+    val name: String = "",
+    val unit: String = "",
+    val expiryDate: Timestamp? = null,
+    val addedBy: String = "",
+    val sharedItem: Double = 0.0,
+    val owners: List<Owner> = emptyList()
+    val totalQuantity: Double = 0.0
+)
+
+//Piket every Saturday
+data class CleaningDuty(
+    @DocumentId val id: String = "",
+    val assignedTo: String = "",
+    val weekOf: String = "",
+    val doneL Boolean = false
+)
+
+//Shopping list
+data class ShoppingItem(
+    @DocumentId val id: String = "",
+    val checked: Boolean = false,
+    val addedBy: String = ""
+)
+
+//Spiltbill
+data class Expense(
+    @DocumentId val id: String = "",
+    val paidBy: String = "",
+    val amount: Double = 0.0,
+    val splitBetween: List<String> = emptyList(),
+    val date: Timestamp? = null,
+    val note: String = ""
+)
+
+data class Recipe(
+    @DocumentId val id: String = "",
+    val name: String = "",
+    val ingredients: List<String> = emptyList(),
+    val steps: List<String> = emptyList()
+)
+
+
+
+
