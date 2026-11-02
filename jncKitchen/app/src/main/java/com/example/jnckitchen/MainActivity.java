@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.jnckitchen.notifications.MyFirebaseMessagingService;
 import com.example.jnckitchen.notifications.NotificationHelper;
 import com.example.jnckitchen.notifications.CleaningReminderWorker;
+import com.example.jnckitchen.notifications.ExpiryReminderWorker;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -52,5 +53,8 @@ public class MainActivity extends AppCompatActivity {
 
         // NEW: This plans the daily cleaning check (9 AM, only reminds on the cleaning day).
         CleaningReminderWorker.Companion.schedule(this);
+
+        // NEW: This plans the daily expiry check (around 9 AM).
+        ExpiryReminderWorker.Companion.schedule(this);
     }
 }
