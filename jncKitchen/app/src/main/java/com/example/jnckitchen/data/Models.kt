@@ -6,20 +6,30 @@ import com.google.firebase.firestore.ServerTimestamp
 
 //Firestore needs a no-argument constructor
 
+//Which notifications a person wants (all on until they change it)
+data class NotificationSettings(
+    val expiryAlerts: Boolean = true,       // "Expiry alerts"
+    val cleaningReminders: Boolean = true,  // "Kitchen cleaning reminders"
+    val nudges: Boolean = true              // "Nudges"
+)
+
 data class User(
     @DocumentId val id: String = "",
     val name: String = "",
     val avatar: String = "",
     val householdId: String = "",
-    val fcmToken: String = ""      // The phone's address for push notifications
+    val fcmToken: String = "",     // The phone's address for push notifications
+    val notificationSettings: NotificationSettings = NotificationSettings()   // The on/off switches
 )
 
 data class HouseholdId(
     @DocumentId val id: String = "",
     val name: String = "",
     val inviteCode: String = "",
-    val memberIds: List<String> = emptyList()
+    val memberIds: List<String> = emptyList(),
+    val cleaningDay: String = "SATURDAY"      // The day for kitchen cleaning (MONDAY ... SUNDAY)
 )
+
 data class Owner(
     val userId: String = "",
     val quantity: Double = 0.0
@@ -39,11 +49,13 @@ data class Item(
 )
 
 //Piket every Saturday
-data class CleaningDuty(
+//Kitchen cleaning task. Users type the name themselves, and it comes back every week.
+data class CleaningTask(
     @DocumentId val id: String = "",
-    val assignedTo: String = "",
-    val weekOf: String = "",
-    val done: Boolean = false
+    val name: String = "",                        // Like "Wash dishes" (typed by users)
+    val assigneeIds: List<String> = emptyList(),  // The people who picked this task (empty = Unassigned)
+    val doneWeek: String = "",                    // The week it was done, like "2026-W45" ("" = not done)
+    val createdBy: String = ""                    // Who added the task
 )
 
 //Shopping list
