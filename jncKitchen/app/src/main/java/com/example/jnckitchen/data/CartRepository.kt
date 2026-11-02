@@ -1,5 +1,7 @@
 package com.example.jnckitchen.data
 
+import com.example.jnckitchen.suggestion.MissingToCart
+import com.example.jnckitchen.suggestion.RecipeMatch
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -106,6 +108,33 @@ class CartRepository(
         batch.update(cart(householdId).document(item.id), "inFridge", true)
         batch.commit().await()
         return fridgeRef.id
+    }
+
+    // This is the "Add missing to cart" button on a recipe.
+    // It adds what's missing (and the rest of what's not enough) to the signed-in user's Personal cart.
+    // Food that's already waiting in the cart is skipped. It gives back how many were added (0 = nothing new).
+    suspend fun addMissingToCart(householdId: String, match: RecipeMatch): Int {
+        val me = uid()
+        val myCart = cart(householdId)
+            .whereEqualTo("shared", false)
+            .whereEqualTo("ownerId", me)
+            .get().await()
+            .toObjects(CartItem::class.java)
+
+        val lines = MissingToCart.cartLines(match, myCart)
+        if (lines.isEmpty()) return 0
+
+        // All the lines are saved together. (so it's never half added)
+        val batch = db.batch()
+        for (line in lines) {
+            val item = CartItem(
+                name = line.name, shared = false, ownerId = me,
+                unitSize = line.unitSize, unit = line.unit, quantity = line.quantity, addedBy = me
+            )
+            batch.set(cart(householdId).document(), item)
+        }
+        batch.commit().await()
+        return lines.size
     }
 
     // This removes the ticked items from the signed-in user's Personal cart. ("Clear bought items")
