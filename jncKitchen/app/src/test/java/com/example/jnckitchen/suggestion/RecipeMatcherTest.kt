@@ -18,12 +18,14 @@ class RecipeMatcherTest {
     private val day = TimeUnit.DAYS.toMillis(1)
 
     // These are small helpers so each test is shorter.
-    private fun item(name: String, qty: Double, unit: String = "pcs", expiresInDays: Long? = null) =
+    // (ownerId "" = the Shared shelf, "me" = my shelf, "nicole" = someone else's shelf)
+    private fun item(name: String, qty: Double, unit: String = "pcs", expiresInDays: Long? = null, ownerId: String = "") =
         Item(
             name = name,
             unit = unit,
             unitSize = qty,
             quantity = 1.0,
+            ownerId = ownerId,
             expiryDate = expiresInDays?.let { Timestamp((now + it * day) / 1000, 0) }
         )
 
@@ -33,7 +35,7 @@ class RecipeMatcherTest {
         Recipe(name = name, ingredients = ingredients.toList())
 
     private fun suggest(items: List<Item>, recipes: List<Recipe>) =
-        RecipeMatcher.suggestRecipes(items, recipes, nowMillis = now)
+        RecipeMatcher.suggestRecipes(items, recipes, myId = "me", nowMillis = now)
 
     // This checks that a recipe can be cooked when everything is in the fridge.
     @Test
@@ -80,9 +82,9 @@ class RecipeMatcherTest {
         assertFalse(result[0].canCook)
     }
 
-    // This checks that recipes missing more than 2 ingredients are hidden.
+    // This checks that every recipe comes back, even the weak ones. (RecipeFilter hides them later)
     @Test
-    fun recipesMissingMoreThanTwoAreHidden() {
+    fun everyRecipeComesBack() {
         val result = suggest(
             listOf(item("egg", 5.0)),
             listOf(
@@ -90,7 +92,29 @@ class RecipeMatcherTest {
                 recipe("Omelette", ing("egg", 2.0), ing("milk", 50.0, "ml"))
             )
         )
-        assertEquals(listOf("Omelette"), result.map { it.recipe.name })
+        assertEquals(listOf("Omelette", "Cake"), result.map { it.recipe.name })
+    }
+
+    // This checks that only my shelf and the Shared shelf are counted, not someone else's.
+    @Test
+    fun onlyMyShelfAndSharedCount() {
+        val result = suggest(
+            listOf(item("egg", 2.0, ownerId = "nicole"), item("milk", 500.0, "ml", ownerId = "me"), item("rice", 500.0, "g")),
+            listOf(recipe("Rice milk egg", ing("egg", 1.0), ing("milk", 100.0, "ml"), ing("rice", 100.0, "g")))
+        )
+        assertEquals(listOf("egg"), result[0].missing.map { it.name })   // (Nicole's eggs don't count)
+        assertEquals(listOf("milk", "rice"), result[0].have.map { it.name })
+    }
+
+    // This checks "what to buy": missing = the full amount, not enough = only the rest.
+    @Test
+    fun toBuyHasOnlyWhatsNeeded() {
+        val result = suggest(
+            listOf(item("flour", 120.0, "g"), item("egg", 5.0)),
+            listOf(recipe("Pancakes", ing("flour", 0.2, "kg"), ing("egg", 2.0), ing("milk", 300.0, "ml")))
+        )
+        val toBuy = result[0].toBuy.map { "${it.name} ${it.quantity} ${it.unit}" }
+        assertEquals(listOf("flour 80.0 g", "milk 300.0 ml"), toBuy)   // (0.2 kg = 200 g, we have 120 g)
     }
 
     // This checks the order: can cook now -> expiring soon -> higher match %
