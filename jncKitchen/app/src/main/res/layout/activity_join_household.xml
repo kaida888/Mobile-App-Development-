@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.example.jnckitchen.ui.common.GinghamView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ScrollView
+        android:id="@+id/join_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_24"
+            android:paddingTop="@dimen/space_40"
+            android:paddingEnd="@dimen/space_24"
+            android:paddingBottom="@dimen/space_32">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/join_back"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_round_back"
+                    android:contentDescription="@string/action_back"
+                    android:src="@drawable/ic_back" />
+
+                <TextView
+                    style="@style/Text.Datou.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:text="@string/join_title"
+                    android:layout_marginBottom="2dp"
+                    android:textSize="32sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text.Datou.Label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_invite_code" />
+
+                <TextView
+                    android:id="@+id/join_paste"
+                    style="@style/Text.Datou.Link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/space_8"
+                    android:layout_marginEnd="4dp"
+                    android:text="@string/action_paste" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/join_boxes_area"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/join_box1"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_code_box"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:textColor="@color/cocoa"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/join_box2"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1" android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_code_box"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:textColor="@color/cocoa"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/join_box3"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1" android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_code_box"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:textColor="@color/cocoa"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/join_box4"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1" android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_code_box"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:textColor="@color/cocoa"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/join_box5"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1" android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_code_box"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:textColor="@color/cocoa"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/join_box6"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1" android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_code_box"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:textColor="@color/cocoa"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/join_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:alpha="0"
+                    android:background="@null"
+                    android:contentDescription="@string/label_invite_code"
+                    android:cursorVisible="false"
+                    android:digits="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz"
+                    android:imeOptions="actionDone"
+                    android:inputType="textCapCharacters|textNoSuggestions"
+                    android:maxLength="6" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/Text.Datou.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:text="@string/join_help"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/join_error"
+                style="@style/Text.Datou.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:visibility="gone" />
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="@dimen/space_24" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/join_button"
+                style="@style/Widget.Datou.Button.Primary"
+                android:text="@string/action_join_household" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <FrameLayout
+        android:id="@+id/joined_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#595C4033"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_sheet"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_24"
+            android:paddingTop="@dimen/space_8"
+            android:paddingEnd="@dimen/space_24"
+            android:paddingBottom="@dimen/space_48">
+
+            <View
+                android:layout_width="48dp"
+                android:layout_height="5dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_sheet_handle" />
+
+            <TextView
+                android:id="@+id/joined_name"
+                style="@style/Text.Datou.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16" />
+
+            <TextView
+                android:id="@+id/joined_members"
+                style="@style/Text.Datou.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/joined_go"
+                style="@style/Widget.Datou.Button.Primary"
+                android:layout_marginTop="@dimen/space_24" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

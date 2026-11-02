@@ -7,6 +7,8 @@
     <style name="Text.Datou.Title">
         <item name="android:textSize">30sp</item>
         <item name="android:lineSpacingExtra">4sp</item>
+        <item name="android:layout_marginStart">8sp</item>
+        <item name="android:layout_marginEnd">8sp</item>
         <item name="android:textStyle">bold</item>
     </style>
     <style name="Text.Datou.Body">
