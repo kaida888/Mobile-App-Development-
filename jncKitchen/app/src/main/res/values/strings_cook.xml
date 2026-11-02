@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cook_title">Cook</string>
+    <string name="cook_with_what_i_have">Cook with what I have</string>
+    <string name="cook_browse_all">Browse all</string>
+    <string name="cook_search_hint">Search recipes</string>
+    <string name="cook_filter">Filter recipes</string>
+    <string name="cook_show">Show</string>
+    <string name="cook_category">Category</string>
+    <string name="cook_nothing_yet">Nothing you can cook yet</string>
+    <string name="cook_no_match">No recipes match</string>
+    <string name="cook_clear_filters">Clear filters</string>
+    <string name="cook_you_have">You have %1$d/%2$d ingredients</string>
+    <string name="cook_minutes">%1$d min</string>
+    <string name="cook_kcal">%1$d kcal</string>
+    <string name="cook_servings">Servings</string>
+    <string name="cook_fewer">Fewer servings</string>
+    <string name="cook_more">More servings</string>
+    <string name="cook_in_fridge">In your fridge</string>
+    <string name="cook_missing">Missing</string>
+    <string name="cook_steps">Steps</string>
+    <string name="cook_add_missing">Add missing to cart</string>
+    <string name="cook_added">Added to cart</string>
+    <string name="cook_add_personal">Add to Personal cart</string>
+    <string name="cook_add_shared">Add to Shared cart</string>
+    <string name="cook_already_in_cart">Already in your cart</string>
+    <string name="cook_i_cooked">I cooked this!</string>
+    <string name="cook_delicious">Delicious!</string>
+    <string name="cook_back">Back to Cook</string>
+    <plurals name="cook_removed">
+        <item quantity="one">Removed %d item from the fridge</item>
+        <item quantity="other">Removed %d items from the fridge</item>
+    </plurals>
+    <plurals name="cook_added_count">
+        <item quantity="one">%d item added to the cart</item>
+        <item quantity="other">%d items added to the cart</item>
+    </plurals>
+</resources>

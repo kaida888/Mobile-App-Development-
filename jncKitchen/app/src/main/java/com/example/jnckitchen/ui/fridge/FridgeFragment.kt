@@ -88,6 +88,7 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
     }
 
     private fun render() {
+        if (view == null) return   // (the Filter sheet can still be open after this screen has closed)
         val context = requireContext()
         val visible = filter.apply(items)
         val sub = context.itemCount(visible.size)
