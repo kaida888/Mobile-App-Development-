@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.example.jnckitchen.ui.common.GinghamView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ScrollView
+        android:id="@+id/create_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_24"
+            android:paddingTop="@dimen/space_40"
+            android:paddingEnd="@dimen/space_24"
+            android:paddingBottom="@dimen/space_32">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/create_back"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_round_back"
+                    android:contentDescription="@string/action_back"
+                    android:src="@drawable/ic_back" />
+
+                <TextView
+                    style="@style/Text.Datou.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginBottom="2dp"
+                    android:layout_weight="1"
+                    android:text="@string/create_title"
+                    android:textSize="32sp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:labelFor="@id/create_name"
+                android:text="@string/label_household_name" />
+
+            <LinearLayout
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_household_home" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/create_name"
+                    style="@style/Widget.Datou.Input"
+                    android:hint="@string/hint_household_name"
+                    android:imeOptions="actionDone"
+                    android:inputType="textCapWords"
+                    android:maxLength="24" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Datou.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:text="@string/create_help"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/create_error"
+                style="@style/Text.Datou.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:visibility="gone" />
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="@dimen/space_24" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/create_button"
+                style="@style/Widget.Datou.Button.Primary"
+                android:text="@string/action_create_household" />
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

@@ -19,11 +19,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
-import com.example.jnckitchen.MainActivity
 import com.example.jnckitchen.R
 import com.example.jnckitchen.data.AuthRepository
 import com.example.jnckitchen.data.ProfileRepository
 import com.example.jnckitchen.ui.common.AvatarPicker
+import com.example.jnckitchen.ui.household.HouseholdSetupActivity
 import com.example.jnckitchen.util.ImageUtils
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
@@ -143,10 +143,10 @@ class RegisterActivity : AppCompatActivity() {
         button.contentDescription = getString(if (hidden) R.string.hide_password else R.string.show_password)
     }
 
-    // TODO: open Household setup once that screen is built.
+    // A new account has no household yet.
     private fun openApp() {
         startActivity(
-            Intent(this, MainActivity::class.java)
+            Intent(this, HouseholdSetupActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         )
     }
