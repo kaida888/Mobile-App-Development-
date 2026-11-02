@@ -52,9 +52,10 @@ class CleaningReminderWorker(
                 .collection("cleaningTasks").get().await()
                 .toObjects(CleaningTask::class.java)
 
+            // (it's also saved for the Notifications page, and tapping it opens the Cleaning Schedule)
             val reminder = CleaningSchedule.buildReminder(tasks, uid, cleaningDay, now)
             if (reminder != null) {
-                NotificationHelper.show(applicationContext, reminder.title, reminder.message)
+                NotificationCenter.notify(applicationContext, "cleaning", reminder.title, reminder.message, Destinations.CLEANING)
             }
             Result.success()
         } catch (error: Exception) {
@@ -97,7 +98,7 @@ class CleaningReminderWorker(
             )
             val today = CleaningSchedule.dayName(now)
             val reminder = CleaningSchedule.buildReminder(fakeTasks, "me", today, now) ?: return
-            NotificationHelper.show(context, reminder.title, reminder.message)
+            NotificationCenter.notify(context, "cleaning", reminder.title, reminder.message, Destinations.CLEANING)
         }
     }
 }

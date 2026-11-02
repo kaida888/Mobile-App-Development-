@@ -4,6 +4,7 @@ import com.example.jnckitchen.data.Ingredient
 import com.example.jnckitchen.data.Item
 import com.example.jnckitchen.data.Recipe
 import java.util.concurrent.TimeUnit
+import kotlin.math.ceil
 
 // This is the result for one recipe. Rere's recipe screen gets a list of these.
 data class RecipeMatch(
@@ -14,42 +15,44 @@ data class RecipeMatch(
     val expiringSoonUsed: List<String>,  // The ingredients that expire in 3 days or less
     val soonestExpiryDays: Int?,         // The days until the first used ingredient expires (null = nothing expires)
     val canCook: Boolean,                // This is true if nothing is missing or not enough
-    val matchPercent: Int                // The match from 0 to 100 (only counts "have")
+    val matchPercent: Int,               // The match from 0 to 100 (only counts "have")
+    val toBuy: List<Ingredient> = emptyList()  // What to buy to cook it (missing = full amount, not enough = only the rest)
 )
 
 // This is the recipe matcher. It checks the fridge and tells which recipes we can cook.
 // It doesn't connect to Firebase, the items and recipes are given from the repositories.
 object RecipeMatcher {
 
-    // The max number of ingredients a recipe can be missing and still be shown
-    private const val MAX_MISSING = 2
-
     // The number of days that counts as "expiring soon"
     private const val EXPIRING_SOON_DAYS = 3L
 
     // This is the main function that the screen calls.
+    // It gives back EVERY recipe, checked and sorted. RecipeFilter then hides the weak matches
+    // (so "Browse all" can still show everything).
+    // myId is the signed-in user. Only their own shelf and the Shared shelf are counted,
+    // because we can't cook with someone else's food.
     // (nowMillis is only changed in the tests, so the tests don't depend on today's date)
     fun suggestRecipes(
         items: List<Item>,
         recipes: List<Recipe>,
+        myId: String,
         nowMillis: Long = System.currentTimeMillis()
     ): List<RecipeMatch> {
         val soonLimit = nowMillis + TimeUnit.DAYS.toMillis(EXPIRING_SOON_DAYS)
 
-        // The fridge items without the empty and expired ones.
+        // The fridge items we can use: my shelf + the Shared shelf, without the empty and expired ones.
         // They are grouped by name, so "egg" and "Eggs" go in the same group.
         val fridge: Map<String, List<Item>> = items
-            .filter { it.totalQuantity > 0 && !isExpired(it, nowMillis) }
+            .filter { it.ownerId == "" || it.ownerId == myId }
+            .filter { it.quantity > 0 && !isExpired(it, nowMillis) }
             .groupBy { normalizeName(it.name) }
 
-        // This checks every recipe, hides the ones missing too much, then sorts them.
+        // This checks every recipe, then sorts them.
         // The order is: can cook now -> uses the soonest expiring food -> higher match %
         // (so inside the "can cook" group, the recipe that saves the food expiring first is on top)
         return recipes
             .filter { it.ingredients.isNotEmpty() }
             .map { matchOne(it, fridge, soonLimit, nowMillis) }
-            .filter { it.missing.size + it.notEnough.size <= MAX_MISSING }
-            .filter { it.have.isNotEmpty() || it.notEnough.isNotEmpty() } // (it has to use at least one thing we have)
             .sortedWith(
                 compareByDescending<RecipeMatch> { it.canCook }
                     .thenBy(nullsLast()) { it.soonestExpiryDays }  // (fewer days first, recipes with no expiry go last)
@@ -68,6 +71,7 @@ object RecipeMatcher {
         val have = mutableListOf<Ingredient>()
         val notEnough = mutableListOf<Ingredient>()
         val missing = mutableListOf<Ingredient>()
+        val toBuy = mutableListOf<Ingredient>()
         val expiringSoon = mutableListOf<String>()
         var soonestExpiryMillis: Long? = null   // The earliest expiry date of the food this recipe uses
 
@@ -75,6 +79,7 @@ object RecipeMatcher {
             val inFridge = fridge[normalizeName(ingredient.name)]
             if (inFridge.isNullOrEmpty()) {
                 missing += ingredient
+                toBuy += ingredient
                 continue
             }
 
@@ -91,17 +96,23 @@ object RecipeMatcher {
             }
 
             // The amounts are changed to the same unit first (kg to g, l to ml).
+            // (a fridge item's amount is amount per item x quantity, like 2 x 500 ml = 1000 ml)
             // Then only the fridge items with the same unit are added up.
             val (needed, neededUnit) = toBaseUnit(ingredient.quantity, ingredient.unit)
             val comparable = inFridge
-                .map { toBaseUnit(it.totalQuantity, it.unit) }
+                .map { toBaseUnit(it.totalAmount(), it.unit) }
                 .filter { it.second == neededUnit }
 
+            val weHave = comparable.sumOf { it.first }
             when {
                 ingredient.quantity <= 0 -> have += ingredient            // (like "salt to taste", any amount is ok)
                 comparable.isEmpty() -> have += ingredient                // (units can't be compared, like g and pcs, so we trust it's there)
-                comparable.sumOf { it.first } >= needed - 1e-9 -> have += ingredient
-                else -> notEnough += ingredient
+                weHave >= needed - 1e-9 -> have += ingredient
+                else -> {
+                    notEnough += ingredient
+                    // Only the rest is bought, rounded up. (need 200 g, have 120 g -> buy 80 g)
+                    toBuy += Ingredient(ingredient.name, ceil(needed - weHave - 1e-9), neededUnit)
+                }
             }
         }
 
@@ -113,7 +124,8 @@ object RecipeMatcher {
             expiringSoonUsed = expiringSoon,
             soonestExpiryDays = soonestExpiryMillis?.let { ((it - nowMillis) / TimeUnit.DAYS.toMillis(1)).toInt() },
             canCook = notEnough.isEmpty() && missing.isEmpty(),
-            matchPercent = have.size * 100 / recipe.ingredients.size
+            matchPercent = have.size * 100 / recipe.ingredients.size,
+            toBuy = toBuy
         )
     }
 

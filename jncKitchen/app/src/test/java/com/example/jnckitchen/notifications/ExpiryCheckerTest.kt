@@ -26,7 +26,7 @@ class ExpiryCheckerTest {
 
     // This makes one fridge item that expires at the given time.
     private fun item(name: String, expiresAt: Long?, qty: Double = 1.0) =
-        Item(name = name, totalQuantity = qty, expiryDate = expiresAt?.let { Timestamp(it / 1000, 0) })
+        Item(name = name, quantity = qty, expiryDate = expiresAt?.let { Timestamp(it / 1000, 0) })
 
     // ---------- Reminders ----------
 

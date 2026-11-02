@@ -10,11 +10,15 @@ import com.example.jnckitchen.data.Recipe
 // The units are only g, ml, or pcs. (0.5 pcs means half, like half an onion)
 // The cooking time is in minutes, and the calories are for 1 serving (kcal).
 // (both are rough estimates, they can be changed later)
+// The categories are quick, rice, noodles, soup, dessert or beverage (see RecipeCategories).
+// There are no photos yet, imageUrl stays empty until we have them.
 object SampleRecipes {
 
     val all: List<Recipe> = listOf(
         Recipe(
             name = "Egg fried rice",
+            description = "Leftover rice fried with egg, onion and soy sauce. Ready in 15 minutes.",
+            categories = listOf("rice", "quick"),
             cookingMinutes = 15,
             calories = 650,
             servings = 1,
@@ -34,6 +38,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Cheese omelette",
+            description = "A soft omelette folded over melted cheese.",
+            categories = listOf("quick"),
             cookingMinutes = 10,
             calories = 250,
             servings = 1,
@@ -50,6 +56,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Tomato and egg stir-fry",
+            description = "Sweet and sour tomatoes with soft scrambled eggs. Great over rice.",
+            categories = listOf("quick"),
             cookingMinutes = 15,
             calories = 270,
             servings = 1,
@@ -66,6 +74,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Pancakes",
+            description = "Fluffy pancakes from flour, milk and eggs.",
+            categories = listOf("dessert"),
             cookingMinutes = 20,
             calories = 390,
             servings = 1,
@@ -83,6 +93,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Chicken curry",
+            description = "Chicken and potato in a creamy coconut curry, served with rice.",
+            categories = listOf("rice"),
             cookingMinutes = 40,
             calories = 610,
             servings = 1,
@@ -101,6 +113,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Tomato spaghetti",
+            description = "Pasta in a simple tomato, garlic and onion sauce.",
+            categories = listOf("noodles"),
             cookingMinutes = 25,
             calories = 520,
             servings = 1,
@@ -118,6 +132,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Vegetable soup",
+            description = "A light soup with carrot, potato and cabbage.",
+            categories = listOf("soup"),
             cookingMinutes = 30,
             calories = 180,
             servings = 1,
@@ -135,6 +151,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Banana smoothie",
+            description = "Banana blended with milk and yogurt.",
+            categories = listOf("beverage", "quick"),
             cookingMinutes = 5,
             calories = 240,
             servings = 1,
@@ -150,6 +168,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Soto ayam",
+            description = "Indonesian chicken soup with turmeric broth, vermicelli and egg.",
+            categories = listOf("soup", "noodles"),
             cookingMinutes = 60,
             calories = 450,
             servings = 1,
@@ -173,6 +193,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Sushi",
+            description = "Salmon and cucumber rolls with seasoned rice and nori.",
+            categories = listOf("rice"),
             cookingMinutes = 45,
             calories = 550,
             servings = 1,
@@ -195,6 +217,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Sapo tahu",
+            description = "Fried tofu with chicken and vegetables in a thick savoury sauce.",
+            categories = listOf("rice"),
             cookingMinutes = 30,
             calories = 380,
             servings = 1,
@@ -218,6 +242,8 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Rendang",
+            description = "Beef slowly cooked in coconut milk and spices until dark and dry.",
+            categories = listOf("rice"),
             cookingMinutes = 180,
             calories = 750,
             servings = 1,

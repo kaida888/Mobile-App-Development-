@@ -31,9 +31,12 @@ class ExpiryReminderWorker(
         return try {
             val db = FirebaseFirestore.getInstance()
 
-            // This finds the user's household. (users/{uid}.householdId)
-            val householdId = db.collection("users").document(uid).get().await()
-                .getString("householdId")
+            // This finds the user's household, and checks if they turned this reminder off.
+            // (the "Expiry alerts" toggle, it's on when it was never set)
+            val user = db.collection("users").document(uid).get().await()
+            val wantsReminder = user.getBoolean("notificationSettings.expiryAlerts") ?: true
+            if (!wantsReminder) return Result.success()
+            val householdId = user.getString("householdId")
             if (householdId.isNullOrEmpty()) return Result.success()
 
             // This loads all the fridge items of the household.
@@ -42,9 +45,10 @@ class ExpiryReminderWorker(
                 .toObjects(Item::class.java)
 
             // This shows the notification only if something expires soon.
+            // (it's also saved for the Notifications page, and tapping it opens the Fridge)
             val reminder = ExpiryChecker.buildReminder(items, System.currentTimeMillis())
             if (reminder != null) {
-                NotificationHelper.show(applicationContext, reminder.title, reminder.message)
+                NotificationCenter.notify(applicationContext, "expiry", reminder.title, reminder.message, Destinations.FRIDGE)
             }
             Result.success()
         } catch (error: Exception) {
@@ -82,14 +86,14 @@ class ExpiryReminderWorker(
             val now = System.currentTimeMillis()
             val day = TimeUnit.DAYS.toMillis(1)
             val fakeItems = listOf(
-                Item(name = "Juice", totalQuantity = 1.0, expiryDate = Timestamp((now - day) / 1000, 0)),      // (expired yesterday)
-                Item(name = "Milk", totalQuantity = 1.0, expiryDate = Timestamp(now / 1000, 0)),               // (today)
-                Item(name = "Bread", totalQuantity = 1.0, expiryDate = Timestamp((now + day) / 1000, 0)),       // (tomorrow)
-                Item(name = "Yogurt", totalQuantity = 1.0, expiryDate = Timestamp((now + 2 * day) / 1000, 0)),  // (in 2 days)
-                Item(name = "Eggs", totalQuantity = 6.0, expiryDate = Timestamp((now + 3 * day) / 1000, 0))    // (in 3 days)
+                Item(name = "Juice", quantity = 1.0, expiryDate = Timestamp((now - day) / 1000, 0)),      // (expired yesterday)
+                Item(name = "Milk", quantity = 1.0, expiryDate = Timestamp(now / 1000, 0)),               // (today)
+                Item(name = "Bread", quantity = 1.0, expiryDate = Timestamp((now + day) / 1000, 0)),       // (tomorrow)
+                Item(name = "Yogurt", quantity = 1.0, expiryDate = Timestamp((now + 2 * day) / 1000, 0)),  // (in 2 days)
+                Item(name = "Eggs", quantity = 6.0, expiryDate = Timestamp((now + 3 * day) / 1000, 0))    // (in 3 days)
             )
             val reminder = ExpiryChecker.buildReminder(fakeItems, now) ?: return
-            NotificationHelper.show(context, reminder.title, reminder.message)
+            NotificationCenter.notify(context, "expiry", reminder.title, reminder.message, Destinations.FRIDGE)
         }
     }
 }

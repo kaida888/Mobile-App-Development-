@@ -19,7 +19,8 @@ data class User(
     val avatar: String = "",
     val householdId: String = "",
     val fcmToken: String = "",     // The phone's address for push notifications
-    val notificationSettings: NotificationSettings = NotificationSettings()   // The on/off switches
+    val notificationSettings: NotificationSettings = NotificationSettings(),   // The on/off switches
+    val status: String = ""        // Like "studying" or "cooking" (see MemberStatuses, "" = no status)
 )
 
 data class HouseholdId(
@@ -30,25 +31,25 @@ data class HouseholdId(
     val cleaningDay: String = "SATURDAY"      // The day for kitchen cleaning (MONDAY ... SUNDAY)
 )
 
-data class Owner(
-    val userId: String = "",
-    val quantity: Double = 0.0
-)
-//For food item
-//For sharedItem = the shared quantity
-//totalQuantity = sharedItem + sum of all owners' quantity
+//For food item in the fridge
+//The total amount = unitSize x quantity, like 2 bottles x 500 ml = 1000 ml
 data class Item(
     @DocumentId val id: String = "",
     val name: String = "",
-    val unit: String = "",
+    val category: String = "other",       // vegetables, fruits, meat, dairy, drinks or other (see FridgeCategories)
+    val unitSize: Double = 1.0,           // The amount per item, like 500 (for a 500 ml bottle)
+    val unit: String = "pcs",             // ml, l, g, kg, pcs, or a custom word like "pack"
+    val quantity: Double = 1.0,           // How many items, like 2 (bottles)
+    val boughtDate: Timestamp? = null,
     val expiryDate: Timestamp? = null,
-    val addedBy: String = "",
-    val sharedItem: Double = 0.0,
-    val owners: List<Owner> = emptyList(),
-    val totalQuantity: Double = 0.0
-)
+    val ownerId: String = "",             // Whose shelf it is on ("" = the Shared shelf)
+    val addedBy: String = ""
+) {
+    // This gives the total amount, like 2 x 500 ml = 1000 ml.
+    // (a function, not a property, so it doesn't get saved to Firestore)
+    fun totalAmount(): Double = unitSize * quantity
+}
 
-//Piket every Saturday
 //Kitchen cleaning task. Users type the name themselves, and it comes back every week.
 data class CleaningTask(
     @DocumentId val id: String = "",
@@ -58,13 +59,21 @@ data class CleaningTask(
     val createdBy: String = ""                    // Who added the task
 )
 
-//Shopping list
-data class ShoppingItem(
+//Item in the Personal cart or the Shared cart
+data class CartItem(
     @DocumentId val id: String = "",
     val name: String = "",
-    val checked: Boolean = false,
+    val shared: Boolean = false,                  // true = Shared cart, false = someone's Personal cart
+    val ownerId: String = "",                     // Whose Personal cart it is (for the Shared cart: who added it)
+    val unitSize: Double = 1.0,                   // The amount per item, like 500 (for 500 ml)
+    val unit: String = "pcs",                     // ml, l, g, kg, pcs, or a custom word
+    val quantity: Int = 1,                        // How many to buy (the - / + buttons)
+    val price: Double = 0.0,                      // The price for one item (Shared cart only)
+    val joinerIds: List<String> = emptyList(),    // Who pays for this item (Shared cart only)
+    val checked: Boolean = false,                 // Ticked as bought
+    val inFridge: Boolean = false,                // Already moved to the fridge
     val addedBy: String = "",
-    val shared: Boolean = true
+    @ServerTimestamp val addedAt: Timestamp? = null
 )
 
 //Spiltbill
@@ -92,7 +101,10 @@ data class Recipe(
     val steps: List<String> = emptyList(),
     val cookingMinutes: Int = 0,      // The cooking time in minutes (0 = not set yet)
     val calories: Int = 0,            // The calories for 1 serving (kcal)
-    val servings: Int = 0             // The number of people the recipe is for
+    val servings: Int = 0,            // The number of people the recipe is for
+    val categories: List<String> = emptyList(),   // Like ["rice", "quick"] (see RecipeCategories)
+    val description: String = "",     // One or two sentences under the title
+    val imageUrl: String = ""         // A link to the photo ("" = no photo yet)
 )
 
 //Chat message
@@ -104,6 +116,13 @@ data class Message(
     @ServerTimestamp val sentAt: Timestamp? = null   // The server fills in the time by itself
 )
 
-
-
-
+//One saved notification for the Notifications page (users/{uid}/notifications)
+data class AppNotification(
+    @DocumentId val id: String = "",
+    val type: String = "",            // expiry, cleaning, nudge, expense, settle or chat
+    val title: String = "",           // Like "Tofu expires today"
+    val body: String = "",            // Like "Rere · Fridge"
+    val destination: String = "",     // The screen to open when tapped (see Destinations)
+    val read: Boolean = false,        // false = shows the unread dot
+    @ServerTimestamp val createdAt: Timestamp? = null   // The server fills in the time by itself
+)
