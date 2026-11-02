@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Text. TODO: switch to Baloo 2 (titles) and Nunito (body) once the fonts are added. -->
+    <!-- Text. Titles use Baloo 2; everything else gets Nunito from the theme. -->
     <style name="Text.Datou" parent="">
         <item name="android:textColor">@color/cocoa</item>
     </style>
     <style name="Text.Datou.Title">
         <item name="android:textSize">30sp</item>
+        <item name="android:fontFamily">@font/baloo2_bold</item>
+        <item name="fontFamily">@font/baloo2_bold</item>
         <item name="android:lineSpacingExtra">4sp</item>
-        <item name="android:layout_marginStart">8sp</item>
-        <item name="android:layout_marginEnd">8sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginStart">@dimen/space_8</item>
+        <item name="android:layout_marginEnd">@dimen/space_8</item>
     </style>
     <style name="Text.Datou.Body">
         <item name="android:textSize">15sp</item>
@@ -37,7 +38,8 @@
     <!-- Fields: wrap an icon and an Input in an InputRow. -->
     <style name="Widget.Datou.InputRow" parent="">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
         <item name="android:addStatesFromChildren">true</item>
         <item name="android:background">@drawable/bg_input</item>
         <item name="android:gravity">center_vertical</item>
@@ -47,10 +49,13 @@
     </style>
     <style name="Widget.Datou.Input" parent="">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:layout_marginStart">@dimen/space_8</item>
         <item name="android:background">@null</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
         <item name="android:textColor">@color/cocoa</item>
         <item name="android:textColorHint">@color/cocoa_mid</item>
         <item name="android:textSize">16sp</item>
@@ -59,18 +64,25 @@
     <!-- Buttons -->
     <style name="Widget.Datou.Button.Primary" parent="">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">60dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">60dp</item>
         <item name="android:background">@drawable/bg_button_primary</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:textColor">@color/cocoa</item>
         <item name="android:textSize">17sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:stateListAnimator">@null</item>
-        <item name="android:paddingBottom">4dp</item>
+        <item name="android:paddingTop">@dimen/space_8</item>
+        <item name="android:paddingBottom">12dp</item>
     </style>
     <style name="Widget.Datou.Button.Secondary.Row" parent="">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">60dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">60dp</item>
+        <item name="android:paddingStart">@dimen/space_16</item>
+        <item name="android:paddingTop">@dimen/space_8</item>
+        <item name="android:paddingEnd">@dimen/space_16</item>
+        <item name="android:paddingBottom">@dimen/space_8</item>
         <item name="android:background">@drawable/bg_button_secondary</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
