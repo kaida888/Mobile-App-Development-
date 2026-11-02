@@ -8,7 +8,6 @@ import android.view.View
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -72,8 +71,7 @@ class LoginActivity : AppCompatActivity() {
         google.setOnClickListener { signInWithGoogle() }
         findViewById<ImageButton>(R.id.login_show_password).setOnClickListener { togglePassword(it as ImageButton) }
         findViewById<View>(R.id.login_sign_up).setOnClickListener {
-            // TODO: open RegisterActivity once that screen is built.
-            Toast.makeText(this, R.string.register_coming, Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
     }
 
