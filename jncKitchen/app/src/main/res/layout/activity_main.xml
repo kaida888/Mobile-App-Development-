@@ -1,19 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <com.example.jnckitchen.ui.common.GinghamView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:orientation="vertical">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/main_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/tab_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:background="@color/cocoa" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/tab_green"
+                android:clipChildren="false"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout android:id="@+id/tab_home" style="@style/Widget.Datou.Tab">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no" android:src="@drawable/ic_home" />
+                    <TextView style="@style/Text.Datou.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tab_home" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/tab_fridge" style="@style/Widget.Datou.Tab">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no" android:src="@drawable/ic_fridge" />
+                    <TextView style="@style/Text.Datou.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tab_fridge" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/tab_cook" style="@style/Widget.Datou.Tab">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no" android:src="@drawable/ic_hat" />
+                    <TextView style="@style/Text.Datou.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tab_cook" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/tab_shop" style="@style/Widget.Datou.Tab">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no" android:src="@drawable/ic_basket" />
+                    <TextView style="@style/Text.Datou.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tab_shop" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/tab_house" style="@style/Widget.Datou.Tab">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no" android:src="@drawable/ic_users" />
+                    <TextView style="@style/Text.Datou.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tab_house" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

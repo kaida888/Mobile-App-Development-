@@ -3,24 +3,39 @@ package com.example.jnckitchen;
 import android.Manifest;
 import android.content.Intent;
 import android.os.Build;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.example.jnckitchen.notifications.MyFirebaseMessagingService;
 import com.example.jnckitchen.notifications.NotificationCenter;
 import com.example.jnckitchen.notifications.NotificationHelper;
 import com.example.jnckitchen.notifications.CleaningReminderWorker;
 import com.example.jnckitchen.notifications.ExpiryReminderWorker;
+import com.example.jnckitchen.ui.common.FullScreen;
+import com.example.jnckitchen.ui.common.PlaceholderFragment;
+import com.example.jnckitchen.ui.fridge.FridgeFragment;
 
 public class MainActivity extends AppCompatActivity {
+
+    private static final int[] TAB_IDS = {R.id.tab_home, R.id.tab_fridge, R.id.tab_cook, R.id.tab_shop, R.id.tab_house};
+    private static final String[] TAB_TITLES = {"Home", "Fridge", "Cook", "Shop", "House"};
+    private static final int FRIDGE_TAB = 1;
+    private static final String KEY_TAB = "current_tab";
+
+    private int currentTab = FRIDGE_TAB;
 
     // NEW: This asks the user for the notification permission. (only needed on Android 13+)
     // (if the user says no, the app still works, it just doesn't show notifications)
@@ -31,13 +46,30 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        // Dark status bar icons, because this app always has a light look.
+        EdgeToEdge.enable(this,
+                SystemBarStyle.Companion.light(Color.TRANSPARENT, Color.TRANSPARENT),
+                SystemBarStyle.Companion.light(Color.TRANSPARENT, Color.TRANSPARENT));
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return insets;
         });
+
+        for (int i = 0; i < TAB_IDS.length; i++) {
+            int index = i;
+            findViewById(TAB_IDS[i]).setOnClickListener(v -> selectTab(index));
+        }
+        getSupportFragmentManager().addOnBackStackChangedListener(this::updateTabBar);
+
+        if (savedInstanceState == null) {
+            selectTab(FRIDGE_TAB);
+        } else {
+            currentTab = savedInstanceState.getInt(KEY_TAB, FRIDGE_TAB);
+            highlightTab();
+            updateTabBar();
+        }
 
         // NEW: This sets up the notifications when the app starts.
         setUpNotifications();
@@ -52,6 +84,46 @@ public class MainActivity extends AppCompatActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         handleNotificationTap(intent);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(KEY_TAB, currentTab);
+    }
+
+    // This opens a tab and closes any screens that were open on top of the old one.
+    private void selectTab(int index) {
+        currentTab = index;
+        getSupportFragmentManager().popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main_container, screenFor(index))
+                .commit();
+        highlightTab();
+        findViewById(R.id.tab_bar).setVisibility(View.VISIBLE);
+    }
+
+    // TODO: return the real screens here as they get built.
+    private Fragment screenFor(int index) {
+        if (index == FRIDGE_TAB) return new FridgeFragment();
+        return PlaceholderFragment.newInstance(TAB_TITLES[index]);
+    }
+
+    // This lifts the selected tab and gives it the yellow background.
+    private void highlightTab() {
+        float lift = -8 * getResources().getDisplayMetrics().density;
+        for (int i = 0; i < TAB_IDS.length; i++) {
+            View tab = findViewById(TAB_IDS[i]);
+            boolean selected = i == currentTab;
+            tab.setBackgroundResource(selected ? R.drawable.bg_tab_on : 0);
+            tab.setTranslationY(selected ? lift : 0);
+        }
+    }
+
+    // This hides the tab bar on full screens, like Add item.
+    private void updateTabBar() {
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.main_container);
+        findViewById(R.id.tab_bar).setVisibility(current instanceof FullScreen ? View.GONE : View.VISIBLE);
     }
 
     // NEW: This creates the notification channel, asks for permission, and saves the token.

@@ -216,7 +216,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            android:background="@drawable/bg_sheet"
+            android:background="@drawable/bg_household_sheet"
             android:orientation="vertical"
             android:paddingStart="@dimen/space_24"
             android:paddingTop="@dimen/space_8"

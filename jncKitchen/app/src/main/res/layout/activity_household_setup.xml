@@ -59,7 +59,7 @@
                     android:background="@drawable/bg_tile_pistachio"
                     android:importantForAccessibility="no"
                     android:padding="12dp"
-                    android:src="@drawable/ic_home" />
+                    android:src="@drawable/ic_household_home" />
 
                 <LinearLayout
                     android:layout_width="0dp"
