@@ -6,7 +6,6 @@
     <string name="tab_cook">Cook</string>
     <string name="tab_shop">Shop</string>
     <string name="tab_house">House</string>
-    <string name="action_back">Back</string>
     <string name="action_undo">Undo</string>
     <string name="action_done">Done</string>
     <string name="action_reset">Reset</string>

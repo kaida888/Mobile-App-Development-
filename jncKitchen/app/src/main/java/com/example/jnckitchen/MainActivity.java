@@ -1,9 +1,11 @@
 package com.example.jnckitchen;
 
 import android.Manifest;
+import android.content.Intent;
 import android.os.Build;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
@@ -18,6 +20,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.example.jnckitchen.notifications.MyFirebaseMessagingService;
+import com.example.jnckitchen.notifications.NotificationCenter;
 import com.example.jnckitchen.notifications.NotificationHelper;
 import com.example.jnckitchen.notifications.CleaningReminderWorker;
 import com.example.jnckitchen.notifications.ExpiryReminderWorker;
@@ -70,6 +73,17 @@ public class MainActivity extends AppCompatActivity {
 
         // NEW: This sets up the notifications when the app starts.
         setUpNotifications();
+
+        // NEW: This checks if the app was opened by tapping a notification.
+        handleNotificationTap(getIntent());
+    }
+
+    // NEW: This runs when a notification is tapped while the app is already open.
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleNotificationTap(intent);
     }
 
     @Override
@@ -128,5 +142,15 @@ public class MainActivity extends AppCompatActivity {
 
         // NEW: This plans the daily expiry check (around 9 AM).
         ExpiryReminderWorker.Companion.schedule(this);
+    }
+
+    // NEW: This opens the right screen when a notification is tapped, and marks it as read.
+    // destination is like "fridge", "cleaning", "split" or "home". (see Destinations)
+    private void handleNotificationTap(Intent intent) {
+        String destination = NotificationCenter.INSTANCE.handleTap(intent);
+        if (destination == null) return;
+
+        // TODO (UI team): open the screen for this destination, like the Fridge tab for "fridge".
+        Log.d("NotificationTap", "Open screen: " + destination);
     }
 }
