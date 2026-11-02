@@ -31,14 +31,14 @@ class HouseholdRepository(
      * Create a household. The creator becomes the first member and gets a fresh invite code.
      * The household and its code are saved together in one batch, so you never get one without the other.
      */
-    suspend fun createHousehold(name: String): Household {
+    suspend fun createHousehold(name: String): HouseholdId {
         val uid = auth.currentUser?.uid ?: error("Not signed in")
         val cleanName = name.trim()
         val ref = households.document()
 
         repeat(MAX_CODE_ATTEMPTS) {
             val code = InviteCodeGenerator.generate()
-            val household = Household(name = cleanName, inviteCode = code, memberIds = listOf(uid))
+            val household = HouseholdId(name = cleanName, inviteCode = code, memberIds = listOf(uid))
 
             val batch = db.batch()
             batch.set(ref, household)
@@ -60,7 +60,7 @@ class HouseholdRepository(
     }
 
     /** Join with a code. Throws IllegalArgumentException if the code does not exist. */
-    suspend fun joinHousehold(code: String): Household {
+    suspend fun joinHousehold(code: String): HouseholdId {
         val uid = auth.currentUser?.uid ?: error("Not signed in")
         val cleanCode = code.trim().uppercase()
         // Also stops "/" and other characters that cannot be part of a document id
@@ -77,7 +77,7 @@ class HouseholdRepository(
         db.collection("users").document(uid).update("householdId", householdId).await()
 
         // Only possible now that we are a member
-        return ref.get().await().toObject(Household::class.java)
+        return ref.get().await().toObject(HouseholdId::class.java)
             ?: error("Household not found")
     }
 
@@ -96,14 +96,14 @@ class HouseholdRepository(
     }
 
     /** Live updates (e.g. when someone new joins). Only works for members of that household. */
-    fun observeHousehold(householdId: String): Flow<Household?> = callbackFlow {
+    fun observeHousehold(householdId: String): Flow<HouseholdId?> = callbackFlow {
         val registration = households.document(householdId)
             .addSnapshotListener { snap, error ->
                 if (error != null) {
                     close(error)
                     return@addSnapshotListener
                 }
-                trySend(snap?.toObject(Household::class.java))
+                trySend(snap?.toObject(HouseholdId::class.java))
             }
         awaitClose { registration.remove() }
     }
