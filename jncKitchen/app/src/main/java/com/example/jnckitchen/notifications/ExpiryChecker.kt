@@ -54,7 +54,7 @@ object ExpiryChecker {
         timeZone: TimeZone = TimeZone.getDefault()
     ): List<Item> =
         items
-            .filter { it.totalQuantity > 0 }
+            .filter { it.quantity > 0 }
             .filter { item ->
                 val days = daysLeft(item, nowMillis, timeZone)
                 days != null && days in REMIND_ON_DAYS
@@ -69,7 +69,7 @@ object ExpiryChecker {
         timeZone: TimeZone = TimeZone.getDefault()
     ): List<Item> =
         items
-            .filter { it.totalQuantity > 0 }
+            .filter { it.quantity > 0 }
             .filter { item ->
                 val days = daysLeft(item, nowMillis, timeZone)
                 days != null && days <= -1 && (-days - 1) % EXPIRED_REPEAT_DAYS == 0

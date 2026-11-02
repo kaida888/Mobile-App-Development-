@@ -82,11 +82,11 @@ class ExpiryReminderWorker(
             val now = System.currentTimeMillis()
             val day = TimeUnit.DAYS.toMillis(1)
             val fakeItems = listOf(
-                Item(name = "Juice", totalQuantity = 1.0, expiryDate = Timestamp((now - day) / 1000, 0)),      // (expired yesterday)
-                Item(name = "Milk", totalQuantity = 1.0, expiryDate = Timestamp(now / 1000, 0)),               // (today)
-                Item(name = "Bread", totalQuantity = 1.0, expiryDate = Timestamp((now + day) / 1000, 0)),       // (tomorrow)
-                Item(name = "Yogurt", totalQuantity = 1.0, expiryDate = Timestamp((now + 2 * day) / 1000, 0)),  // (in 2 days)
-                Item(name = "Eggs", totalQuantity = 6.0, expiryDate = Timestamp((now + 3 * day) / 1000, 0))    // (in 3 days)
+                Item(name = "Juice", quantity = 1.0, expiryDate = Timestamp((now - day) / 1000, 0)),      // (expired yesterday)
+                Item(name = "Milk", quantity = 1.0, expiryDate = Timestamp(now / 1000, 0)),               // (today)
+                Item(name = "Bread", quantity = 1.0, expiryDate = Timestamp((now + day) / 1000, 0)),       // (tomorrow)
+                Item(name = "Yogurt", quantity = 1.0, expiryDate = Timestamp((now + 2 * day) / 1000, 0)),  // (in 2 days)
+                Item(name = "Eggs", quantity = 6.0, expiryDate = Timestamp((now + 3 * day) / 1000, 0))    // (in 3 days)
             )
             val reminder = ExpiryChecker.buildReminder(fakeItems, now) ?: return
             NotificationHelper.show(context, reminder.title, reminder.message)
