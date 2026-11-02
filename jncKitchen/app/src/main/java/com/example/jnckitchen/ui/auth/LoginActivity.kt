@@ -21,6 +21,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.jnckitchen.MainActivity
 import com.example.jnckitchen.R
 import com.example.jnckitchen.data.AuthRepository
+import com.example.jnckitchen.ui.household.HouseholdSetupActivity
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseNetworkException
@@ -148,9 +149,21 @@ class LoginActivity : AppCompatActivity() {
         button.contentDescription = getString(if (hidden) R.string.hide_password else R.string.show_password)
     }
 
-    // TODO: send people without a household to Household setup once that screen is built.
+    // People without a household choose or create one first.
     private fun openApp() {
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
+        lifecycleScope.launch {
+            val user = try {
+                auth.getCurrentUser()
+            } catch (e: Exception) {
+                null // Can't tell right now, so don't send someone back to setup by mistake.
+            }
+            val next = if (user != null && user.householdId.isEmpty()) {
+                HouseholdSetupActivity::class.java
+            } else {
+                MainActivity::class.java
+            }
+            startActivity(Intent(this@LoginActivity, next))
+            finish()
+        }
     }
 }
