@@ -20,4 +20,12 @@
     <color name="gingham_base">#FFF3F6</color>
     <color name="gingham_soft">#FFE3EB</color>
     <color name="gingham_deep">#FFD0DD</color>
+    <color name="mint">#E4F5E4</color>
+    <color name="meat">#FAD0CB</color>
+    <color name="soon">#FBCB9B</color>
+    <color name="shelves">#F3FAFE</color>
+    <color name="member_1">#F9CEDC</color>
+    <color name="member_2">#CDE6F7</color>
+    <color name="member_3">#DDD3F5</color>
+    <color name="member_4">#BFE9E2</color>
 </resources>

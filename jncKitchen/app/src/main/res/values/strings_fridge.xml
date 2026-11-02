@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fridge_title">Fridge</string>
+    <string name="fridge_search">Search the fridge</string>
+    <string name="fridge_search_hint">Search all shelves</string>
+    <string name="fridge_close_search">Close search</string>
+    <string name="fridge_no_filter_match">No items match this filter.</string>
+    <string name="fridge_no_search_match">No items match your search.</string>
+    <string name="fridge_no_match_short">No matching items</string>
+    <string name="fridge_empty_line">Empty ·</string>
+    <string name="fridge_add_short">+ Add</string>
+    <string name="fridge_shared">Shared</string>
+    <string name="fridge_shared_shelf">Shared shelf</string>
+    <string name="fridge_someone">Someone</string>
+    <string name="fridge_member_shelf">%1$s\'s shelf</string>
+    <string name="fridge_category_shelf">%1$s shelf</string>
+    <string name="fridge_sub">%1$s · %2$s</string>
+    <string name="fridge_shelf_sub">%1$s · %2$d expiring soon</string>
+    <string name="fridge_item_line">%1$s · Bought %2$s</string>
+    <string name="fridge_your_shelf_empty">Your shelf is empty - add your groceries!</string>
+    <string name="fridge_shelf_empty">This shelf is empty - add your groceries!</string>
+    <string name="fridge_add_groceries">Add groceries</string>
+    <string name="fridge_filter">Filter</string>
+    <string name="fridge_filter_count">Filter · %1$d</string>
+    <string name="fridge_view_by">View by</string>
+    <string name="fridge_view_member">Member</string>
+    <string name="fridge_view_category">Category</string>
+    <string name="fridge_expiring_first">Expiring first</string>
+    <string name="fridge_categories">Categories</string>
+    <string name="fridge_sort">Sort</string>
+    <string name="fridge_expired">Expired</string>
+    <string name="fridge_today">Today</string>
+    <string name="fridge_no_date">No date</string>
+    <plurals name="fridge_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="fridge_items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+
+    <string name="add_item_title">Add item</string>
+    <string name="edit_item_title">Edit item</string>
+    <string name="add_item_name">Name</string>
+    <string name="add_item_category">Category</string>
+    <string name="add_item_amount">Amount per item</string>
+    <string name="add_item_own_unit">Type your own unit</string>
+    <string name="add_item_quantity">Item quantity</string>
+    <string name="add_item_total">%1$s × %2$s %3$s</string>
+    <string name="add_item_bought">Bought %1$s</string>
+    <string name="add_item_bought_today">today</string>
+    <string name="add_item_change">Change</string>
+    <string name="add_item_expiry">Expiry date</string>
+    <string name="add_item_3_days">+3 days</string>
+    <string name="add_item_1_week">+1 week</string>
+    <string name="add_item_2_weeks">+2 weeks</string>
+    <string name="add_item_owner">Owner</string>
+    <string name="add_item_delete">Delete item</string>
+    <string name="add_item_deleted">%1$s deleted</string>
+    <string name="add_item_error_name">Enter a name.</string>
+    <string name="add_item_error_amount">Enter an amount above 0.</string>
+    <string name="add_item_error_unit">Type your own unit.</string>
+    <string name="add_item_error_quantity">Enter an item quantity above 0.</string>
+</resources>
