@@ -72,6 +72,8 @@ data class CartItem(
     val joinerIds: List<String> = emptyList(),    // Who pays for this item (Shared cart only)
     val checked: Boolean = false,                 // Ticked as bought
     val inFridge: Boolean = false,                // Already moved to the fridge
+    val boughtBy: String = "",                    // Who ticked it as bought (= who paid, Shared cart only)
+    val expenseId: String = "",                   // The expense made when it was ticked ("" = no expense yet)
     val addedBy: String = "",
     @ServerTimestamp val addedAt: Timestamp? = null
 )
@@ -83,7 +85,18 @@ data class Expense(
     val amount: Double = 0.0,                       // The total amount
     val shares: Map<String, Double> = emptyMap(),   // The amount for each person (user ID -> amount)
     val date: Timestamp? = null,
-    val note: String = ""
+    val note: String = "",
+    val source: String = "manual"                   // "cart" = from a ticked Shared cart item, "manual" = Add expense
+)
+
+// Settle up: "fromUser" paid "toUser" back. (Undo sets undone to true, so it stops counting)
+data class Settlement(
+    @DocumentId val id: String = "",
+    val fromUser: String = "",
+    val toUser: String = "",
+    val amount: Double = 0.0,
+    val date: Timestamp? = null,
+    val undone: Boolean = false
 )
 
 // One line of a recipe, e.g. 2 pcs egg or 300 g rice.
