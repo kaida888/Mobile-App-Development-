@@ -2,4 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- 大头 palette -->
+    <color name="card">#FFFAF7</color>
+    <color name="pistachio">#C9EBCB</color>
+    <color name="butter">#FFE89A</color>
+    <color name="tab_green">#CDEBD5</color>
+    <color name="sky">#D6ECF9</color>
+    <color name="blush">#FFE3EB</color>
+    <color name="peach">#FBDDBD</color>
+    <color name="lavender">#E5DDF8</color>
+    <color name="coral">#F7B5AE</color>
+    <color name="cocoa">#5C4033</color>
+    <color name="cocoa_mid">#7D6253</color>
+    <color name="line">#EADDD3</color>
+    <color name="focus">#8FC4E8</color>
+    <color name="error_text">#A23B32</color>
+    <color name="gingham_base">#FFF3F6</color>
+    <color name="gingham_soft">#FFE3EB</color>
+    <color name="gingham_deep">#FFD0DD</color>
 </resources>

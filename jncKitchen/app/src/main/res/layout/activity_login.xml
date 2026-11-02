@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.example.jnckitchen.ui.common.GinghamView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ScrollView
+        android:id="@+id/login_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:padding="@dimen/space_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_24"
+            android:paddingTop="@dimen/space_40"
+            android:paddingEnd="@dimen/space_24"
+            android:paddingBottom="@dimen/space_32">
+
+            <ImageView
+                android:layout_width="136dp"
+                android:layout_height="147dp"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="@string/logo_description"
+                android:src="@drawable/ic_mascot_wave" />
+
+            <TextView
+                style="@style/Text.Datou.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:gravity="center"
+                android:text="@string/login_title" />
+
+            <TextView
+                style="@style/Text.Datou.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/login_subtitle" />
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/login_email"
+                android:text="@string/label_email" />
+
+            <LinearLayout
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_mail" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/login_email"
+                    style="@style/Widget.Datou.Input"
+                    android:autofillHints="emailAddress"
+                    android:hint="@string/hint_email"
+                    android:imeOptions="actionNext"
+                    android:inputType="textEmailAddress" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/login_password"
+                android:text="@string/label_password" />
+
+            <LinearLayout
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_lock" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/login_password"
+                    style="@style/Widget.Datou.Input"
+                    android:autofillHints="password"
+                    android:hint="@string/hint_password"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword" />
+
+                <ImageButton
+                    android:id="@+id/login_show_password"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="-12dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/show_password"
+                    android:src="@drawable/ic_eye" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/login_error"
+                style="@style/Text.Datou.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:visibility="gone" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/login_button"
+                style="@style/Widget.Datou.Button.Primary"
+                android:layout_marginTop="@dimen/space_40"
+                android:text="@string/action_log_in" />
+
+            <TextView
+                style="@style/Text.Datou.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:gravity="center"
+                android:text="@string/or" />
+
+            <LinearLayout
+                android:id="@+id/login_google"
+                style="@style/Widget.Datou.Button.Secondary.Row"
+                android:layout_marginTop="@dimen/space_16">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_google"
+                    android:paddingBottom="2dp"/>
+
+                <TextView
+                    style="@style/Text.Datou.ButtonLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_8"
+                    android:text="@string/action_google" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="@dimen/space_16" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text.Datou.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_new_here" />
+
+                <TextView
+                    android:id="@+id/login_sign_up"
+                    style="@style/Text.Datou.Link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/space_8"
+                    android:paddingEnd="@dimen/space_8"
+                    android:text="@string/action_sign_up" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

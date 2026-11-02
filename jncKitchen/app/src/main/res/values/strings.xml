@@ -1,3 +1,24 @@
 <resources>
     <string name="app_name">jncKitchen</string>
+    <string name="logo_description">大头 fridge mascot waving</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Your fridge missed you.</string>
+    <string name="login_new_here">New here?</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="hint_email">you@example.com</string>
+    <string name="hint_password">Your password</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="or">or</string>
+    <string name="action_log_in">Log in</string>
+    <string name="action_google">Continue with Google</string>
+    <string name="action_sign_up">Sign up</string>
+    <string name="register_coming">The sign up screen is coming next.</string>
+    <string name="error_email_empty">Enter your email.</string>
+    <string name="error_password_empty">Enter your password.</string>
+    <string name="error_wrong_login">That email or password isn\'t right. Try again.</string>
+    <string name="error_network">Can\'t connect. Check your internet and try again.</string>
+    <string name="error_google">Google sign-in didn\'t work. Try again or use your email.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
 </resources>
