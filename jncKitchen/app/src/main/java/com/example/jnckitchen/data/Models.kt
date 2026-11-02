@@ -115,3 +115,14 @@ data class Message(
     val text: String = "",
     @ServerTimestamp val sentAt: Timestamp? = null   // The server fills in the time by itself
 )
+
+//One saved notification for the Notifications page (users/{uid}/notifications)
+data class AppNotification(
+    @DocumentId val id: String = "",
+    val type: String = "",            // expiry, cleaning, nudge, expense, settle or chat
+    val title: String = "",           // Like "Tofu expires today"
+    val body: String = "",            // Like "Rere · Fridge"
+    val destination: String = "",     // The screen to open when tapped (see Destinations)
+    val read: Boolean = false,        // false = shows the unread dot
+    @ServerTimestamp val createdAt: Timestamp? = null   // The server fills in the time by itself
+)

@@ -21,10 +21,12 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     // This runs when a push notification arrives while the app is open.
     // (when the app is closed, Android shows the notification by itself)
+    // The screen to open comes from the message's data: "destination" (like "fridge").
     override fun onMessageReceived(message: RemoteMessage) {
         val title = message.notification?.title ?: message.data["title"] ?: "jncKitchen"
         val body = message.notification?.body ?: message.data["body"] ?: return
-        NotificationHelper.show(applicationContext, title, body)
+        val destination = message.data[NotificationHelper.EXTRA_DESTINATION] ?: Destinations.HOME
+        NotificationHelper.show(applicationContext, title, body, destination, message.data[NotificationHelper.EXTRA_NOTIFICATION_ID])
     }
 
     companion object {
