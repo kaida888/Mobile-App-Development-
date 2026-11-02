@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/space_8"
+    android:background="@drawable/bg_panel"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_16"
+    android:paddingTop="@dimen/space_16"
+    android:paddingEnd="@dimen/space_16"
+    android:paddingBottom="@dimen/space_16">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/add_back"
+            style="@style/Widget.Datou.BackButton" />
+
+        <TextView
+            android:id="@+id/add_title"
+            style="@style/Text.Datou.H3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/add_delete"
+            style="@style/Text.Datou.Link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/space_8"
+            android:text="@string/add_item_delete"
+            android:textColor="@color/error_text"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/space_16"
+        android:layout_weight="1"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@id/add_name"
+                android:text="@string/add_item_name" />
+
+            <LinearLayout
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8">
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/add_name"
+                    style="@style/Widget.Datou.Input"
+                    android:layout_marginStart="0dp"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:text="@string/add_item_category" />
+
+            <LinearLayout
+                android:id="@+id/add_categories"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8" />
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/add_amount"
+                android:text="@string/add_item_amount" />
+
+            <LinearLayout
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8">
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/add_amount"
+                    style="@style/Widget.Datou.Input"
+                    android:layout_marginStart="0dp"
+                    android:hint="500"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="numberDecimal" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/add_units"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8" />
+
+            <LinearLayout
+                android:id="@+id/add_own_unit_row"
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8"
+                android:visibility="gone">
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/add_own_unit"
+                    style="@style/Widget.Datou.Input"
+                    android:layout_marginStart="0dp"
+                    android:hint="@string/add_item_own_unit"
+                    android:importantForAutofill="no"
+                    android:inputType="text" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/add_quantity"
+                android:text="@string/add_item_quantity" />
+
+            <LinearLayout
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8">
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/add_quantity"
+                    style="@style/Widget.Datou.Input"
+                    android:layout_marginStart="0dp"
+                    android:hint="1"
+                    android:importantForAutofill="no"
+                    android:inputType="numberDecimal" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/add_total"
+                style="@style/Text.Datou.Sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/add_bought"
+                    style="@style/Text.Datou.Name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/add_bought_change"
+                    style="@style/Text.Datou.Link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/space_8"
+                    android:paddingTop="@dimen/space_8"
+                    android:paddingEnd="@dimen/space_8"
+                    android:paddingBottom="@dimen/space_8"
+                    android:text="@string/add_item_change" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:text="@string/add_item_expiry" />
+
+            <LinearLayout
+                android:id="@+id/add_expiry_row"
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_cal" />
+
+                <TextView
+                    android:id="@+id/add_expiry"
+                    style="@style/Text.Datou"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_8"
+                    android:layout_weight="1"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/add_expiry_quick"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8" />
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:text="@string/add_item_owner" />
+
+            <LinearLayout
+                android:id="@+id/add_owners"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8" />
+
+            <TextView
+                android:id="@+id/add_error"
+                style="@style/Text.Datou.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/add_save"
+        style="@style/Widget.Datou.Button.Primary"
+        android:layout_marginTop="@dimen/space_16"
+        android:text="@string/action_save" />
+</LinearLayout>
