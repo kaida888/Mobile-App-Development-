@@ -3,6 +3,7 @@ package com.example.jnckitchen.data
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
+import com.google.firebase.auth.GoogleAuthProvider
 
 class AuthRepository(
     private val auth: FirebaseAuth = FirebaseAuth.getInstance(),
@@ -24,6 +25,18 @@ class AuthRepository(
 
     suspend fun signIn(email: String, password: String) {
         auth.signInWithEmailAndPassword(email.trim(), password).await()
+    }
+
+    /** Sign in with a Google ID token. Creates the users/{uid} document on first login. */
+    suspend fun signInWithGoogle(idToken: String): User {
+        val credential = GoogleAuthProvider.getCredential(idToken, null)
+        val firebaseUser = auth.signInWithCredential(credential).await().user
+            ?: error("Google sign-in failed")
+        val userRef = db.collection("users").document(firebaseUser.uid)
+        userRef.get().await().toObject(User::class.java)?.let { return it }
+        val user = User(id = firebaseUser.uid, name = firebaseUser.displayName ?: "")
+        userRef.set(user).await()
+        return user
     }
 
     fun signOut() = auth.signOut()
