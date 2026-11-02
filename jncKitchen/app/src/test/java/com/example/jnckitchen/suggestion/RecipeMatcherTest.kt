@@ -22,7 +22,8 @@ class RecipeMatcherTest {
         Item(
             name = name,
             unit = unit,
-            totalQuantity = qty,
+            unitSize = qty,
+            quantity = 1.0,
             expiryDate = expiresInDays?.let { Timestamp((now + it * day) / 1000, 0) }
         )
 

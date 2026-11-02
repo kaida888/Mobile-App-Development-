@@ -39,7 +39,7 @@ object RecipeMatcher {
         // The fridge items without the empty and expired ones.
         // They are grouped by name, so "egg" and "Eggs" go in the same group.
         val fridge: Map<String, List<Item>> = items
-            .filter { it.totalQuantity > 0 && !isExpired(it, nowMillis) }
+            .filter { it.quantity > 0 && !isExpired(it, nowMillis) }
             .groupBy { normalizeName(it.name) }
 
         // This checks every recipe, hides the ones missing too much, then sorts them.
@@ -91,10 +91,11 @@ object RecipeMatcher {
             }
 
             // The amounts are changed to the same unit first (kg to g, l to ml).
+            // (a fridge item's amount is amount per item x quantity, like 2 x 500 ml = 1000 ml)
             // Then only the fridge items with the same unit are added up.
             val (needed, neededUnit) = toBaseUnit(ingredient.quantity, ingredient.unit)
             val comparable = inFridge
-                .map { toBaseUnit(it.totalQuantity, it.unit) }
+                .map { toBaseUnit(it.totalAmount(), it.unit) }
                 .filter { it.second == neededUnit }
 
             when {
