@@ -35,10 +35,12 @@
                 android:background="@color/cocoa" />
 
             <LinearLayout
+                android:id="@+id/tab_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/tab_green"
                 android:clipChildren="false"
+                android:clipToPadding="false"
                 android:orientation="horizontal"
                 android:paddingStart="8dp"
                 android:paddingTop="16dp"
