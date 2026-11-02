@@ -12,7 +12,20 @@
           "package_name": "com.example.jnckitchen"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "846402901144-afa8alcrk57lloe7q8c1lj7r8jsdho5n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.jnckitchen",
+            "certificate_hash": "43c64534c921079913ccc99bf35e51b2b3477247"
+          }
+        },
+        {
+          "client_id": "846402901144-flj74i9siptvr3go50tiul7q2eeii6eb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDOE1inznU84SAeqsuphxZOV37p2ymXC28"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "846402901144-flj74i9siptvr3go50tiul7q2eeii6eb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
