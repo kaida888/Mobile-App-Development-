@@ -55,6 +55,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
     }
 
     private fun render() {
+        if (view == null) return   // (the Filter sheet can still be open after this screen has closed)
         val page = requireView()
         val onShelf = category?.let { cat -> items.filter { it.category == cat } }
             ?: items.filter { it.ownerId == ownerId }

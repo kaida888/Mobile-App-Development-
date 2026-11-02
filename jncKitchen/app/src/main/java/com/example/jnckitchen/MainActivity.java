@@ -26,6 +26,7 @@ import com.example.jnckitchen.notifications.CleaningReminderWorker;
 import com.example.jnckitchen.notifications.ExpiryReminderWorker;
 import com.example.jnckitchen.ui.common.FullScreen;
 import com.example.jnckitchen.ui.common.PlaceholderFragment;
+import com.example.jnckitchen.ui.cook.CookFragment;
 import com.example.jnckitchen.ui.fridge.FridgeFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -33,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int[] TAB_IDS = {R.id.tab_home, R.id.tab_fridge, R.id.tab_cook, R.id.tab_shop, R.id.tab_house};
     private static final String[] TAB_TITLES = {"Home", "Fridge", "Cook", "Shop", "House"};
     private static final int FRIDGE_TAB = 1;
+    private static final int COOK_TAB = 2;
     private static final String KEY_TAB = "current_tab";
 
     private int currentTab = FRIDGE_TAB;
@@ -106,6 +108,7 @@ public class MainActivity extends AppCompatActivity {
     // TODO: return the real screens here as they get built.
     private Fragment screenFor(int index) {
         if (index == FRIDGE_TAB) return new FridgeFragment();
+        if (index == COOK_TAB) return new CookFragment();
         return PlaceholderFragment.newInstance(TAB_TITLES[index]);
     }
 
