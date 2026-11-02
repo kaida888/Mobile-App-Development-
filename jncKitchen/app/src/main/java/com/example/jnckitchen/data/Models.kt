@@ -83,6 +83,15 @@ data class Recipe(
     val servings: Int = 0             // The number of people the recipe is for
 )
 
+//Chat message
+data class Message(
+    @DocumentId val id: String = "",
+    val senderId: String = "",
+    val senderName: String = "",            // The sender's name when they sent it
+    val text: String = "",
+    @ServerTimestamp val sentAt: Timestamp? = null   // The server fills in the time by itself
+)
+
 
 
 
