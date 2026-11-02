@@ -53,9 +53,19 @@ public class MainActivity extends AppCompatActivity {
                 SystemBarStyle.Companion.light(Color.TRANSPARENT, Color.TRANSPARENT),
                 SystemBarStyle.Companion.light(Color.TRANSPARENT, Color.TRANSPARENT));
         setContentView(R.layout.activity_main);
+        // The green tab bar reaches the screen edges, so it pads its tabs instead of the whole page.
+        View tabBar = findViewById(R.id.tab_bar);
+        View tabRow = findViewById(R.id.tab_row);
+        View container = findViewById(R.id.main_container);
+        int tabRowStart = tabRow.getPaddingStart();
+        int tabRowEnd = tabRow.getPaddingEnd();
+        int tabRowBottom = tabRow.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            boolean hasTabs = tabBar.getVisibility() == View.VISIBLE;
+            v.setPadding(0, bars.top, 0, 0);
+            container.setPadding(bars.left, 0, bars.right, hasTabs ? 0 : bars.bottom);
+            tabRow.setPadding(tabRowStart + bars.left, tabRow.getPaddingTop(), tabRowEnd + bars.right, tabRowBottom + bars.bottom);
             return insets;
         });
 
@@ -103,6 +113,7 @@ public class MainActivity extends AppCompatActivity {
                 .commit();
         highlightTab();
         findViewById(R.id.tab_bar).setVisibility(View.VISIBLE);
+        ViewCompat.requestApplyInsets(findViewById(R.id.main));
     }
 
     // TODO: return the real screens here as they get built.
@@ -127,6 +138,7 @@ public class MainActivity extends AppCompatActivity {
     private void updateTabBar() {
         Fragment current = getSupportFragmentManager().findFragmentById(R.id.main_container);
         findViewById(R.id.tab_bar).setVisibility(current instanceof FullScreen ? View.GONE : View.VISIBLE);
+        ViewCompat.requestApplyInsets(findViewById(R.id.main));
     }
 
     // NEW: This creates the notification channel, asks for permission, and saves the token.
