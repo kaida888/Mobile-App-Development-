@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "846402901144-84ssnp02nrk2hu1r7uoasm3hdsssc6v4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.jnckitchen",
+            "certificate_hash": "c4926183ccae6176ab618ed41778c972a5118e73"
+          }
+        },
+        {
           "client_id": "846402901144-afa8alcrk57lloe7q8c1lj7r8jsdho5n.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
