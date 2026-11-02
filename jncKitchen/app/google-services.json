@@ -14,11 +14,27 @@
       },
       "oauth_client": [
         {
+          "client_id": "846402901144-23befv8feitcfam2f4k6dub7bs8qa8gu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.jnckitchen",
+            "certificate_hash": "a3e3518351d759dc9e1cc67d4fdab03b2223f6c7"
+          }
+        },
+        {
           "client_id": "846402901144-afa8alcrk57lloe7q8c1lj7r8jsdho5n.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.jnckitchen",
             "certificate_hash": "43c64534c921079913ccc99bf35e51b2b3477247"
+          }
+        },
+        {
+          "client_id": "846402901144-nhihfs60vhf6qv44iu5jssc19niaeo70.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.jnckitchen",
+            "certificate_hash": "308bb10cc927083c26c1bc795a98fea15180ac85"
           }
         },
         {
