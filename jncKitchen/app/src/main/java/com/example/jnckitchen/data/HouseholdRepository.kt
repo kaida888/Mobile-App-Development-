@@ -16,7 +16,7 @@ import kotlinx.coroutines.tasks.await
  *   households/{householdId}   -> { name, inviteCode, memberIds }   (members can read it)
  *   inviteCodes/{CODE}         -> { householdId }                   (readable only by exact code, never listed)
  *
- * Joining reads inviteCodes/{CODE} directly. It never searches the households collection,
+ * Joining reads inviteCodes/{CODE} directly. It never searches the s collection,
  * because the security rules do not allow browsing other households.
  */
 class HouseholdRepository(
@@ -31,7 +31,7 @@ class HouseholdRepository(
      * Create a household. The creator becomes the first member and gets a fresh invite code.
      * The household and its code are saved together in one batch, so you never get one without the other.
      */
-    suspend fun createHousehold(name: String): Household {
+    suspend fun createHousehold(name: String): HouseholdId {
         val uid = auth.currentUser?.uid ?: error("Not signed in")
         val cleanName = name.trim()
         val ref = households.document()
