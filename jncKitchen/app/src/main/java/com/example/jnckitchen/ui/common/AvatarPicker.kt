@@ -2,9 +2,9 @@ package com.example.jnckitchen.ui.common
 
 import android.content.Context
 import android.graphics.Color
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
@@ -13,6 +13,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import com.example.jnckitchen.R
 import com.example.jnckitchen.util.ImageUtils
@@ -54,6 +55,17 @@ class AvatarPicker @JvmOverloads constructor(
         render()
     }
 
+    // On narrow phones the circles shrink so all the tiles still fit in one row.
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val perTile = MeasureSpec.getSize(widthMeasureSpec) / tiles.size
+        val size = minOf(dp(40), perTile - dp(2))
+        tiles.values.forEach { tile ->
+            tile.circle.layoutParams.width = size
+            tile.circle.layoutParams.height = size
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+    }
+
     fun setLetterFromName(name: String) {
         letterView.text = name.trim().take(1).uppercase().ifEmpty { "N" }
     }
@@ -76,8 +88,8 @@ class AvatarPicker @JvmOverloads constructor(
 
         letterView.apply {
             gravity = Gravity.CENTER
-            textSize = 18f
-            typeface = Typeface.DEFAULT_BOLD
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18f) // Part of the picture, so it ignores font scale.
+            typeface = ResourcesCompat.getFont(context, R.font.nunito_bold)
             setTextColor(cocoa)
             text = "N"
         }

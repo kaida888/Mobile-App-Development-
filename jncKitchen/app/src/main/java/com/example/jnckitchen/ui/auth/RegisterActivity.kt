@@ -1,7 +1,6 @@
 package com.example.jnckitchen.ui.auth
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.text.InputType
 import android.util.Patterns
@@ -10,19 +9,16 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.example.jnckitchen.R
 import com.example.jnckitchen.data.AuthRepository
 import com.example.jnckitchen.data.ProfileRepository
 import com.example.jnckitchen.ui.common.AvatarPicker
+import com.example.jnckitchen.ui.common.setUpPanelScreen
 import com.example.jnckitchen.ui.household.HouseholdSetupActivity
 import com.example.jnckitchen.util.ImageUtils
 import com.google.firebase.FirebaseNetworkException
@@ -58,17 +54,7 @@ class RegisterActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        )
-        setContentView(R.layout.activity_register)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.register_scroll)) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
-            val gap = resources.getDimensionPixelSize(R.dimen.space_16)
-            v.setPadding(bars.left + gap, bars.top + gap, bars.right + gap, bars.bottom + gap)
-            insets
-        }
+        setUpPanelScreen(R.layout.activity_register, R.id.register_scroll)
 
         avatar = findViewById(R.id.register_avatar)
         name = findViewById(R.id.register_name)
@@ -137,8 +123,10 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun togglePassword(button: ImageButton) {
         val hidden = password.inputType and InputType.TYPE_TEXT_VARIATION_PASSWORD == InputType.TYPE_TEXT_VARIATION_PASSWORD
+        val font = password.typeface // Changing the input type resets it to monospace.
         password.inputType = InputType.TYPE_CLASS_TEXT or
             if (hidden) InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD else InputType.TYPE_TEXT_VARIATION_PASSWORD
+        password.typeface = font
         password.setSelection(password.text.length)
         button.contentDescription = getString(if (hidden) R.string.hide_password else R.string.show_password)
     }

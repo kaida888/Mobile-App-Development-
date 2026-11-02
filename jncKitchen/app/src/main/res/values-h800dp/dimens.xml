@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tall screens have room for the full-size mascot and spacing. -->
+    <dimen name="panel_padding_top">40dp</dimen>
+    <dimen name="panel_padding_bottom">32dp</dimen>
+    <dimen name="panel_button_gap">40dp</dimen>
+    <dimen name="login_mascot_width">136dp</dimen>
+    <dimen name="login_mascot_height">147dp</dimen>
+    <dimen name="register_mascot_width">95dp</dimen>
+    <dimen name="register_mascot_height">103dp</dimen>
+</resources>

@@ -26,7 +26,7 @@
     <string name="label_avatar">Choose your avatar</string>
     <string name="label_name">Name</string>
     <string name="hint_name">Your name</string>
-    <string name="hint_new_password">At least 8 characters</string>
+    <string name="hint_new_password">Min. 8 characters</string>
     <string name="action_create_account">Create account</string>
     <string name="action_back">Back</string>
     <string name="avatar_none">No avatar, use your letter</string>

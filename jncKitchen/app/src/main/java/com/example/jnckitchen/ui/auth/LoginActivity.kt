@@ -1,18 +1,13 @@
 package com.example.jnckitchen.ui.auth
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
@@ -21,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.jnckitchen.MainActivity
 import com.example.jnckitchen.R
 import com.example.jnckitchen.data.AuthRepository
+import com.example.jnckitchen.ui.common.setUpPanelScreen
 import com.example.jnckitchen.ui.household.HouseholdSetupActivity
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -48,19 +44,7 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        // Dark status bar icons, because this app always has a light look.
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        )
-        setContentView(R.layout.activity_login)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.login_scroll)) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
-            val side = resources.getDimensionPixelSize(R.dimen.space_16)
-            val vertical = resources.getDimensionPixelSize(R.dimen.space_16)
-            v.setPadding(bars.left + side, bars.top + vertical + 4, bars.right + side, bars.bottom + vertical)
-            insets
-        }
+        setUpPanelScreen(R.layout.activity_login, R.id.login_scroll)
 
         email = findViewById(R.id.login_email)
         password = findViewById(R.id.login_password)
@@ -143,8 +127,10 @@ class LoginActivity : AppCompatActivity() {
 
     private fun togglePassword(button: ImageButton) {
         val hidden = password.inputType and InputType.TYPE_TEXT_VARIATION_PASSWORD == InputType.TYPE_TEXT_VARIATION_PASSWORD
+        val font = password.typeface // Changing the input type resets it to monospace.
         password.inputType = InputType.TYPE_CLASS_TEXT or
             if (hidden) InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD else InputType.TYPE_TEXT_VARIATION_PASSWORD
+        password.typeface = font
         password.setSelection(password.text.length)
         button.contentDescription = getString(if (hidden) R.string.hide_password else R.string.show_password)
     }
