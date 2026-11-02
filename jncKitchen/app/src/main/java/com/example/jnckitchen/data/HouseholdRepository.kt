@@ -4,71 +4,98 @@ import com.example.jnckitchen.util.InviteCodeGenerator
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 
+/**
+ * Households and invite codes.
+ *
+ *   households/{householdId}   -> { name, inviteCode, memberIds }   (members can read it)
+ *   inviteCodes/{CODE}         -> { householdId }                   (readable only by exact code, never listed)
+ *
+ * Joining reads inviteCodes/{CODE} directly. It never searches the households collection,
+ * because the security rules do not allow browsing other households.
+ */
 class HouseholdRepository(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
 ) {
 
     private val households = db.collection("households")
+    private val inviteCodes = db.collection("inviteCodes")
 
-    /** Create a household. The creator becomes the first member and gets a fresh invite code. */
-    suspend fun createHousehold(name: String): HouseholdId {
+    /**
+     * Create a household. The creator becomes the first member and gets a fresh invite code.
+     * The household and its code are saved together in one batch, so you never get one without the other.
+     */
+    suspend fun createHousehold(name: String): Household {
         val uid = auth.currentUser?.uid ?: error("Not signed in")
+        val cleanName = name.trim()
         val ref = households.document()
-        val household = HouseholdId(
-            name = name.trim(),
-            inviteCode = uniqueInviteCode(),
-            memberIds = listOf(uid)
-        )
-        ref.set(household).await()
-        db.collection("users").document(uid).update("householdId", ref.id).await()
-        return household.copy(id = ref.id)
+
+        repeat(MAX_CODE_ATTEMPTS) {
+            val code = InviteCodeGenerator.generate()
+            val household = Household(name = cleanName, inviteCode = code, memberIds = listOf(uid))
+
+            val batch = db.batch()
+            batch.set(ref, household)
+            batch.set(inviteCodes.document(code), mapOf("householdId" to ref.id))
+
+            try {
+                batch.commit().await()
+            } catch (e: FirebaseFirestoreException) {
+                // The rules refuse to overwrite an existing code, so a taken code shows up as
+                // PERMISSION_DENIED. Try another code.
+                if (e.code == FirebaseFirestoreException.Code.PERMISSION_DENIED) return@repeat
+                throw e
+            }
+
+            db.collection("users").document(uid).update("householdId", ref.id).await()
+            return household.copy(id = ref.id)
+        }
+        error("Could not create the household. Check your internet and the Firestore rules, then try again.")
     }
 
-    /** Join with a code. Throws IllegalArgumentException if no household has that code. */
-    suspend fun joinHousehold(code: String): HouseholdId {
+    /** Join with a code. Throws IllegalArgumentException if the code does not exist. */
+    suspend fun joinHousehold(code: String): Household {
         val uid = auth.currentUser?.uid ?: error("Not signed in")
-        val snap = households
-            .whereEqualTo("inviteCode", code.trim().uppercase())
-            .limit(1)
-            .get()
-            .await()
-        val doc = snap.documents.firstOrNull()
+        val cleanCode = code.trim().uppercase()
+        // Also stops "/" and other characters that cannot be part of a document id
+        if (!CODE_FORMAT.matches(cleanCode)) throw IllegalArgumentException("Invalid invite code")
+
+        // Direct lookup by document id (not a search)
+        val codeDoc = inviteCodes.document(cleanCode).get().await()
+        val householdId = codeDoc.getString("householdId")
             ?: throw IllegalArgumentException("Invalid invite code")
 
+        val ref = households.document(householdId)
         // arrayUnion adds the user only once, even if they tap "join" twice
-        doc.reference.update("memberIds", FieldValue.arrayUnion(uid)).await()
-        db.collection("users").document(uid).update("householdId", doc.id).await()
+        ref.update("memberIds", FieldValue.arrayUnion(uid)).await()
+        db.collection("users").document(uid).update("householdId", householdId).await()
 
-        return doc.reference.get().await().toObject(HouseholdId::class.java)
+        // Only possible now that we are a member
+        return ref.get().await().toObject(Household::class.java)
             ?: error("Household not found")
     }
 
-    /** Live updates (e.g. when someone new joins). */
-    fun observeHousehold(householdId: String): Flow<HouseholdId?> = callbackFlow {
+    /** Live updates (e.g. when someone new joins). Only works for members of that household. */
+    fun observeHousehold(householdId: String): Flow<Household?> = callbackFlow {
         val registration = households.document(householdId)
             .addSnapshotListener { snap, error ->
                 if (error != null) {
                     close(error)
                     return@addSnapshotListener
                 }
-                trySend(snap?.toObject(HouseholdId::class.java))
+                trySend(snap?.toObject(Household::class.java))
             }
         awaitClose { registration.remove() }
     }
 
-    private suspend fun uniqueInviteCode(): String {
-        repeat(5) {
-            val code = InviteCodeGenerator.generate()
-            val taken = !households.whereEqualTo("inviteCode", code)
-                .limit(1).get().await().isEmpty
-            if (!taken) return code
-        }
-        error("Could not generate a unique invite code")
+    private companion object {
+        const val MAX_CODE_ATTEMPTS = 5
+        val CODE_FORMAT = Regex("[A-Z0-9]{4,12}")
     }
 }
