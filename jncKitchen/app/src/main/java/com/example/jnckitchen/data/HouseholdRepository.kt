@@ -81,6 +81,20 @@ class HouseholdRepository(
             ?: error("Household not found")
     }
 
+    /** Rename the household. Any member can do this. */
+    suspend fun renameHousehold(householdId: String, newName: String) {
+        val cleanName = newName.trim()
+        require(cleanName.isNotEmpty()) { "Name cannot be empty" }
+        households.document(householdId).update("name", cleanName).await()
+    }
+
+    /** Leave the household. Things you added (items, expenses) stay behind for the others. */
+    suspend fun leaveHousehold(householdId: String) {
+        val uid = auth.currentUser?.uid ?: error("Not signed in")
+        households.document(householdId).update("memberIds", FieldValue.arrayRemove(uid)).await()
+        db.collection("users").document(uid).update("householdId", "").await()
+    }
+
     /** Live updates (e.g. when someone new joins). Only works for members of that household. */
     fun observeHousehold(householdId: String): Flow<Household?> = callbackFlow {
         val registration = households.document(householdId)
