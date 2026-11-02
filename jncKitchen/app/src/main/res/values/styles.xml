@@ -12,6 +12,14 @@
         <item name="android:layout_marginStart">@dimen/space_8</item>
         <item name="android:layout_marginEnd">@dimen/space_8</item>
     </style>
+
+    <style name="Text.Datou.Title.Header">
+        <item name="android:textSize">24sp</item>
+        <item name="android:lineSpacingExtra">0sp</item>
+        <item name="android:lineSpacingMultiplier">0.85</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
     <style name="Text.Datou.Body">
         <item name="android:textSize">15sp</item>
         <item name="android:textColor">@color/cocoa_mid</item>
