@@ -218,10 +218,14 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             }
             card.findViewById<TextView>(R.id.home_recipe_name).text = recipe.name
 
-            val count = getString(R.string.home_ingredients, match.have.size, recipe.ingredients.size)
-            val missing = (match.missing + match.notEnough).map { it.name }
             card.findViewById<TextView>(R.id.home_recipe_info).text =
-                if (missing.isEmpty()) count else getString(R.string.home_missing, count, missing.joinToString(", "))
+                getString(R.string.home_ingredients, match.have.size, recipe.ingredients.size)
+            // Kept but invisible when nothing is missing, so every card stays the same height.
+            val missing = (match.missing + match.notEnough).map { it.name }
+            card.findViewById<TextView>(R.id.home_recipe_missing).apply {
+                text = getString(R.string.home_missing, missing.joinToString(", "))
+                visibility = if (missing.isEmpty()) View.INVISIBLE else View.VISIBLE
+            }
 
             val open = View.OnClickListener { openScreen(RecipeDetailFragment.newInstance(recipe.id)) }
             card.setOnClickListener(open)

@@ -28,5 +28,5 @@
 
     <string name="home_cook">Cook</string>
     <string name="home_ingredients">%1$d/%2$d ingredients</string>
-    <string name="home_missing">%1$s · Missing: %2$s</string>
+    <string name="home_missing">Missing: %1$s</string>
 </resources>
