@@ -30,18 +30,20 @@ import com.example.jnckitchen.ui.cook.CookFragment;
 import com.example.jnckitchen.ui.fridge.FridgeFragment;
 import com.example.jnckitchen.ui.house.HouseFragment;
 import com.example.jnckitchen.ui.shop.ShopFragment;
+import com.example.jnckitchen.ui.home.HomeFragment;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final int[] TAB_IDS = {R.id.tab_home, R.id.tab_fridge, R.id.tab_cook, R.id.tab_shop, R.id.tab_house};
     private static final String[] TAB_TITLES = {"Home", "Fridge", "Cook", "Shop", "House"};
-    private static final int FRIDGE_TAB = 1;
-    private static final int COOK_TAB = 2;
-    private static final int HOUSE_TAB = 4;
+    public static final int FRIDGE_TAB = 1;
+    public static final int COOK_TAB = 2;
+    public static final int HOUSE_TAB = 4;
     private static final int SHOP_TAB = 3;
+    private static final int HOME_TAB = 0;
     private static final String KEY_TAB = "current_tab";
 
-    private int currentTab = FRIDGE_TAB;
+    private int currentTab = HOME_TAB;
 
     // NEW: This asks the user for the notification permission. (only needed on Android 13+)
     // (if the user says no, the app still works, it just doesn't show notifications)
@@ -82,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             selectTab(FRIDGE_TAB);
         } else {
-            currentTab = savedInstanceState.getInt(KEY_TAB, FRIDGE_TAB);
+            currentTab = savedInstanceState.getInt(KEY_TAB, HOME_TAB);
             highlightTab();
             updateTabBar();
         }
@@ -109,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // This opens a tab and closes any screens that were open on top of the old one.
-    private void selectTab(int index) {
+    public void selectTab(int index) {
         currentTab = index;
         getSupportFragmentManager().popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
         getSupportFragmentManager().beginTransaction()
@@ -126,6 +128,7 @@ public class MainActivity extends AppCompatActivity {
         if (index == COOK_TAB) return new CookFragment();
         if (index == HOUSE_TAB) return new HouseFragment();
         if (index == SHOP_TAB) return new ShopFragment();
+        if (index == HOME_TAB) return new HomeFragment();
         return PlaceholderFragment.newInstance(TAB_TITLES[index]);
     }
 
