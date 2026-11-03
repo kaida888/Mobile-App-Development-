@@ -28,4 +28,9 @@
     <color name="member_2">#CDE6F7</color>
     <color name="member_3">#DDD3F5</color>
     <color name="member_4">#BFE9E2</color>
+    <color name="house_profile">#E8F5FC</color>
+    <color name="status_cooking">#E4F5E4</color>
+    <color name="status_jamming">#FFD6E4</color>
+    <color name="status_sleeping">#DCE3F2</color>
+    <color name="status_out">#FBD3CE</color>
 </resources>
