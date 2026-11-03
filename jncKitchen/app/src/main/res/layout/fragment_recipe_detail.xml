@@ -25,7 +25,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- The recipe's photo (or a pot when it has none). -->
             <FrameLayout
                 android:id="@+id/detail_photo"
                 android:layout_width="match_parent"
@@ -33,9 +32,10 @@
 
                 <ImageView
                     android:id="@+id/ivRecipeImage"
-                    android:layout_width="@dimen/recipe_pot_size"
-                    android:layout_height="@dimen/recipe_pot_size"
-                    android:layout_gravity="center"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/space_32"
+                    android:scaleType="centerInside"
                     android:importantForAccessibility="no"
                     android:src="@drawable/food_pot" />
 

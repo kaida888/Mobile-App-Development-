@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="240dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/space_16"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:paddingBottom="19dp">
+
+    <FrameLayout
+        android:id="@+id/home_recipe_photo_box"
+        android:layout_width="match_parent"
+        android:layout_height="128dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginEnd="3dp"
+        android:background="@drawable/bg_recipe_photo">
+
+        <ImageView
+            android:id="@+id/home_recipe_photo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@color/cocoa" />
+
+    <!-- Every line is one line tall, so all cards are the same size. -->
+    <TextView
+        android:id="@+id/home_recipe_name"
+        style="@style/Text.Datou.Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_16"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="@dimen/space_16"
+        android:ellipsize="end"
+        android:singleLine="true" />
+
+    <TextView
+        android:id="@+id/home_recipe_info"
+        style="@style/Text.Datou.Sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_16"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="@dimen/space_16"
+        android:singleLine="true" />
+
+    <!-- A long list fades out at the end. The full list is on the recipe page. -->
+    <TextView
+        android:id="@+id/home_recipe_missing"
+        style="@style/Text.Datou.Sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_16"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="@dimen/space_16"
+        android:ellipsize="none"
+        android:fadingEdgeLength="32dp"
+        android:requiresFadingEdge="horizontal"
+        android:singleLine="true" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/home_recipe_cook"
+        style="@style/Widget.Datou.Button.Primary"
+        android:layout_marginStart="@dimen/space_16"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="@dimen/space_16"
+        android:minHeight="44dp"
+        android:text="@string/home_cook"
+        android:textSize="15sp" />
+</LinearLayout>

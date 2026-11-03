@@ -1,13 +1,16 @@
 package com.example.jnckitchen.ui.cook
 
+import android.graphics.Outline
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewOutlineProvider
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import com.example.jnckitchen.R
@@ -20,7 +23,7 @@ import com.example.jnckitchen.suggestion.RecipeFilter
 import com.example.jnckitchen.suggestion.RecipeMatch
 import com.example.jnckitchen.suggestion.RecipeMatcher
 import com.example.jnckitchen.ui.common.Choice
-import com.example.jnckitchen.ui.common.clipTopCorners
+import com.example.jnckitchen.ui.common.dp
 import com.example.jnckitchen.ui.common.openScreen
 import com.example.jnckitchen.ui.common.openSheet
 import com.example.jnckitchen.ui.common.outlined
@@ -100,9 +103,21 @@ class CookFragment : Fragment(R.layout.fragment_cook) {
 
         card.findViewById<View>(R.id.recipe_photo).apply {
             setBackgroundResource(R.drawable.bg_recipe_photo)
-            clipTopCorners(21f)
+            // Rounds the photo's top corners to match the card.
+            clipToOutline = true
+            outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: Outline) {
+                    val radius = view.context.dp(21f)
+                    outline.setRoundRect(0, 0, view.width, view.height + radius, radius.toFloat())
+                }
+            }
         }
-        card.findViewById<ImageView>(R.id.recipe_image).showRecipePhoto(recipe.imageUrl)
+        val photoId = context.recipePhoto(recipe)
+        card.findViewById<ImageView>(R.id.recipe_image).apply {
+            isVisible = photoId != 0
+            if (photoId != 0) showRecipePhoto(photoId)
+        }
+        card.findViewById<View>(R.id.recipe_pot).isVisible = photoId == 0
         card.findViewById<TextView>(R.id.recipe_name).text = recipe.name
         card.findViewById<TextView>(R.id.recipe_time).apply {
             text = getString(R.string.cook_minutes, recipe.cookingMinutes)

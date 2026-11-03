@@ -87,7 +87,9 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
         val current = match.recipe
 
         page.findViewById<TextView>(R.id.detail_name).text = current.name
-        page.findViewById<ImageView>(R.id.ivRecipeImage).showRecipePhoto(current.imageUrl)
+        val photoId = requireContext().recipePhoto(current)
+        // The whole photo shows across the banner. Without one, the pot stays small in the middle.
+        if (photoId != 0) page.findViewById<ImageView>(R.id.ivRecipeImage).showRecipePhoto(photoId)
         page.findViewById<TextView>(R.id.detail_time).apply {
             text = getString(R.string.cook_minutes, current.cookingMinutes)
             visibility = if (current.cookingMinutes > 0) View.VISIBLE else View.GONE
