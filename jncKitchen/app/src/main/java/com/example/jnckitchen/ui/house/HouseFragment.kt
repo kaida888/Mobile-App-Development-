@@ -173,7 +173,7 @@ class HouseFragment : Fragment(R.layout.fragment_house) {
         )
     }
 
-    private companion object {
+    companion object {
         val STATUSES = mapOf(
             "studying" to (R.drawable.ic_book to R.color.sky),
             "cooking" to (R.drawable.ic_hat to R.color.status_cooking),
