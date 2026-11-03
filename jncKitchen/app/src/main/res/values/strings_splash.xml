@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_name">大头</string>
+    <string name="splash_tagline">The kitchen you share</string>
+    <string name="splash_continue">Press to continue</string>
+</resources>

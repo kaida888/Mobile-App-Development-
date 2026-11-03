@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splash_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:focusable="true">
+
+    <com.example.jnckitchen.ui.common.GinghamView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Ingredients floating in the corners, like the prototype. -->
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="96dp"
+        android:importantForAccessibility="no"
+        android:rotation="-10"
+        android:src="@drawable/avatar_carrot" />
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="144dp"
+        android:layout_marginEnd="24dp"
+        android:importantForAccessibility="no"
+        android:rotation="8"
+        android:src="@drawable/avatar_egg" />
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="184dp"
+        android:importantForAccessibility="no"
+        android:rotation="7"
+        android:src="@drawable/avatar_tofu" />
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="136dp"
+        android:importantForAccessibility="no"
+        android:rotation="-7"
+        android:src="@drawable/avatar_milk" />
+
+    <LinearLayout
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_panel"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_16"
+        android:paddingTop="@dimen/space_24"
+        android:paddingEnd="@dimen/space_16"
+        android:paddingBottom="28dp">
+
+        <ImageView
+            android:layout_width="148dp"
+            android:layout_height="160dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_mascot_wave" />
+
+        <TextView
+            style="@style/Text.Datou"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:shadowColor="#FFD0DD"
+            android:shadowDx="0"
+            android:shadowDy="6"
+            android:shadowRadius="1"
+            android:text="@string/splash_name"
+            android:textSize="64sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Text.Datou"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/splash_tagline"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/splash_continue"
+        style="@style/Text.Datou.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="112dp"
+        android:text="@string/splash_continue" />
+
+    <LinearLayout
+        android:id="@+id/splash_dots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="72dp"
+        android:orientation="horizontal"
+        android:paddingTop="10dp" />
+</FrameLayout>

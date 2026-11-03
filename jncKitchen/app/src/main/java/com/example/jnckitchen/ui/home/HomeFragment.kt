@@ -71,6 +71,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             background = context.outlined(R.color.blush, radiusDp = 16f)
             setOnClickListener { openWhosHome() }
         }
+        view.findViewById<View>(R.id.home_avatars).setOnClickListener { openWhosHome() }
 
         view.findViewById<View>(R.id.home_bell).setOnClickListener { openScreen(NotificationsFragment()) }
         viewLifecycleOwner.lifecycleScope.launch {
@@ -125,6 +126,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val me = members.firstOrNull { it.id == myId }
         view.findViewById<TextView>(R.id.home_greeting).text = getString(greeting(), me?.name.orEmpty())
         view.findViewById<TextView>(R.id.home_household_name).text = householdName
+        showAvatars(view.findViewById(R.id.home_avatars), members)
 
         renderItems(view.findViewById(R.id.home_items), items)
         renderRecipes(view.findViewById(R.id.home_recipes), items, recipes)
@@ -133,6 +135,27 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val left = tasks.count { myId in it.assigneeIds && !CleaningSchedule.isDoneThisWeek(it, now) }
         view.findViewById<TextView>(R.id.home_cleaning_count).text =
             if (left == 0) getString(R.string.home_no_tasks) else getString(R.string.home_your_tasks, left)
+    }
+
+    // Up to four overlapping member pictures beside the household name, then "+2" for the rest.
+    private fun showAvatars(row: LinearLayout, members: List<User>) {
+        row.removeAllViews()
+        val size = row.context.dp(32f)
+        val sorted = members.sortedWith(compareBy({ it.id != myId }, { it.name.lowercase() }))
+        sorted.take(4).forEachIndexed { index, member ->
+            val avatar = AvatarView(row.context)
+            avatar.bind(member.avatar, member.name)
+            row.addView(avatar, LinearLayout.LayoutParams(size, size).apply {
+                if (index > 0) marginStart = -row.context.dp(8f)
+            })
+        }
+        if (sorted.size > 4) {
+            val more = TextView(row.context, null, 0, R.style.Text_Datou_Sub)
+            more.text = "+${sorted.size - 4}"
+            row.addView(more, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                marginStart = row.context.dp(6f)
+            })
+        }
     }
 
     // The "Who's home" sheet: everyone's status, and you can change yours here too.
