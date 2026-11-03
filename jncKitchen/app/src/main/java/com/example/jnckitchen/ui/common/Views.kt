@@ -47,6 +47,25 @@ fun View.clipTopCorners(radiusDp: Float) {
     clipToOutline = true
 }
 
+// This shows a recipe's photo across the whole width of its box, at the photo's own shape.
+// (so nothing gets cropped or stretched) It returns false when there's no photo, so the pot stays.
+fun ImageView.showRecipePhoto(imageName: String): Boolean {
+    if (imageName.isEmpty()) return false
+    val photoId = resources.getIdentifier(imageName, "drawable", context.packageName)
+    if (photoId == 0) return false
+    setImageResource(photoId)
+    adjustViewBounds = true
+    scaleType = ImageView.ScaleType.FIT_CENTER
+    layoutParams = (layoutParams as FrameLayout.LayoutParams).apply {
+        width = FrameLayout.LayoutParams.MATCH_PARENT
+        height = FrameLayout.LayoutParams.WRAP_CONTENT
+    }
+    (parent as? View)?.let { box ->
+        box.layoutParams = box.layoutParams.apply { height = FrameLayout.LayoutParams.WRAP_CONTENT }
+    }
+    return true
+}
+
 // This shows a person as the first letter of their name in a coloured circle.
 fun TextView.showAvatar(name: String, @ColorRes color: Int) {
     text = name.take(1).uppercase()

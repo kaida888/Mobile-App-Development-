@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.widget.doAfterTextChanged
@@ -19,11 +20,13 @@ import com.example.jnckitchen.suggestion.RecipeFilter
 import com.example.jnckitchen.suggestion.RecipeMatch
 import com.example.jnckitchen.suggestion.RecipeMatcher
 import com.example.jnckitchen.ui.common.Choice
+import com.example.jnckitchen.ui.common.clipTopCorners
 import com.example.jnckitchen.ui.common.openScreen
 import com.example.jnckitchen.ui.common.openSheet
 import com.example.jnckitchen.ui.common.outlined
 import com.example.jnckitchen.ui.common.showChecks
 import com.example.jnckitchen.ui.common.showChoices
+import com.example.jnckitchen.ui.common.showRecipePhoto
 import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 
@@ -95,7 +98,11 @@ class CookFragment : Fragment(R.layout.fragment_cook) {
         val total = match.totalCount
         val have = match.foundCount
 
-        card.findViewById<View>(R.id.recipe_photo).setBackgroundResource(R.drawable.bg_recipe_photo)
+        card.findViewById<View>(R.id.recipe_photo).apply {
+            setBackgroundResource(R.drawable.bg_recipe_photo)
+            clipTopCorners(21f)
+        }
+        card.findViewById<ImageView>(R.id.recipe_image).showRecipePhoto(recipe.imageUrl)
         card.findViewById<TextView>(R.id.recipe_name).text = recipe.name
         card.findViewById<TextView>(R.id.recipe_time).apply {
             text = getString(R.string.cook_minutes, recipe.cookingMinutes)
