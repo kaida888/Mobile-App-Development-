@@ -27,6 +27,7 @@ class AvatarPicker @JvmOverloads constructor(
 ) : LinearLayout(context, attrs) {
 
     var onPickPhoto: (() -> Unit)? = null
+    var onChange: (() -> Unit)? = null
 
     private val cocoa = ContextCompat.getColor(context, R.color.cocoa)
     private val tiles = mutableMapOf<String, Tile>()
@@ -68,6 +69,23 @@ class AvatarPicker @JvmOverloads constructor(
 
     fun setLetterFromName(name: String) {
         letterView.text = name.trim().take(1).uppercase().ifEmpty { "N" }
+    }
+
+    // Shows a saved User.avatar as the current choice.
+    fun setValue(avatar: String) {
+        val key = avatar.removePrefix("avatar_")
+        when {
+            avatar.startsWith("avatar_letter_") -> {
+                val color = key.removePrefix("letter_")
+                if (COLORS.any { it.second == color }) letterColor = color
+                tiles.getValue(LETTER).circle.background = oval(letterColor, dp(2))
+                selected = LETTER
+            }
+            avatar.startsWith("avatar_") && key in tiles -> selected = key
+            avatar.isEmpty() -> selected = LETTER
+            else -> return setPhoto(avatar)
+        }
+        render()
     }
 
     fun setPhoto(base64: String) {
@@ -174,6 +192,7 @@ class AvatarPicker @JvmOverloads constructor(
     }
 
     private fun render() {
+        onChange?.invoke()
         tiles.forEach { (key, tile) ->
             val on = key == selected
             tile.holder.isSelected = on

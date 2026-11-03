@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="edit_picture_title">Profile picture</string>
+    <string name="edit_change_password">Change password</string>
+    <string name="edit_current_password">Current password</string>
+    <string name="edit_new_password">New password</string>
+    <string name="edit_confirm_password">Confirm new password</string>
+    <string name="edit_error_current">Enter your current password.</string>
+    <string name="edit_error_wrong">That password isn\'t right.</string>
+    <string name="edit_error_short">Use at least 8 characters.</string>
+    <string name="edit_error_same">Choose a password different from your current one.</string>
+    <string name="edit_error_match">The passwords don\'t match.</string>
+    <string name="edit_password_changed">Password changed</string>
     <string name="house_title">House</string>
     <string name="house_edit_profile">Edit profile</string>
     <string name="house_edit_household">Edit household</string>

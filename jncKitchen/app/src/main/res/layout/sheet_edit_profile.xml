@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sheet"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_24"
+        android:paddingTop="@dimen/space_8"
+        android:paddingEnd="@dimen/space_24"
+        android:paddingBottom="@dimen/space_24">
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_grab" />
+
+        <TextView
+            style="@style/Text.Datou.H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/house_edit_profile" />
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_16">
+
+            <com.example.jnckitchen.ui.common.AvatarView
+                android:id="@+id/edit_avatar"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_margin="@dimen/space_8" />
+
+            <ImageButton
+                android:id="@+id/edit_picture"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="bottom|end"
+                android:background="@drawable/bg_circle_card"
+                android:contentDescription="@string/edit_picture_title"
+                android:paddingStart="10dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_edit" />
+        </FrameLayout>
+
+        <TextView
+            style="@style/Text.Datou.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:labelFor="@id/edit_name"
+            android:text="@string/label_name" />
+
+        <LinearLayout
+            style="@style/Widget.Datou.InputRow"
+            android:layout_marginTop="@dimen/space_8">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_person" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/edit_name"
+                style="@style/Widget.Datou.Input"
+                android:autofillHints="name"
+                android:hint="@string/hint_name"
+                android:imeOptions="actionNext"
+                android:inputType="textPersonName|textCapWords" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/edit_name_error"
+            style="@style/Text.Datou.Error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/edit_password_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.Datou.H2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:text="@string/edit_change_password" />
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/edit_current"
+                android:text="@string/edit_current_password" />
+
+            <LinearLayout
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_lock" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/edit_current"
+                    style="@style/Widget.Datou.Input"
+                    android:autofillHints="password"
+                    android:imeOptions="actionNext"
+                    android:inputType="textPassword" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/edit_current_error"
+                style="@style/Text.Datou.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/edit_new"
+                android:text="@string/edit_new_password" />
+
+            <LinearLayout
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_lock" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/edit_new"
+                    style="@style/Widget.Datou.Input"
+                    android:autofillHints="newPassword"
+                    android:imeOptions="actionNext"
+                    android:inputType="textPassword" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/edit_new_error"
+                style="@style/Text.Datou.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/Text.Datou.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/edit_confirm"
+                android:text="@string/edit_confirm_password" />
+
+            <LinearLayout
+                style="@style/Widget.Datou.InputRow"
+                android:layout_marginTop="@dimen/space_8">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_lock" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/edit_confirm"
+                    style="@style/Widget.Datou.Input"
+                    android:autofillHints="newPassword"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/edit_confirm_error"
+                style="@style/Text.Datou.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/edit_save"
+            style="@style/Widget.Datou.Button.Primary"
+            android:layout_marginTop="@dimen/space_24"
+            android:text="@string/action_save" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
