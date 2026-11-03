@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="action_rename">Rename</string>
+    <string name="rename_title">Rename household</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="notify_expiry">Expiry alerts</string>
+    <string name="notify_expiry_sub">When food is about to expire</string>
+    <string name="notify_cleaning">Kitchen cleaning reminders</string>
+    <string name="notify_cleaning_sub">When you have a task</string>
+    <string name="notify_nudges">Nudges</string>
+    <string name="notify_nudges_sub">Playful reminders from housemates</string>
+    <string name="action_leave">Leave household</string>
+    <string name="action_stay">Stay</string>
+    <string name="leave_title">Leave %1$s?</string>
+    <string name="leave_body">You\'ll lose access to the shared fridge, cart and chat. You can rejoin later with an invite code.</string>
     <string name="edit_picture_title">Profile picture</string>
     <string name="edit_change_password">Change password</string>
     <string name="edit_current_password">Current password</string>

@@ -33,4 +33,5 @@
     <color name="status_jamming">#FFD6E4</color>
     <color name="status_sleeping">#DCE3F2</color>
     <color name="status_out">#FBD3CE</color>
+    <color name="switch_off">#F1E8E2</color>
 </resources>

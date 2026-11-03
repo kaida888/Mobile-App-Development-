@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginStart="@dimen/space_16"
+    android:layout_marginTop="@dimen/space_8"
+    android:layout_marginEnd="@dimen/space_16"
+    android:background="@drawable/bg_page_top"
+    android:fillViewport="true"
+    android:paddingStart="@dimen/space_24"
+    android:paddingTop="@dimen/space_24"
+    android:paddingEnd="@dimen/space_24"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/space_24">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/edit_household_back"
+                style="@style/Widget.Datou.BackButton" />
+
+            <TextView
+                style="@style/Text.Datou.H3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_8"
+                android:layout_weight="1"
+                android:text="@string/house_edit_household" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Datou.H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_24"
+            android:text="@string/label_household_name" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:background="@drawable/bg_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:clipToPadding="false"
+            android:padding="@dimen/space_16">
+
+            <ImageView
+                android:id="@+id/edit_household_tile"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:importantForAccessibility="no"
+                android:padding="8dp"
+                android:translationY="-3dp"
+                android:src="@drawable/ic_home" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_16"
+                android:layout_marginEnd="@dimen/space_8"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:translationY="-3dp">
+
+                <TextView
+                    android:id="@+id/edit_household_name"
+                    style="@style/Text.Datou.Name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/edit_household_count"
+                    style="@style/Text.Datou.Sub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/edit_household_rename"
+                style="@style/Widget.Datou.Button.Primary"
+                android:layout_width="wrap_content"
+                android:background="@drawable/bg_button_white"
+                android:minWidth="0dp"
+                android:minHeight="40dp"
+                android:paddingStart="@dimen/space_16"
+                android:paddingTop="4dp"
+                android:paddingEnd="@dimen/space_16"
+                android:paddingBottom="8dp"
+                android:text="@string/action_rename"
+                android:textSize="13sp"
+                android:translationY="-3dp"/>
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Datou.H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_24"
+            android:text="@string/label_invite_code" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:background="@drawable/bg_invite_pill"
+            android:gravity="center_vertical"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_16"
+            android:paddingEnd="@dimen/space_16">
+
+            <TextView
+                android:id="@+id/edit_household_code"
+                style="@style/Text.Datou.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="3dp"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:textSize="24sp" />
+
+            <ImageButton
+                android:id="@+id/edit_household_copy"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="3dp"
+                android:background="@drawable/bg_round_button"
+                android:contentDescription="@string/action_copy_code"
+                android:src="@drawable/ic_copy" />
+
+            <ImageButton
+                android:id="@+id/edit_household_share"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="@dimen/space_8"
+                android:layout_marginBottom="3dp"
+                android:background="@drawable/bg_round_button"
+                android:contentDescription="@string/action_share_code"
+                android:src="@drawable/ic_share" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Datou.H2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_24"
+            android:text="@string/notifications_title" />
+
+        <LinearLayout
+            android:id="@+id/edit_household_switches"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:background="@drawable/bg_card"
+            android:divider="@drawable/bg_house_divider"
+            android:orientation="vertical"
+            android:paddingBottom="3dp"
+            android:showDividers="middle" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/edit_household_leave"
+            style="@style/Widget.Datou.Button.Primary"
+            android:layout_marginTop="@dimen/space_24"
+            android:background="@drawable/bg_button_white"
+            android:minHeight="48dp"
+            android:text="@string/action_leave" />
+    </LinearLayout>
+</ScrollView>

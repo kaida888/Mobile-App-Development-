@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sheet"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_24"
+    android:paddingTop="@dimen/space_8"
+    android:paddingEnd="@dimen/space_24"
+    android:paddingBottom="@dimen/space_24">
+
+    <View
+        android:layout_width="48dp"
+        android:layout_height="5dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_grab" />
+
+    <TextView
+        style="@style/Text.Datou.H2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:text="@string/rename_title" />
+
+    <TextView
+        style="@style/Text.Datou.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:labelFor="@id/rename_name"
+        android:text="@string/label_household_name" />
+
+    <LinearLayout
+        style="@style/Widget.Datou.InputRow"
+        android:layout_marginTop="@dimen/space_8">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_home" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/rename_name"
+            style="@style/Widget.Datou.Input"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:maxLength="24" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/rename_error"
+        style="@style/Text.Datou.Error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:visibility="gone" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/rename_save"
+        style="@style/Widget.Datou.Button.Primary"
+        android:layout_marginTop="@dimen/space_24"
+        android:text="@string/action_save" />
+</LinearLayout>
