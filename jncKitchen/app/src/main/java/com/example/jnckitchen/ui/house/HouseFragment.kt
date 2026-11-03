@@ -30,6 +30,7 @@ import com.example.jnckitchen.ui.common.AvatarView
 import com.example.jnckitchen.ui.common.Choice
 import com.example.jnckitchen.ui.common.dp
 import com.example.jnckitchen.ui.common.launchAction
+import com.example.jnckitchen.ui.common.openScreen
 import com.example.jnckitchen.ui.common.openSheet
 import com.example.jnckitchen.ui.common.outlined
 import com.example.jnckitchen.ui.common.showChoices
@@ -78,7 +79,8 @@ class HouseFragment : Fragment(R.layout.fragment_house) {
                 pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
         }
-        listOf(R.id.house_edit_household, R.id.house_cleaning, R.id.house_chat).forEach { id ->
+        view.findViewById<View>(R.id.house_edit_household).setOnClickListener { openScreen(EditHouseholdFragment()) }
+        listOf(R.id.house_cleaning, R.id.house_chat).forEach { id ->
             view.findViewById<View>(id).setOnClickListener {
                 // TODO: open the real screens here as they get built.
                 Toast.makeText(context, R.string.house_coming_soon, Toast.LENGTH_SHORT).show()

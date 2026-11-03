@@ -10,6 +10,8 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.jnckitchen.MainActivity
 import com.example.jnckitchen.R
@@ -31,6 +33,13 @@ class JoinHouseholdActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setUpPanelScreen(R.layout.activity_join_household, R.id.join_scroll)
+        val sheet = findViewById<View>(R.id.joined_sheet)
+        val sheetBottom = sheet.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(sheet) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, sheetBottom + bars.bottom)
+            insets
+        }
 
         input = findViewById(R.id.join_input)
         error = findViewById(R.id.join_error)

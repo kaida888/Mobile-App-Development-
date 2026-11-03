@@ -9,8 +9,6 @@
         <item name="android:fontFamily">@font/baloo2_bold</item>
         <item name="fontFamily">@font/baloo2_bold</item>
         <item name="android:lineSpacingExtra">4sp</item>
-        <item name="android:layout_marginStart">@dimen/space_8</item>
-        <item name="android:layout_marginEnd">@dimen/space_8</item>
     </style>
 
     <style name="Text.Datou.Title.Header">
