@@ -17,6 +17,7 @@ object SampleRecipes {
     val all: List<Recipe> = listOf(
         Recipe(
             name = "Egg fried rice",
+            imageUrl = "egg_fried_rice",
             description = "Leftover rice fried with egg, onion and soy sauce. Ready in 15 minutes.",
             categories = listOf("rice", "quick"),
             cookingMinutes = 15,
@@ -38,6 +39,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Cheese omelette",
+            imageUrl = "cheese_omelette",
             description = "A soft omelette folded over melted cheese.",
             categories = listOf("quick"),
             cookingMinutes = 10,
@@ -56,6 +58,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Tomato and egg stir-fry",
+            imageUrl = "tomato_egg_stir_fry",
             description = "Sweet and sour tomatoes with soft scrambled eggs. Great over rice.",
             categories = listOf("quick"),
             cookingMinutes = 15,
@@ -74,6 +77,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Pancakes",
+            imageUrl = "pancakes",
             description = "Fluffy pancakes from flour, milk and eggs.",
             categories = listOf("dessert"),
             cookingMinutes = 20,
@@ -93,6 +97,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Chicken curry",
+            imageUrl = "chicken_curry",
             description = "Chicken and potato in a creamy coconut curry, served with rice.",
             categories = listOf("rice"),
             cookingMinutes = 40,
@@ -113,6 +118,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Tomato spaghetti",
+            imageUrl = "tomato_spaghetti",
             description = "Pasta in a simple tomato, garlic and onion sauce.",
             categories = listOf("noodles"),
             cookingMinutes = 25,
@@ -132,6 +138,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Vegetable soup",
+            imageUrl = "vegetable_soup",
             description = "A light soup with carrot, potato and cabbage.",
             categories = listOf("soup"),
             cookingMinutes = 30,
@@ -151,6 +158,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Banana smoothie",
+            imageUrl = "banana_smoothie",
             description = "Banana blended with milk and yogurt.",
             categories = listOf("beverage", "quick"),
             cookingMinutes = 5,
@@ -168,6 +176,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Soto ayam",
+            imageUrl = "soto_ayam",
             description = "Indonesian chicken soup with turmeric broth, vermicelli and egg.",
             categories = listOf("soup", "noodles"),
             cookingMinutes = 60,
@@ -193,6 +202,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Sushi",
+            imageUrl = "sushi",
             description = "Salmon and cucumber rolls with seasoned rice and nori.",
             categories = listOf("rice"),
             cookingMinutes = 45,
@@ -217,6 +227,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Sapo tahu",
+            imageUrl = "sapo_tahu",
             description = "Fried tofu with chicken and vegetables in a thick savoury sauce.",
             categories = listOf("rice"),
             cookingMinutes = 30,
@@ -242,6 +253,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Rendang",
+            imageUrl = "rendang",
             description = "Beef slowly cooked in coconut milk and spices until dark and dry.",
             categories = listOf("rice"),
             cookingMinutes = 180,

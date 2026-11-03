@@ -32,6 +32,8 @@
                 android:layout_height="@dimen/recipe_photo_height">
 
                 <ImageView
+                    android:id="@+id/ivRecipeImage"
+                    android:scaleType="centerCrop"
                     android:layout_width="@dimen/recipe_pot_size"
                     android:layout_height="@dimen/recipe_pot_size"
                     android:layout_gravity="center"
