@@ -89,7 +89,9 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
         val photo = page.findViewById<ImageView>(R.id.ivRecipeImage)
         val photoId = requireContext().recipePhoto(current)
         if (photoId != 0) {
+            // The photo fills the whole banner. Without one, the pot stays small in the middle.
             photo.setImageResource(photoId)
+            photo.setPadding(0, 0, 0, 0)
             photo.scaleType = ImageView.ScaleType.CENTER_CROP
         }
         page.findViewById<TextView>(R.id.detail_time).apply {

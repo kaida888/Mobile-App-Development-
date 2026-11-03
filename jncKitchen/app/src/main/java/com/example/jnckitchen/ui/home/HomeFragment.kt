@@ -1,8 +1,11 @@
 package com.example.jnckitchen.ui.home
 
+import android.graphics.Outline
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewOutlineProvider
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.isVisible
@@ -34,6 +37,7 @@ import com.example.jnckitchen.ui.common.outlined
 import com.example.jnckitchen.ui.common.showChoices
 import com.example.jnckitchen.ui.common.withHousehold
 import com.example.jnckitchen.ui.cook.RecipeDetailFragment
+import com.example.jnckitchen.ui.cook.recipePhoto
 import com.example.jnckitchen.ui.house.CleaningFragment
 import com.example.jnckitchen.ui.house.HouseFragment
 import com.example.jnckitchen.ui.shop.SplitFragment
@@ -188,22 +192,45 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
-    // The three best recipes for what is in the fridge, using the same matching as the Cook tab.
+    // The best recipes for what is in the fridge, as cards you swipe sideways (same matching as the Cook tab).
     private fun renderRecipes(list: LinearLayout, items: List<Item>, recipes: List<Recipe>) {
         list.removeAllViews()
-        val matches = RecipeMatcher.suggestRecipes(items, recipes, myId).take(3)
+        val matches = RecipeMatcher.suggestRecipes(items, recipes, myId).take(6)
         if (matches.isEmpty()) return list.addEmpty(R.string.home_no_recipes)
 
         matches.forEach { match ->
-            val row = LayoutInflater.from(requireContext()).inflate(R.layout.item_home_item, list, false)
-            row.findViewById<TextView>(R.id.home_item_name).text = match.recipe.name
-            row.findViewById<TextView>(R.id.home_item_when).apply {
-                text = getString(R.string.home_you_have, match.have.size, match.recipe.ingredients.size)
-                background = context.outlined(if (match.canCook) R.color.pistachio else R.color.peach, radiusDp = 14f)
+            val recipe = match.recipe
+            val card = LayoutInflater.from(requireContext()).inflate(R.layout.item_home_recipe, list, false)
+            card.findViewById<View>(R.id.home_recipe_photo_box).apply {
+                // Rounds the photo's top corners to match the card.
+                clipToOutline = true
+                outlineProvider = object : ViewOutlineProvider() {
+                    override fun getOutline(view: View, outline: Outline) {
+                        val radius = view.context.dp(21f)
+                        outline.setRoundRect(0, 0, view.width, view.height + radius, radius.toFloat())
+                    }
+                }
             }
-            row.isClickable = true
-            row.setOnClickListener { openScreen(RecipeDetailFragment.newInstance(match.recipe.id)) }
-            list.addView(row)
+            val photoId = requireContext().recipePhoto(recipe)
+            card.findViewById<ImageView>(R.id.home_recipe_photo).apply {
+                if (photoId != 0) setImageResource(photoId) else setImageResource(R.drawable.food_pot)
+                scaleType = if (photoId != 0) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.CENTER_INSIDE
+            }
+            card.findViewById<TextView>(R.id.home_recipe_name).text = recipe.name
+
+            card.findViewById<TextView>(R.id.home_recipe_info).text =
+                getString(R.string.home_ingredients, match.have.size, recipe.ingredients.size)
+            // Kept but invisible when nothing is missing, so every card stays the same height.
+            val missing = (match.missing + match.notEnough).map { it.name }
+            card.findViewById<TextView>(R.id.home_recipe_missing).apply {
+                text = getString(R.string.home_missing, missing.joinToString(", "))
+                visibility = if (missing.isEmpty()) View.INVISIBLE else View.VISIBLE
+            }
+
+            val open = View.OnClickListener { openScreen(RecipeDetailFragment.newInstance(recipe.id)) }
+            card.setOnClickListener(open)
+            card.findViewById<View>(R.id.home_recipe_cook).setOnClickListener(open)
+            list.addView(card)
         }
     }
 
