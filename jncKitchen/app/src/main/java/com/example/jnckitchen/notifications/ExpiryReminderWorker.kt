@@ -18,7 +18,8 @@ import java.util.concurrent.TimeUnit
 
 // This is the background job that checks the fridge once a day (around 9 AM).
 // If some food expires in 3, 2 or 1 days, today, or already expired, it shows one summary notification.
-// It runs on every member's phone, so the whole household gets the reminder. (no server needed)
+// It runs on every member's phone, and each person only hears about their own shelf and the Shared shelf.
+// (so Nicole doesn't get a reminder about Rere's tofu, no server needed)
 class ExpiryReminderWorker(
     context: Context,
     params: WorkerParameters
@@ -39,10 +40,12 @@ class ExpiryReminderWorker(
             val householdId = user.getString("householdId")
             if (householdId.isNullOrEmpty()) return Result.success()
 
-            // This loads all the fridge items of the household.
+            // This loads the fridge items of the household, then keeps only my shelf and the Shared shelf.
+            // (ownerId "" = Shared, so everyone gets reminded about Shared food)
             val items = db.collection("households").document(householdId)
                 .collection("items").get().await()
                 .toObjects(Item::class.java)
+                .filter { it.ownerId == "" || it.ownerId == uid }
 
             // This shows the notification only if something expires soon.
             // (it's also saved for the Notifications page, and tapping it opens the Fridge)
