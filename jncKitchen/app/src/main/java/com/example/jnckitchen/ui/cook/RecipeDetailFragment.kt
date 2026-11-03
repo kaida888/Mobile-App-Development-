@@ -86,6 +86,14 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
         val current = match.recipe
 
         page.findViewById<TextView>(R.id.detail_name).text = current.name
+        val photo = page.findViewById<ImageView>(R.id.ivRecipeImage)
+        val photoId = recipe?.imageUrl?.let {
+            resources.getIdentifier(it, "drawable", requireContext().packageName)
+        } ?: 0
+        if (photoId != 0) {
+            photo.setImageResource(photoId)
+            photo.scaleType = ImageView.ScaleType.CENTER_CROP
+        }
         page.findViewById<TextView>(R.id.detail_time).apply {
             text = getString(R.string.cook_minutes, current.cookingMinutes)
             visibility = if (current.cookingMinutes > 0) View.VISIBLE else View.GONE
