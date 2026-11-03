@@ -1,6 +1,7 @@
 package com.example.jnckitchen.ui.cook
 
 import com.example.jnckitchen.data.Item
+import com.example.jnckitchen.notifications.ExpiryChecker
 import com.example.jnckitchen.suggestion.RecipeMatch
 import com.example.jnckitchen.suggestion.RecipeMatcher
 
@@ -21,7 +22,7 @@ object CookedPlan {
         // The food that expires first is used first.
         val usable = items
             .filter { it.ownerId.isEmpty() || it.ownerId == myId }
-            .filter { it.quantity > 0 && (it.expiryDate?.toDate()?.time ?: Long.MAX_VALUE) >= nowMillis }
+            .filter { it.quantity > 0 && !ExpiryChecker.isExpired(it, nowMillis) }
             .sortedBy { it.expiryDate?.toDate()?.time ?: Long.MAX_VALUE }
 
         val left = mutableMapOf<String, Double>()   // Item ID -> the amount left, in the item's base unit

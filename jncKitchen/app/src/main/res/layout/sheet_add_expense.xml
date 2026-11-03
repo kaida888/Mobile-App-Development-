@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sheet"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_16"
+        android:paddingTop="@dimen/space_8"
+        android:paddingEnd="@dimen/space_16"
+        android:paddingBottom="@dimen/space_16">
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_grab" />
+
+        <TextView
+            style="@style/Text.Datou.Title.Header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="@dimen/space_8"
+            android:layout_marginEnd="0dp"
+            android:text="@string/split_add_expense" />
+
+        <TextView
+            style="@style/Text.Datou.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:labelFor="@id/expense_amount"
+            android:text="@string/split_amount" />
+
+        <LinearLayout
+            style="@style/Widget.Datou.InputRow"
+            android:layout_marginTop="@dimen/space_8">
+
+            <TextView
+                style="@style/Text.Datou.Field"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="@string/money_symbol" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/expense_amount"
+                style="@style/Widget.Datou.Input"
+                android:hint="0"
+                android:imeOptions="actionNext"
+                android:importantForAutofill="no"
+                android:inputType="numberDecimal" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Datou.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:labelFor="@id/expense_note"
+            android:text="@string/split_note" />
+
+        <LinearLayout
+            style="@style/Widget.Datou.InputRow"
+            android:layout_marginTop="@dimen/space_8">
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/expense_note"
+                style="@style/Widget.Datou.Input"
+                android:layout_marginStart="0dp"
+                android:hint="@string/split_note_hint"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Datou.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/split_paid_by" />
+
+        <LinearLayout
+            android:id="@+id/expense_paid_by"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8" />
+
+        <TextView
+            style="@style/Text.Datou.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/cook_who_is_joining" />
+
+        <LinearLayout
+            android:id="@+id/expense_joiners"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8" />
+
+        <TextView
+            android:id="@+id/expense_result"
+            style="@style/Text.Datou.Sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/expense_error"
+            style="@style/Text.Datou.Error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:gravity="center"
+            android:visibility="gone" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/expense_save"
+            style="@style/Widget.Datou.Button.Primary"
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/action_save" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

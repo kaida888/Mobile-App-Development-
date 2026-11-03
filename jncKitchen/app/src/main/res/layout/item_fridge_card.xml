@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="96dp"
+    android:layout_height="wrap_content"
+    android:minHeight="96dp"
+    android:paddingTop="8dp"
     android:layout_marginBottom="@dimen/space_8"
     android:background="@drawable/bg_card"
+    android:paddingBottom="11dp"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
@@ -43,7 +46,8 @@
             android:id="@+id/card_badge"
             style="@style/Text.Datou.Badge"
             android:layout_width="wrap_content"
-            android:layout_height="24dp" />
+            android:layout_height="wrap_content"
+            android:minHeight="24dp" />
 
         <LinearLayout
             android:id="@+id/card_owner"
@@ -62,11 +66,10 @@
 
             <TextView
                 android:id="@+id/card_owner_name"
-                style="@style/Text.Datou.Sub"
+                style="@style/Text.Datou.Sub.Small"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:textSize="12sp" />
+                android:layout_marginStart="4dp" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

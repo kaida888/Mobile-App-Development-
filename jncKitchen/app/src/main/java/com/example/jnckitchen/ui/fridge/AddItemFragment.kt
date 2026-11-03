@@ -152,7 +152,7 @@ class AddItemFragment : Fragment(R.layout.fragment_add_item), FullScreen {
         val shared = getString(R.string.fridge_shared)
         val owners = listOf(Choice("", shared, avatarName = shared, onColor = R.color.peach)) +
             people.all.map { Choice(it.id, it.name, avatarName = it.name, avatarColor = people.color(it.id), onColor = people.color(it.id)) }
-        page.findViewById<LinearLayout>(R.id.add_owners).showChoices(owners, 5, { it == ownerId }) { ownerId = it }
+        page.findViewById<LinearLayout>(R.id.add_owners).showChoices(owners, 3, { it == ownerId }) { ownerId = it }
     }
 
     private fun showDates() {

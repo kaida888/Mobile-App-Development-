@@ -1,9 +1,11 @@
 package com.example.jnckitchen.ui.common
 
 import android.content.Context
+import android.graphics.Outline
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -31,6 +33,18 @@ fun Context.outlinedCircle(@ColorRes fill: Int, strokeDp: Float = 2f) = Gradient
     shape = GradientDrawable.OVAL
     setColor(ContextCompat.getColor(this@outlinedCircle, fill))
     setStroke(dp(strokeDp), ContextCompat.getColor(this@outlinedCircle, R.color.cocoa))
+}
+
+// This keeps a view's content inside rounded top corners, even while it scrolls.
+fun View.clipTopCorners(radiusDp: Float) {
+    val radius = context.dp(radiusDp)
+    outlineProvider = object : ViewOutlineProvider() {
+        override fun getOutline(view: View, outline: Outline) {
+            // (the bottom is drawn past the view, so only the top corners are rounded)
+            outline.setRoundRect(0, 0, view.width, view.height + radius, radius.toFloat())
+        }
+    }
+    clipToOutline = true
 }
 
 // This shows a person as the first letter of their name in a coloured circle.
@@ -81,9 +95,10 @@ private fun LinearLayout.showRows(
             row.addView(piece)
         }
         repeat(columns - rowChoices.size) {
-            val space = View(context)
+            // (an invisible copy of a choice, so the row stays the right height)
+            val space = LayoutInflater.from(context).inflate(layout, row, false)
             space.visibility = View.INVISIBLE
-            row.addView(space, LayoutInflater.from(context).inflate(layout, row, false).layoutParams)
+            row.addView(space)
         }
     }
 }
@@ -105,6 +120,8 @@ fun LinearLayout.showChoices(
             }
         }
         if (choice.avatarName != null) {
+            // (a little more room, so the name stays clear of the outline)
+            view.setPadding(context.dp(8f), context.dp(8f), context.dp(8f), context.dp(8f))
             view.findViewById<TextView>(R.id.choice_avatar).apply {
                 showAvatar(choice.avatarName, choice.avatarColor)
                 visibility = View.VISIBLE

@@ -23,6 +23,8 @@
     <string name="cook_added">Added to cart</string>
     <string name="cook_add_personal">Add to Personal cart</string>
     <string name="cook_add_shared">Add to Shared cart</string>
+    <string name="cook_who_is_joining">Who\'s joining?</string>
+    <string name="cook_choose_someone">Choose at least one person.</string>
     <string name="cook_already_in_cart">Already in your cart</string>
     <string name="cook_i_cooked">I cooked this!</string>
     <string name="cook_delicious">Delicious!</string>

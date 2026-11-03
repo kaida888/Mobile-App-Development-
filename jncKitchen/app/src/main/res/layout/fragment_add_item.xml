@@ -11,7 +11,7 @@
     android:paddingStart="@dimen/space_16"
     android:paddingTop="@dimen/space_16"
     android:paddingEnd="@dimen/space_16"
-    android:paddingBottom="@dimen/space_16">
+    android:paddingBottom="20dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -25,7 +25,7 @@
 
         <TextView
             android:id="@+id/add_title"
-            style="@style/Text.Datou.H3"
+            style="@style/Text.Datou.Title.Header"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_8"
@@ -33,12 +33,10 @@
 
         <TextView
             android:id="@+id/add_delete"
-            style="@style/Text.Datou.Link"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/space_8"
+            style="@style/Widget.Datou.Button.Small"
+            android:background="@drawable/bg_button_delete"
             android:text="@string/add_item_delete"
-            android:textColor="@color/error_text"
+            android:textColor="@color/white"
             android:visibility="gone" />
     </LinearLayout>
 
@@ -103,7 +101,7 @@
                     android:id="@+id/add_amount"
                     style="@style/Widget.Datou.Input"
                     android:layout_marginStart="0dp"
-                    android:hint="500"
+                    android:hint="@string/hint_example_500"
                     android:imeOptions="actionNext"
                     android:importantForAutofill="no"
                     android:inputType="numberDecimal" />
@@ -167,20 +165,14 @@
 
                 <TextView
                     android:id="@+id/add_bought"
-                    style="@style/Text.Datou.Name"
+                    style="@style/Text.Datou.Name.Small"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="15sp" />
+                    android:layout_height="wrap_content" />
 
                 <TextView
                     android:id="@+id/add_bought_change"
-                    style="@style/Text.Datou.Link"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="@dimen/space_8"
-                    android:paddingTop="@dimen/space_8"
-                    android:paddingEnd="@dimen/space_8"
-                    android:paddingBottom="@dimen/space_8"
+                    style="@style/Widget.Datou.Button.Small"
+                    android:layout_marginStart="@dimen/space_8"
                     android:text="@string/add_item_change" />
             </LinearLayout>
 
@@ -206,12 +198,11 @@
 
                 <TextView
                     android:id="@+id/add_expiry"
-                    style="@style/Text.Datou"
+                    style="@style/Text.Datou.Field"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/space_8"
-                    android:layout_weight="1"
-                    android:textSize="16sp" />
+                    android:layout_weight="1" />
             </LinearLayout>
 
             <LinearLayout

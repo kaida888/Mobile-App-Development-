@@ -72,7 +72,8 @@ data class CartItem(
     val joinerIds: List<String> = emptyList(),    // Who pays for this item (Shared cart only)
     val checked: Boolean = false,                 // Ticked as bought
     val inFridge: Boolean = false,                // Already moved to the fridge
-    val boughtBy: String = "",                    // Who ticked it as bought (= who paid, Shared cart only)
+    val paidBy: String = "",                      // Who paid for it, the others owe them (Shared cart only, "" = whoever ticks it)
+    val boughtBy: String = "",                    // Who ticked it as bought (Shared cart only)
     val expenseId: String = "",                   // The expense made when it was ticked ("" = no expense yet)
     val addedBy: String = "",
     @ServerTimestamp val addedAt: Timestamp? = null

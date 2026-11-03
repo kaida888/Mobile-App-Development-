@@ -45,11 +45,10 @@
 
             <TextView
                 android:id="@+id/recipe_name"
-                style="@style/Text.Datou.Name"
+                style="@style/Text.Datou.Name.Large"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="18sp" />
+                android:layout_weight="1" />
 
             <TextView
                 android:id="@+id/recipe_time"
@@ -62,7 +61,8 @@
         <FrameLayout
             android:id="@+id/recipe_pill"
             android:layout_width="wrap_content"
-            android:layout_height="24dp"
+            android:layout_height="wrap_content"
+            android:minHeight="24dp"
             android:layout_marginTop="@dimen/space_8">
 
             <View
@@ -72,13 +72,12 @@
 
             <TextView
                 android:id="@+id/recipe_pill_text"
-                style="@style/Text.Datou.Label"
+                style="@style/Text.Datou.Label.Small"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:paddingStart="@dimen/space_8"
-                android:paddingEnd="@dimen/space_8"
-                android:textSize="12sp" />
+                android:paddingEnd="@dimen/space_8" />
         </FrameLayout>
     </LinearLayout>
 </LinearLayout>

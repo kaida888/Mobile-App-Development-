@@ -16,35 +16,23 @@
         android:background="@drawable/bg_grab" />
 
     <TextView
-        style="@style/Text.Datou.H2"
+        style="@style/Text.Datou.Title.Header"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="0dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_16"
         android:text="@string/cook_add_missing" />
 
     <androidx.appcompat.widget.AppCompatButton
+        style="@style/Widget.Datou.Button.Sky"
         android:id="@+id/missing_personal"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
         android:layout_marginTop="@dimen/space_16"
-        android:background="@drawable/bg_button_sky"
-        android:stateListAnimator="@null"
-        android:text="@string/cook_add_personal"
-        android:textAllCaps="false"
-        android:textColor="@color/cocoa"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:text="@string/cook_add_personal" />
 
     <androidx.appcompat.widget.AppCompatButton
+        style="@style/Widget.Datou.Button.Sky"
         android:id="@+id/missing_shared"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
         android:layout_marginTop="@dimen/space_8"
-        android:background="@drawable/bg_button_sky"
-        android:stateListAnimator="@null"
-        android:text="@string/cook_add_shared"
-        android:textAllCaps="false"
-        android:textColor="@color/cocoa"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:text="@string/cook_add_shared" />
 </LinearLayout>

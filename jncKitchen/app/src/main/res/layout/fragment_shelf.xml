@@ -51,7 +51,7 @@
 
                 <TextView
                     android:id="@+id/shelf_page_title"
-                    style="@style/Text.Datou.H3"
+                    style="@style/Text.Datou.Title.Header"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
@@ -92,15 +92,15 @@
             android:visibility="gone">
 
             <ImageView
-                android:layout_width="136dp"
-                android:layout_height="147dp"
+                android:layout_width="@dimen/login_mascot_width"
+                android:layout_height="@dimen/login_mascot_height"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_mascot_wave" />
 
             <TextView
                 android:id="@+id/shelf_empty_text"
                 style="@style/Text.Datou.H2"
-                android:layout_width="256dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_16"
                 android:gravity="center" />
@@ -108,9 +108,12 @@
             <LinearLayout
                 android:id="@+id/shelf_empty_add"
                 android:layout_width="wrap_content"
-                android:layout_height="46dp"
+                android:layout_height="wrap_content"
+                android:minHeight="46dp"
+                android:paddingTop="8dp"
                 android:layout_marginTop="@dimen/space_16"
                 android:background="@drawable/bg_button_sky"
+                android:paddingBottom="3dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"

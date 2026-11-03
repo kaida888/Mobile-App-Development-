@@ -94,10 +94,7 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
         val sub = context.itemCount(visible.size)
         requireView().findViewById<TextView>(R.id.fridge_sub).text =
             if (householdName.isEmpty()) sub else getString(R.string.fridge_sub, householdName, sub)
-        filterChip.showFilterChip(
-            filter.categories.size,
-            filter.categories.size < FridgeCategories.IDS.size || filter.view != FridgeView.MEMBER
-        )
+        filterChip.showFilterChip(filter.categories.size < FridgeCategories.IDS.size || filter.view != FridgeView.MEMBER)
 
         content.removeAllViews()
         when {
@@ -133,11 +130,8 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
     }
 
     private fun showCategories() {
-        val chosen = FridgeCategories.IDS.filter { it in filter.categories }
-        if (chosen.isEmpty()) {
-            content.addMessage(getString(R.string.fridge_no_filter_match))
-            return
-        }
+        // (no category ticked means all of them, like FridgeShelves.filterByCategories)
+        val chosen = FridgeCategories.IDS.filter { filter.categories.isEmpty() || it in filter.categories }
         val shelves = shelvesBox()
         chosen.forEach { category ->
             shelves.addShelfRow(
@@ -190,7 +184,7 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
 
         // The dot warns when something on the shelf is about to expire.
         val days = shown.mapNotNull { daysLeft(it) }.minOrNull()
-        if (days != null && days <= EXPIRING_SOON_DAYS) {
+        if (days != null && shown.any { isExpiringSoon(it) }) {
             row.findViewById<View>(R.id.shelf_dot).apply {
                 background = context.outlinedCircle(if (days <= 1) R.color.coral else R.color.soon)
                 visibility = View.VISIBLE
@@ -199,21 +193,18 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
 
         when {
             shelfItems.isEmpty() -> {
-                line.addView(TextView(context, null, 0, R.style.Text_Datou_Body).apply {
+                line.addView(TextView(context, null, 0, R.style.Text_Datou_Body_Small).apply {
                     text = getString(R.string.fridge_empty_line)
-                    textSize = 13f
-                })
-                line.addView(TextView(context, null, 0, R.style.Text_Datou_Link).apply {
+                    })
+                line.addView(TextView(context, null, 0, R.style.Text_Datou_Label).apply {
                     text = getString(R.string.fridge_add_short)
-                    textSize = 13f
                     setPadding(context.dp(8f), context.dp(8f), context.dp(8f), context.dp(8f))
                     setOnClickListener { onAdd() }
                 })
             }
-            shown.isEmpty() -> line.addView(TextView(context, null, 0, R.style.Text_Datou_Body).apply {
+            shown.isEmpty() -> line.addView(TextView(context, null, 0, R.style.Text_Datou_Body_Small).apply {
                 text = getString(R.string.fridge_no_match_short)
-                textSize = 13f
-            })
+                })
             else -> {
                 val sorted = FridgeShelves.expiringFirst(shown)
                 sorted.take(MAX_STICKERS).forEach { line.addView(context.sticker(it)) }

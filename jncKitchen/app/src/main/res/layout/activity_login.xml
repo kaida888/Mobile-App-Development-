@@ -143,7 +143,7 @@
                     android:layout_height="20dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_google"
-                    android:paddingBottom="2dp"/>
+                    android:paddingBottom="4dp"/>
 
                 <TextView
                     style="@style/Text.Datou.ButtonLabel"

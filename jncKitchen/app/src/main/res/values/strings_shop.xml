@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shop_title">Shop</string>
+    <string name="shop_personal_cart">Personal cart</string>
+    <string name="shop_shared_cart">Shared cart</string>
+    <string name="shop_split">Split</string>
+    <string name="shop_shared_summary">%1$s · %2$s</string>
+    <string name="shop_you_owe">You owe %1$s</string>
+    <string name="shop_you_are_owed">You are owed %1$s</string>
+    <plurals name="shop_to_buy">
+        <item quantity="one">%d item to buy</item>
+        <item quantity="other">%d items to buy</item>
+    </plurals>
+
+    <string name="cart_add_item">Add item</string>
+    <string name="cart_add_personal_item">Add personal item</string>
+    <string name="cart_add_shared_item">Add shared item</string>
+    <string name="cart_clear_bought">Clear bought items</string>
+    <string name="cart_total">Total</string>
+    <string name="cart_in_fridge">In fridge</string>
+    <string name="cart_tap_for_fridge"><u>Tap for fridge</u></string>
+    <string name="cart_paid_by_name">Paid by %1$s</string>
+    <string name="hint_example_500">e.g. 500</string>
+    <string name="cart_change_price">Change the price</string>
+    <string name="cart_price_each">Price each</string>
+    <string name="cart_put_in_fridge">Put it in the fridge?</string>
+    <string name="cart_not_now">Not now</string>
+    <string name="cart_yes">Yes</string>
+    <string name="cart_deleted">%1$s deleted</string>
+    <string name="cart_empty">Nothing here yet.</string>
+    <string name="cart_quantity_of">Quantity</string>
+    <string name="cart_fewer">Fewer</string>
+    <string name="cart_more">More</string>
+    <string name="cart_delete">Delete</string>
+    <string name="cart_bought">Bought</string>
+    <string name="cart_change_joiners">Change who\'s joining</string>
+    <string name="cart_save_joiners">Save</string>
+    <string name="cart_share_line">%1$s %2$s</string>
+    <plurals name="cart_cleared">
+        <item quantity="one">%d bought item cleared</item>
+        <item quantity="other">%d bought items cleared</item>
+    </plurals>
+
+    <string name="add_cart_name">Name</string>
+    <string name="add_cart_name_hint">e.g. Water</string>
+    <string name="add_cart_unit_size">Unit size</string>
+    <string name="add_cart_quantity">Item quantity</string>
+    <string name="add_cart_price">Price each</string>
+    <string name="add_cart_buying_alone">%1$s is buying alone</string>
+    <string name="add_cart_each">%1$d people · %2$s each</string>
+    <string name="add_cart_error_name">Enter an item name.</string>
+    <string name="add_cart_error_size">Enter a unit size above 0.</string>
+    <string name="add_cart_error_quantity">Enter an item quantity of at least 1.</string>
+    <string name="add_cart_error_price">Enter a price above ¥0.</string>
+
+    <string name="split_you_owe">You owe %1$s %2$s</string>
+    <string name="split_owes_you">%1$s owes you %2$s</string>
+    <string name="split_owes">%1$s owes %2$s %3$s</string>
+    <string name="split_settle_up">Settle up</string>
+    <string name="split_settled_undo">Settled · Undo</string>
+    <string name="split_all_settled">All settled up</string>
+    <string name="split_add_expense">Add expense</string>
+    <string name="split_amount">Amount</string>
+    <string name="split_note">Note</string>
+    <string name="split_note_hint">Takeout, gas, a pan</string>
+    <string name="split_paid_by">Paid by</string>
+    <string name="split_each">%1$s each</string>
+    <string name="split_error_amount">Enter an amount above ¥0.</string>
+    <string name="money_symbol">¥</string>
+</resources>
