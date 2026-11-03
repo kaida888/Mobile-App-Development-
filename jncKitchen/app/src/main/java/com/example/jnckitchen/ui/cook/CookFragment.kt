@@ -29,6 +29,7 @@ import com.example.jnckitchen.ui.common.openSheet
 import com.example.jnckitchen.ui.common.outlined
 import com.example.jnckitchen.ui.common.showChecks
 import com.example.jnckitchen.ui.common.showChoices
+import com.example.jnckitchen.ui.common.showRecipePhoto
 import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 
@@ -114,7 +115,7 @@ class CookFragment : Fragment(R.layout.fragment_cook) {
         val photoId = context.recipePhoto(recipe)
         card.findViewById<ImageView>(R.id.recipe_image).apply {
             isVisible = photoId != 0
-            if (photoId != 0) setImageResource(photoId)
+            if (photoId != 0) showRecipePhoto(photoId)
         }
         card.findViewById<View>(R.id.recipe_pot).isVisible = photoId == 0
         card.findViewById<TextView>(R.id.recipe_name).text = recipe.name

@@ -23,6 +23,7 @@ import com.example.jnckitchen.suggestion.RecipeServings
 import com.example.jnckitchen.ui.common.FullScreen
 import com.example.jnckitchen.ui.common.People
 import com.example.jnckitchen.ui.common.clipTopCorners
+import com.example.jnckitchen.ui.common.showRecipePhoto
 import com.example.jnckitchen.ui.common.goBack
 import com.example.jnckitchen.ui.common.launchAction
 import com.example.jnckitchen.ui.common.openJoinersSheet
@@ -86,14 +87,9 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
         val current = match.recipe
 
         page.findViewById<TextView>(R.id.detail_name).text = current.name
-        val photo = page.findViewById<ImageView>(R.id.ivRecipeImage)
         val photoId = requireContext().recipePhoto(current)
-        if (photoId != 0) {
-            // The photo fills the whole banner. Without one, the pot stays small in the middle.
-            photo.setImageResource(photoId)
-            photo.setPadding(0, 0, 0, 0)
-            photo.scaleType = ImageView.ScaleType.CENTER_CROP
-        }
+        // The whole photo shows across the banner. Without one, the pot stays small in the middle.
+        if (photoId != 0) page.findViewById<ImageView>(R.id.ivRecipeImage).showRecipePhoto(photoId)
         page.findViewById<TextView>(R.id.detail_time).apply {
             text = getString(R.string.cook_minutes, current.cookingMinutes)
             visibility = if (current.cookingMinutes > 0) View.VISIBLE else View.GONE
