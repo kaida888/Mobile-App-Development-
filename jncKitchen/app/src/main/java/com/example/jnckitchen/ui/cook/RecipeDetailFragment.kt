@@ -87,9 +87,7 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
 
         page.findViewById<TextView>(R.id.detail_name).text = current.name
         val photo = page.findViewById<ImageView>(R.id.ivRecipeImage)
-        val photoId = recipe?.imageUrl?.let {
-            resources.getIdentifier(it, "drawable", requireContext().packageName)
-        } ?: 0
+        val photoId = requireContext().recipePhoto(current)
         if (photoId != 0) {
             photo.setImageResource(photoId)
             photo.scaleType = ImageView.ScaleType.CENTER_CROP
