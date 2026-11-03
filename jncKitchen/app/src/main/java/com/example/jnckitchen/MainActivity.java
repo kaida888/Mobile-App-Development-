@@ -31,6 +31,11 @@ import com.example.jnckitchen.ui.fridge.FridgeFragment;
 import com.example.jnckitchen.ui.house.HouseFragment;
 import com.example.jnckitchen.ui.shop.ShopFragment;
 import com.example.jnckitchen.ui.home.HomeFragment;
+import com.example.jnckitchen.ui.home.NotificationsFragment;
+import com.example.jnckitchen.ui.house.ChatFragment;
+import com.example.jnckitchen.ui.house.CleaningFragment;
+import com.example.jnckitchen.ui.shop.SplitFragment;
+import com.example.jnckitchen.notifications.Destinations;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -82,7 +87,7 @@ public class MainActivity extends AppCompatActivity {
         getSupportFragmentManager().addOnBackStackChangedListener(this::updateTabBar);
 
         if (savedInstanceState == null) {
-            selectTab(FRIDGE_TAB);
+            selectTab(HOME_TAB);
         } else {
             currentTab = savedInstanceState.getInt(KEY_TAB, HOME_TAB);
             highlightTab();
@@ -174,11 +179,32 @@ public class MainActivity extends AppCompatActivity {
 
     // NEW: This opens the right screen when a notification is tapped, and marks it as read.
     // destination is like "fridge", "cleaning", "split" or "home". (see Destinations)
+    // This opens the screen for a notification, like the Fridge tab for "fridge".
+    public void openDestination(String destination) {
+        switch (destination) {
+            case Destinations.FRIDGE: selectTab(FRIDGE_TAB); break;
+            case Destinations.COOK: selectTab(COOK_TAB); break;
+            case Destinations.SHOP: selectTab(SHOP_TAB); break;
+            case Destinations.SPLIT: selectTab(SHOP_TAB); openOnTop(new SplitFragment()); break;
+            case Destinations.CLEANING: selectTab(HOUSE_TAB); openOnTop(new CleaningFragment()); break;
+            case Destinations.CHAT: selectTab(HOUSE_TAB); openOnTop(new ChatFragment()); break;
+            case Destinations.NOTIFICATIONS: selectTab(HOME_TAB); openOnTop(new NotificationsFragment()); break;
+            default: selectTab(HOME_TAB);
+        }
+    }
+
+    // This opens a screen on top of the current tab, so Back returns to the tab.
+    private void openOnTop(Fragment screen) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main_container, screen)
+                .addToBackStack(null)
+                .commit();
+    }
+
     private void handleNotificationTap(Intent intent) {
         String destination = NotificationCenter.INSTANCE.handleTap(intent);
         if (destination == null) return;
 
-        // TODO (UI team): open the screen for this destination, like the Fridge tab for "fridge".
-        Log.d("NotificationTap", "Open screen: " + destination);
+        openDestination(destination);
     }
 }
