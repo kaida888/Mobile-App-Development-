@@ -5,7 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.example.jnckitchen.R
 import com.example.jnckitchen.cleaning.CleaningSchedule
 import com.example.jnckitchen.data.CleaningRepository
@@ -16,6 +18,7 @@ import com.example.jnckitchen.data.Item
 import com.example.jnckitchen.data.ItemRepository
 import com.example.jnckitchen.data.MemberRepository
 import com.example.jnckitchen.data.MemberStatuses
+import com.example.jnckitchen.data.NotificationRepository
 import com.example.jnckitchen.data.Recipe
 import com.example.jnckitchen.data.RecipeRepository
 import com.example.jnckitchen.data.User
@@ -63,6 +66,23 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         view.findViewById<View>(R.id.home_household).apply {
             background = context.outlined(R.color.blush, radiusDp = 16f)
             setOnClickListener { openWhosHome() }
+        }
+
+        view.findViewById<View>(R.id.home_bell).setOnClickListener { openScreen(NotificationsFragment()) }
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                NotificationRepository().observeUnreadCount().collect { count ->
+                    view.findViewById<TextView>(R.id.home_bell_badge).apply {
+                        isVisible = count > 0
+                        text = if (count > 9) "9+" else count.toString()
+                        background = context.outlined(R.color.coral, strokeDp = 2f, radiusDp = 10f)
+                    }
+                    view.findViewById<View>(R.id.home_bell).contentDescription =
+                        getString(R.string.notifications_open, count)
+                }
+            } catch (e: Exception) {
+                // The bell still opens the page without a count.
+            }
         }
 
         withHousehold { user ->

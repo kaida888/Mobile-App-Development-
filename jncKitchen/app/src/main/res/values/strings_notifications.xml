@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_page_title">Notifications</string>
+    <string name="notifications_mark_all">Mark all as read</string>
+    <string name="notifications_today">Today</string>
+    <string name="notifications_earlier">Earlier</string>
+    <string name="notifications_empty">You\'re all caught up!</string>
+    <string name="notifications_settings">Notification settings</string>
+    <string name="notifications_unread">%1$s, unread</string>
+    <string name="notifications_open">Notifications, %1$d unread</string>
+</resources>
