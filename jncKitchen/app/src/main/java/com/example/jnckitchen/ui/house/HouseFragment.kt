@@ -80,11 +80,10 @@ class HouseFragment : Fragment(R.layout.fragment_house) {
             }
         }
         view.findViewById<View>(R.id.house_edit_household).setOnClickListener { openScreen(EditHouseholdFragment()) }
-        listOf(R.id.house_cleaning, R.id.house_chat).forEach { id ->
-            view.findViewById<View>(id).setOnClickListener {
-                // TODO: open the real screens here as they get built.
-                Toast.makeText(context, R.string.house_coming_soon, Toast.LENGTH_SHORT).show()
-            }
+        view.findViewById<View>(R.id.house_cleaning).setOnClickListener { openScreen(CleaningFragment()) }
+        view.findViewById<View>(R.id.house_chat).setOnClickListener {
+            // TODO: open the group chat here once it gets built.
+            Toast.makeText(context, R.string.house_coming_soon, Toast.LENGTH_SHORT).show()
         }
         view.findViewById<View>(R.id.house_log_out).setOnClickListener { logOut() }
 
