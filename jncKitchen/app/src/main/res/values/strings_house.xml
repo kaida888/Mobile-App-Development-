@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="house_title">House</string>
+    <string name="house_edit_profile">Edit profile</string>
+    <string name="house_edit_household">Edit household</string>
+    <string name="house_cleaning">Cleaning Duty</string>
+    <string name="house_tasks_done">%1$d/%2$d tasks done</string>
+    <string name="house_you">%1$s (you)</string>
+    <string name="house_set_status">Set your status</string>
+    <string name="house_add_status">Set status</string>
+    <string name="house_your_status">Your status: %1$s. Change status</string>
+    <string name="house_open_chat">Open group chat</string>
+    <string name="house_show_members">Show or hide members</string>
+    <string name="house_log_out">Log out</string>
+    <string name="house_coming_soon">Coming soon</string>
+    <plurals name="house_members">
+        <item quantity="one">%1$d member</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+</resources>

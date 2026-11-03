@@ -28,6 +28,7 @@ import com.example.jnckitchen.ui.common.FullScreen;
 import com.example.jnckitchen.ui.common.PlaceholderFragment;
 import com.example.jnckitchen.ui.cook.CookFragment;
 import com.example.jnckitchen.ui.fridge.FridgeFragment;
+import com.example.jnckitchen.ui.house.HouseFragment;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -35,6 +36,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String[] TAB_TITLES = {"Home", "Fridge", "Cook", "Shop", "House"};
     private static final int FRIDGE_TAB = 1;
     private static final int COOK_TAB = 2;
+    private static final int HOUSE_TAB = 4;
     private static final String KEY_TAB = "current_tab";
 
     private int currentTab = FRIDGE_TAB;
@@ -120,6 +122,7 @@ public class MainActivity extends AppCompatActivity {
     private Fragment screenFor(int index) {
         if (index == FRIDGE_TAB) return new FridgeFragment();
         if (index == COOK_TAB) return new CookFragment();
+        if (index == HOUSE_TAB) return new HouseFragment();
         return PlaceholderFragment.newInstance(TAB_TITLES[index]);
     }
 

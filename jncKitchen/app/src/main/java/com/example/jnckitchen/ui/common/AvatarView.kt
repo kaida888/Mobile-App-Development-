@@ -2,15 +2,16 @@ package com.example.jnckitchen.ui.common
 
 import android.content.Context
 import android.graphics.Color
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import com.example.jnckitchen.R
 import com.example.jnckitchen.util.ImageUtils
@@ -25,7 +26,7 @@ class AvatarView @JvmOverloads constructor(
     private val image = ImageView(context)
     private val letter = TextView(context).apply {
         gravity = Gravity.CENTER
-        typeface = Typeface.DEFAULT_BOLD
+        typeface = ResourcesCompat.getFont(context, R.font.nunito_bold)
         setTextColor(ContextCompat.getColor(context, R.color.cocoa))
     }
 
@@ -71,7 +72,7 @@ class AvatarView @JvmOverloads constructor(
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        letter.textSize = h / resources.displayMetrics.density * 0.42f
+        letter.setTextSize(TypedValue.COMPLEX_UNIT_PX, h * 0.42f) // Part of the picture, so it ignores font scale.
     }
 
     private companion object {
