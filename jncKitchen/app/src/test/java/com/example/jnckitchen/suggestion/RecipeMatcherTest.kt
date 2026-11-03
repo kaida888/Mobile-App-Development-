@@ -8,6 +8,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
 // These are the tests for RecipeMatcher. (right click this file -> Run to check them)
@@ -35,7 +36,7 @@ class RecipeMatcherTest {
         Recipe(name = name, ingredients = ingredients.toList())
 
     private fun suggest(items: List<Item>, recipes: List<Recipe>) =
-        RecipeMatcher.suggestRecipes(items, recipes, myId = "me", nowMillis = now)
+        RecipeMatcher.suggestRecipes(items, recipes, myId = "me", nowMillis = now, timeZone = TimeZone.getTimeZone("UTC"))
 
     // This checks that a recipe can be cooked when everything is in the fridge.
     @Test
@@ -58,7 +59,34 @@ class RecipeMatcherTest {
         )
         assertEquals(listOf("egg"), result[0].notEnough.map { it.name })
         assertFalse(result[0].canCook)
-        assertEquals(0, result[0].matchPercent)
+        assertEquals(100, result[0].matchPercent)   // (the egg is in the fridge, there's just not enough)
+    }
+
+    // This checks the "You have 2/3 ingredients" numbers. (not enough still counts as found)
+    @Test
+    fun foundCountIncludesNotEnough() {
+        val result = suggest(
+            listOf(item("egg", 1.0), item("tomato", 2.0)),
+            listOf(recipe("Tomato egg", ing("egg", 2.0), ing("tomato", 2.0), ing("onion", 1.0)))
+        )
+        assertEquals(2, result[0].foundCount)
+        assertEquals(3, result[0].totalCount)
+        assertEquals(66, result[0].matchPercent)
+    }
+
+    // This checks that food that "Expires today" is still used, even if its date is saved as midnight.
+    // (it's only skipped from tomorrow, the same as the "Expired" label in the fridge)
+    @Test
+    fun expiresTodayStillCounts() {
+        val midnightToday = now - now % day
+        val tofu = Item(
+            name = "tofu", unit = "pcs", unitSize = 1.0, quantity = 1.0,
+            expiryDate = Timestamp(midnightToday / 1000, 0)
+        )
+        val result = suggest(listOf(tofu), listOf(recipe("Tofu soup", ing("tofu", 1.0))))
+        assertTrue(result[0].canCook)
+        assertEquals(0, result[0].soonestExpiryDays)
+        assertEquals(listOf("tofu"), result[0].expiringSoonUsed)
     }
 
     // This checks that "Eggs" and "egg" are the same. (capitals, plurals, extra spaces)
