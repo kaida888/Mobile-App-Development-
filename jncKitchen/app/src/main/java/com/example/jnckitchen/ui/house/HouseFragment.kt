@@ -9,9 +9,12 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.example.jnckitchen.R
 import com.example.jnckitchen.cleaning.CleaningSchedule
 import com.example.jnckitchen.data.AuthRepository
@@ -31,7 +34,11 @@ import com.example.jnckitchen.ui.common.openSheet
 import com.example.jnckitchen.ui.common.outlined
 import com.example.jnckitchen.ui.common.showChoices
 import com.example.jnckitchen.ui.common.withHousehold
+import com.example.jnckitchen.util.ImageUtils
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // The House tab: your profile, the household members and the cleaning progress.
 class HouseFragment : Fragment(R.layout.fragment_house) {
@@ -39,6 +46,21 @@ class HouseFragment : Fragment(R.layout.fragment_house) {
     private var me = User()
     private var members = emptyList<User>()
     private var showMembers = false
+    private var onPhotoPicked: ((String) -> Unit)? = null
+
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri == null) return@registerForActivityResult // The user cancelled.
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val photo = withContext(Dispatchers.IO) {
+                    ImageUtils.uriToAvatarBase64(requireContext(), uri)
+                }
+                onPhotoPicked?.invoke(photo)
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), R.string.error_photo, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -50,7 +72,13 @@ class HouseFragment : Fragment(R.layout.fragment_house) {
             showMembers = !showMembers
             renderMembers()
         }
-        listOf(R.id.house_edit_profile, R.id.house_edit_household, R.id.house_cleaning, R.id.house_chat).forEach { id ->
+        view.findViewById<View>(R.id.house_edit_profile).setOnClickListener {
+            openEditProfile(me) { onPicked ->
+                onPhotoPicked = onPicked
+                pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
+        }
+        listOf(R.id.house_edit_household, R.id.house_cleaning, R.id.house_chat).forEach { id ->
             view.findViewById<View>(id).setOnClickListener {
                 // TODO: open the real screens here as they get built.
                 Toast.makeText(context, R.string.house_coming_soon, Toast.LENGTH_SHORT).show()
