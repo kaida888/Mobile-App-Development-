@@ -58,7 +58,7 @@ object SampleRecipes {
         ),
         Recipe(
             name = "Tomato and egg stir-fry",
-            imageUrl = "tomato_egg_stir_fry",
+            imageUrl = "tomato_and_egg_stir_fry",
             description = "Sweet and sour tomatoes with soft scrambled eggs. Great over rice.",
             categories = listOf("quick"),
             cookingMinutes = 15,
