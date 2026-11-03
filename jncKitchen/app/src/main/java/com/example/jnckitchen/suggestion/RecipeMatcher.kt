@@ -3,7 +3,8 @@ package com.example.jnckitchen.suggestion
 import com.example.jnckitchen.data.Ingredient
 import com.example.jnckitchen.data.Item
 import com.example.jnckitchen.data.Recipe
-import java.util.concurrent.TimeUnit
+import com.example.jnckitchen.notifications.ExpiryChecker
+import java.util.TimeZone
 import kotlin.math.ceil
 
 // This is the result for one recipe. Rere's recipe screen gets a list of these.
@@ -15,8 +16,10 @@ data class RecipeMatch(
     val expiringSoonUsed: List<String>,  // The ingredients that expire in 3 days or less
     val soonestExpiryDays: Int?,         // The days until the first used ingredient expires (null = nothing expires)
     val canCook: Boolean,                // This is true if nothing is missing or not enough
-    val matchPercent: Int,               // The match from 0 to 100 (only counts "have")
-    val toBuy: List<Ingredient> = emptyList()  // What to buy to cook it (missing = full amount, not enough = only the rest)
+    val matchPercent: Int,               // The match from 0 to 100 (counts "have" and "not enough", the food is in the fridge)
+    val toBuy: List<Ingredient> = emptyList(),  // What to buy to cook it (missing = full amount, not enough = only the rest)
+    val foundCount: Int = 0,             // How many ingredients are in the fridge (the "4" in "You have 4/5 ingredients")
+    val totalCount: Int = 0              // How many ingredients the recipe has (the "5")
 )
 
 // This is the recipe matcher. It checks the fridge and tells which recipes we can cook.
@@ -24,27 +27,27 @@ data class RecipeMatch(
 object RecipeMatcher {
 
     // The number of days that counts as "expiring soon"
-    private const val EXPIRING_SOON_DAYS = 3L
+    private const val EXPIRING_SOON_DAYS = 3
 
     // This is the main function that the screen calls.
     // It gives back EVERY recipe, checked and sorted. RecipeFilter then hides the weak matches
     // (so "Browse all" can still show everything).
     // myId is the signed-in user. Only their own shelf and the Shared shelf are counted,
     // because we can't cook with someone else's food.
-    // (nowMillis is only changed in the tests, so the tests don't depend on today's date)
+    // The days are counted by date like the fridge labels, so food that "Expires today" is still used.
+    // (nowMillis and timeZone are only changed in the tests, so the tests don't depend on today's date)
     fun suggestRecipes(
         items: List<Item>,
         recipes: List<Recipe>,
         myId: String,
-        nowMillis: Long = System.currentTimeMillis()
+        nowMillis: Long = System.currentTimeMillis(),
+        timeZone: TimeZone = TimeZone.getDefault()
     ): List<RecipeMatch> {
-        val soonLimit = nowMillis + TimeUnit.DAYS.toMillis(EXPIRING_SOON_DAYS)
-
         // The fridge items we can use: my shelf + the Shared shelf, without the empty and expired ones.
         // They are grouped by name, so "egg" and "Eggs" go in the same group.
         val fridge: Map<String, List<Item>> = items
             .filter { it.ownerId == "" || it.ownerId == myId }
-            .filter { it.quantity > 0 && !isExpired(it, nowMillis) }
+            .filter { it.quantity > 0 && !ExpiryChecker.isExpired(it, nowMillis, timeZone) }
             .groupBy { normalizeName(it.name) }
 
         // This checks every recipe, then sorts them.
@@ -52,7 +55,7 @@ object RecipeMatcher {
         // (so inside the "can cook" group, the recipe that saves the food expiring first is on top)
         return recipes
             .filter { it.ingredients.isNotEmpty() }
-            .map { matchOne(it, fridge, soonLimit, nowMillis) }
+            .map { matchOne(it, fridge, nowMillis, timeZone) }
             .sortedWith(
                 compareByDescending<RecipeMatch> { it.canCook }
                     .thenBy(nullsLast()) { it.soonestExpiryDays }  // (fewer days first, recipes with no expiry go last)
@@ -65,15 +68,15 @@ object RecipeMatcher {
     private fun matchOne(
         recipe: Recipe,
         fridge: Map<String, List<Item>>,
-        soonLimit: Long,
-        nowMillis: Long
+        nowMillis: Long,
+        timeZone: TimeZone
     ): RecipeMatch {
         val have = mutableListOf<Ingredient>()
         val notEnough = mutableListOf<Ingredient>()
         val missing = mutableListOf<Ingredient>()
         val toBuy = mutableListOf<Ingredient>()
         val expiringSoon = mutableListOf<String>()
-        var soonestExpiryMillis: Long? = null   // The earliest expiry date of the food this recipe uses
+        var soonestDays: Int? = null   // The fewest days left of the food this recipe uses
 
         for (ingredient in recipe.ingredients) {
             val inFridge = fridge[normalizeName(ingredient.name)]
@@ -83,16 +86,15 @@ object RecipeMatcher {
                 continue
             }
 
-            if (inFridge.any { expiresBy(it, soonLimit) }) {
+            // This checks how many days each fridge item has left. (null = no expiry date)
+            val days = inFridge.mapNotNull { ExpiryChecker.daysLeft(it, nowMillis, timeZone) }
+            if (days.any { it <= EXPIRING_SOON_DAYS }) {
                 expiringSoon += ingredient.name
             }
-
-            // This keeps the earliest expiry date we have seen so far.
-            for (item in inFridge) {
-                val expiry = item.expiryDate?.toDate()?.time ?: continue
-                if (soonestExpiryMillis == null || expiry < soonestExpiryMillis) {
-                    soonestExpiryMillis = expiry
-                }
+            // This keeps the fewest days left we have seen so far.
+            val fewest = days.minOrNull()
+            if (fewest != null && (soonestDays == null || fewest < soonestDays)) {
+                soonestDays = fewest
             }
 
             // The amounts are changed to the same unit first (kg to g, l to ml).
@@ -122,23 +124,13 @@ object RecipeMatcher {
             notEnough = notEnough,
             missing = missing,
             expiringSoonUsed = expiringSoon,
-            soonestExpiryDays = soonestExpiryMillis?.let { ((it - nowMillis) / TimeUnit.DAYS.toMillis(1)).toInt() },
+            soonestExpiryDays = soonestDays,
             canCook = notEnough.isEmpty() && missing.isEmpty(),
-            matchPercent = have.size * 100 / recipe.ingredients.size,
-            toBuy = toBuy
+            matchPercent = (have.size + notEnough.size) * 100 / recipe.ingredients.size,
+            toBuy = toBuy,
+            foundCount = have.size + notEnough.size,
+            totalCount = recipe.ingredients.size
         )
-    }
-
-    // This checks if the item is already expired. (no expiry date means it never expires)
-    private fun isExpired(item: Item, nowMillis: Long): Boolean {
-        val expiry = item.expiryDate ?: return false
-        return expiry.toDate().time < nowMillis
-    }
-
-    // This checks if the item expires before the limit.
-    private fun expiresBy(item: Item, limitMillis: Long): Boolean {
-        val expiry = item.expiryDate ?: return false
-        return expiry.toDate().time <= limitMillis
     }
 
     // This changes the amount to a base unit so we can compare them.
