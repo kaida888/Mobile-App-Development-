@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleaning_this_week">This week</string>
+    <string name="cleaning_all_done">Kitchen sparkling!</string>
+    <string name="cleaning_tasks">Kitchen tasks</string>
+    <string name="cleaning_manage">Manage tasks</string>
+    <string name="cleaning_empty">No kitchen tasks yet. Add one in Manage tasks.</string>
+    <string name="cleaning_manage_empty">No kitchen tasks yet.</string>
+    <string name="cleaning_take">Take it</string>
+    <string name="cleaning_unassigned">Unassigned</string>
+    <string name="cleaning_who_title">Who\'s doing it?</string>
+    <string name="cleaning_add_new">Add new task</string>
+    <string name="cleaning_add_title">Add a kitchen task</string>
+    <string name="cleaning_add_task">Add task</string>
+    <string name="cleaning_task_name">Task name</string>
+    <string name="cleaning_task_hint">e.g. Clean the microwave</string>
+    <string name="cleaning_error_name">Enter a task name.</string>
+    <string name="cleaning_deleted">Deleted %1$s</string>
+    <string name="cleaning_delete_task">Delete %1$s</string>
+</resources>
