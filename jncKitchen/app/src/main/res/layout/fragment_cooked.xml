@@ -1,54 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginStart="@dimen/space_16"
     android:layout_marginTop="@dimen/space_8"
     android:layout_marginEnd="@dimen/space_16"
     android:background="@drawable/bg_page_top"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="@dimen/space_16">
+    android:fillViewport="true"
+    android:scrollbars="none">
 
-    <ImageView
-        android:layout_width="136dp"
-        android:layout_height="147dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_mascot_wave" />
-
-    <TextView
-        style="@style/Text.Datou.Title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_16"
-        android:text="@string/cook_delicious" />
-
-    <TextView
-        android:id="@+id/cooked_removed"
-        style="@style/Text.Datou.Name"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_8"
-        android:gravity="center" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/space_16">
 
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/cooked_items"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_16" />
+        <ImageView
+            android:layout_width="@dimen/login_mascot_width"
+            android:layout_height="@dimen/login_mascot_height"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_mascot_wave" />
 
-    <TextView
-        android:id="@+id/cooked_undo"
-        style="@style/Text.Datou.Link"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_8"
-        android:padding="@dimen/space_8"
-        android:text="@string/action_undo" />
+        <TextView
+            style="@style/Text.Datou.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/cook_delicious" />
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/cooked_back"
-        style="@style/Widget.Datou.Button.Primary"
-        android:layout_marginTop="@dimen/space_16"
-        android:text="@string/cook_back" />
-</LinearLayout>
+        <TextView
+            android:id="@+id/cooked_removed"
+            style="@style/Text.Datou.Name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:gravity="center"
+            android:maxLines="2" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/cooked_items"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16" />
+
+        <TextView
+            android:id="@+id/cooked_undo"
+            style="@style/Text.Datou.Link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:padding="@dimen/space_8"
+            android:text="@string/action_undo" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/cooked_back"
+            style="@style/Widget.Datou.Button.Primary"
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/cook_back" />
+    </LinearLayout>
+</ScrollView>

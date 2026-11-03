@@ -92,8 +92,8 @@ class CookFragment : Fragment(R.layout.fragment_cook) {
     private fun LinearLayout.addRecipeCard(match: RecipeMatch) {
         val card = LayoutInflater.from(context).inflate(R.layout.item_recipe_card, this, false)
         val recipe = match.recipe
-        val total = recipe.ingredients.size
-        val have = match.have.size
+        val total = match.totalCount
+        val have = match.foundCount
 
         card.findViewById<View>(R.id.recipe_photo).setBackgroundResource(R.drawable.bg_recipe_photo)
         card.findViewById<TextView>(R.id.recipe_name).text = recipe.name
@@ -109,7 +109,10 @@ class CookFragment : Fragment(R.layout.fragment_cook) {
         card.findViewById<TextView>(R.id.recipe_pill_text).text = getString(R.string.cook_you_have, have, total)
         fill.background = context.outlined(if (have == total) R.color.pistachio else R.color.peach, strokeDp = 2f, radiusDp = 12f)
         pill.post {
-            fill.layoutParams = fill.layoutParams.apply { width = pill.width * have / total }
+            fill.layoutParams = fill.layoutParams.apply {
+                width = pill.width * have / total
+                height = pill.height
+            }
         }
 
         card.setOnClickListener { openScreen(RecipeDetailFragment.newInstance(recipe.id)) }

@@ -14,6 +14,7 @@
     android:paddingBottom="7dp">
 
     <ScrollView
+        android:id="@+id/detail_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -28,11 +29,11 @@
             <FrameLayout
                 android:id="@+id/detail_photo"
                 android:layout_width="match_parent"
-                android:layout_height="200dp">
+                android:layout_height="@dimen/recipe_photo_height">
 
                 <ImageView
-                    android:layout_width="136dp"
-                    android:layout_height="136dp"
+                    android:layout_width="@dimen/recipe_pot_size"
+                    android:layout_height="@dimen/recipe_pot_size"
                     android:layout_gravity="center"
                     android:importantForAccessibility="no"
                     android:src="@drawable/food_pot" />
@@ -56,7 +57,9 @@
 
                 <TextView
                     android:id="@+id/detail_name"
-                    style="@style/Text.Datou.H1"
+                    style="@style/Text.Datou.Title"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginEnd="0dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:maxLines="2" />
@@ -70,11 +73,10 @@
 
                     <TextView
                         android:id="@+id/detail_time"
-                        style="@style/Text.Datou.Sub"
+                        style="@style/Text.Datou.Sub.Large"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/space_8"
-                        android:textSize="15sp" />
+                        android:layout_marginEnd="@dimen/space_8" />
 
                     <ImageView
                         android:id="@+id/detail_fire"
@@ -85,11 +87,10 @@
 
                     <TextView
                         android:id="@+id/detail_kcal"
-                        style="@style/Text.Datou.Sub"
+                        style="@style/Text.Datou.Sub.Large"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:textSize="15sp" />
+                        android:layout_marginStart="4dp" />
                 </LinearLayout>
 
                 <TextView
@@ -108,12 +109,11 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        style="@style/Text.Datou.Name"
+                        style="@style/Text.Datou.Name.Small"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/cook_servings"
-                        android:textSize="15sp" />
+                        android:text="@string/cook_servings" />
 
                     <ImageButton
                         android:id="@+id/detail_fewer"
@@ -121,17 +121,19 @@
                         android:layout_height="40dp"
                         android:background="@drawable/bg_circle_card"
                         android:contentDescription="@string/cook_fewer"
-                        android:padding="10dp"
+                        android:paddingStart="10dp"
+                        android:paddingTop="9dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="11dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_minus" />
 
                     <TextView
                         android:id="@+id/detail_servings"
-                        style="@style/Text.Datou.Name"
+                        style="@style/Text.Datou.Name.Large"
                         android:layout_width="40dp"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textSize="18sp" />
+                        android:gravity="center" />
 
                     <ImageButton
                         android:id="@+id/detail_more"
@@ -139,7 +141,10 @@
                         android:layout_height="40dp"
                         android:background="@drawable/bg_circle_card"
                         android:contentDescription="@string/cook_more"
-                        android:padding="10dp"
+                        android:paddingStart="10dp"
+                        android:paddingTop="9dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="11dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_plus" />
                 </LinearLayout>
@@ -186,16 +191,9 @@
                         android:orientation="vertical" />
 
                     <androidx.appcompat.widget.AppCompatButton
+                        style="@style/Widget.Datou.Button.Sky"
                         android:id="@+id/detail_add_missing"
-                        android:layout_width="match_parent"
-                        android:layout_height="46dp"
-                        android:layout_marginTop="@dimen/space_8"
-                        android:background="@drawable/bg_button_sky"
-                        android:stateListAnimator="@null"
-                        android:textAllCaps="false"
-                        android:textColor="@color/cocoa"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:layout_marginTop="@dimen/space_8" />
                 </LinearLayout>
 
                 <TextView

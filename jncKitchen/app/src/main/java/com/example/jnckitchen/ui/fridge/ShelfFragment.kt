@@ -80,10 +80,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
         val owners = if (category != null) people else null
         sorted.forEach { item -> content.addItemCard(item, owners) { openScreen(AddItemFragment.editItem(it.id)) } }
 
-        page.findViewById<View>(R.id.filter_chip).showFilterChip(
-            if (category == null) filter.categories.size else FridgeCategories.IDS.size,
-            !filter.expiringFirst || (category == null && filter.categories.size < FridgeCategories.IDS.size)
-        )
+        page.findViewById<View>(R.id.filter_chip).showFilterChip(!filter.expiringFirst || (category == null && filter.categories.size < FridgeCategories.IDS.size))
     }
 
     private fun showHeader(shown: List<Item>) {

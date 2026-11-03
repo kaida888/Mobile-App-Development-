@@ -19,10 +19,13 @@ import com.example.jnckitchen.data.Recipe
 import com.example.jnckitchen.data.RecipeRepository
 import com.example.jnckitchen.suggestion.MissingToCart
 import com.example.jnckitchen.suggestion.RecipeMatch
-import com.example.jnckitchen.suggestion.RecipeMatcher
+import com.example.jnckitchen.suggestion.RecipeServings
 import com.example.jnckitchen.ui.common.FullScreen
+import com.example.jnckitchen.ui.common.People
+import com.example.jnckitchen.ui.common.clipTopCorners
 import com.example.jnckitchen.ui.common.goBack
 import com.example.jnckitchen.ui.common.launchAction
+import com.example.jnckitchen.ui.common.openJoinersSheet
 import com.example.jnckitchen.ui.common.openScreen
 import com.example.jnckitchen.ui.common.openSheet
 import com.example.jnckitchen.ui.common.outlinedCircle
@@ -45,7 +48,8 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<View>(R.id.detail_photo).setBackgroundResource(R.drawable.bg_recipe_photo)
+        view.findViewById<View>(R.id.detail_photo).setBackgroundResource(R.color.sky)
+        view.findViewById<View>(R.id.detail_scroll).clipTopCorners(25f)
         view.findViewById<View>(R.id.detail_back).setOnClickListener { goBack() }
         view.findViewById<View>(R.id.detail_fewer).setOnClickListener { changeServings(-1) }
         view.findViewById<View>(R.id.detail_more).setOnClickListener { changeServings(1) }
@@ -64,7 +68,7 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
     }
 
     private fun changeServings(change: Int) {
-        servings = (servings + change).coerceAtLeast(1)
+        servings = (servings + change).coerceIn(RecipeServings.MIN_SERVINGS, RecipeServings.MAX_SERVINGS)
         addedToCart = false
         render()
     }
@@ -72,12 +76,8 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
     // This checks the recipe against the fridge for the chosen number of servings.
     private fun currentMatch(): RecipeMatch? {
         val base = recipe ?: return null
-        val baseServings = base.servings.coerceAtLeast(1)
-        if (servings == 0) servings = baseServings
-        val scaled = base.copy(
-            ingredients = base.ingredients.map { it.copy(quantity = it.quantity * servings / baseServings) }
-        )
-        return RecipeMatcher.suggestRecipes(items, listOf(scaled), myId).firstOrNull()
+        if (servings == 0) servings = base.servings.coerceAtLeast(RecipeServings.MIN_SERVINGS)
+        return RecipeServings.matchForServings(items, base, myId, servings)
     }
 
     private fun render() {
@@ -123,7 +123,7 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
             steps.addView(row)
         }
 
-        page.findViewById<View>(R.id.detail_cooked).isEnabled = match.have.isNotEmpty() || match.notEnough.isNotEmpty()
+        page.findViewById<View>(R.id.detail_cooked).isEnabled = match.canCook
     }
 
     private fun LinearLayout.showIngredients(ingredients: List<Ingredient>, inFridge: Boolean) {
@@ -145,20 +145,31 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
         requireContext().openSheet(R.layout.sheet_add_missing) { sheet, dialog ->
             sheet.findViewById<View>(R.id.missing_personal).setOnClickListener {
                 dialog.dismiss()
-                addMissing(shared = false)
+                addMissing(joinerIds = null)
             }
             sheet.findViewById<View>(R.id.missing_shared).setOnClickListener {
                 dialog.dismiss()
-                addMissing(shared = true)
+                chooseJoiners()
             }
         }
     }
 
+    // This asks who's joining before anything goes in the Shared cart. (everyone is ticked at first)
+    private fun chooseJoiners() {
+        launchAction {
+            val people = People(MemberRepository().observeMembers(householdId).first())
+            requireContext().openJoinersSheet(people, people.all.map { it.id }, myId, R.string.cook_add_shared) { joiners, payer ->
+                addMissing(joinerIds = joiners, paidBy = payer)
+            }
+        }
+    }
+
+    // joinerIds = who's joining in the Shared cart (null = the signed-in user's Personal cart)
     // TODO: open the cart on the Shop tab after this, once that screen is built.
-    private fun addMissing(shared: Boolean) {
+    private fun addMissing(joinerIds: List<String>?, paidBy: String = "") {
         val match = currentMatch() ?: return
         launchAction {
-            val added = if (shared) addMissingToSharedCart(match) else cart.addMissingToCart(householdId, match)
+            val added = if (joinerIds != null) addMissingToSharedCart(match, joinerIds, paidBy) else cart.addMissingToCart(householdId, match)
             addedToCart = true
             render()
             val message = if (added == 0) getString(R.string.cook_already_in_cart)
@@ -167,11 +178,10 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
         }
     }
 
-    // The price starts at 0 and everyone is joining. The Shared cart can change these later.
-    private suspend fun addMissingToSharedCart(match: RecipeMatch): Int {
-        val members = MemberRepository().observeMembers(householdId).first().map { it.id }
+    // The price starts at 0. The Shared cart can change it later.
+    private suspend fun addMissingToSharedCart(match: RecipeMatch, joinerIds: List<String>, paidBy: String): Int {
         val lines = MissingToCart.cartLines(match, cart.observeSharedCart(householdId).first())
-        lines.forEach { cart.addSharedItem(householdId, it.name, it.unitSize, it.unit, it.quantity, 0.0, members) }
+        lines.forEach { cart.addSharedItem(householdId, it.name, it.unitSize, it.unit, it.quantity, 0.0, joinerIds, paidBy) }
         return lines.size
     }
 
@@ -204,8 +214,8 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
         // This writes an amount like "2 pcs" or "1.5 tbsp". (no amount = nothing, like "salt to taste")
         private fun amountText(ingredient: Ingredient): String {
             if (ingredient.quantity <= 0) return ""
-            val rounded = Math.round(ingredient.quantity * 2) / 2.0
-            val number = if (rounded % 1.0 == 0.0) rounded.toLong().toString() else rounded.toString()
+            val amount = ingredient.quantity
+            val number = if (amount % 1.0 == 0.0) amount.toLong().toString() else amount.toString()
             return "$number ${ingredient.unit}".trim()
         }
     }

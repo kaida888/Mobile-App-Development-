@@ -8,4 +8,6 @@
     <dimen name="login_mascot_height">147dp</dimen>
     <dimen name="register_mascot_width">95dp</dimen>
     <dimen name="register_mascot_height">103dp</dimen>
+    <dimen name="recipe_photo_height">200dp</dimen>
+    <dimen name="recipe_pot_size">136dp</dimen>
 </resources>

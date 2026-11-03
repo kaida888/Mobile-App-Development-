@@ -57,6 +57,7 @@
                     android:layout_marginStart="@dimen/space_8"
                     android:layout_marginEnd="@dimen/space_8"
                     android:background="@drawable/bg_invite_pill"
+                    android:paddingBottom="3dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="@dimen/space_16"

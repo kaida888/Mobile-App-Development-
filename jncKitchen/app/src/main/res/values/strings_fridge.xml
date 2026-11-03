@@ -21,8 +21,7 @@
     <string name="fridge_shelf_empty">This shelf is empty - add your groceries!</string>
     <string name="fridge_add_groceries">Add groceries</string>
     <string name="fridge_filter">Filter</string>
-    <string name="fridge_filter_count">Filter · %1$d</string>
-    <string name="fridge_view_by">View by</string>
+        <string name="fridge_view_by">View by</string>
     <string name="fridge_view_member">Member</string>
     <string name="fridge_view_category">Category</string>
     <string name="fridge_expiring_first">Expiring first</string>

@@ -8,7 +8,8 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="24dp"
+        android:layout_height="wrap_content"
+        android:minHeight="24dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -37,13 +38,12 @@
 
         <TextView
             android:id="@+id/shelf_count"
-            style="@style/Text.Datou.Body"
+            style="@style/Text.Datou.Body.Small"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_weight="1"
-            android:maxLines="1"
-            android:textSize="13sp" />
+            android:maxLines="1" />
 
         <View
             android:id="@+id/shelf_dot"
@@ -55,7 +55,8 @@
     <LinearLayout
         android:id="@+id/shelf_line"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
         android:layout_marginTop="@dimen/space_8"
         android:gravity="center_vertical"
         android:orientation="horizontal"

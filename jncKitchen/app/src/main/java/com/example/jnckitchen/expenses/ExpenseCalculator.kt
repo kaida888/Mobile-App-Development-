@@ -59,7 +59,7 @@ object ExpenseCalculator {
     fun calculateCartShares(cartItems: List<CartItem>): Map<String, Double> {
         val total = mutableMapOf<String, Long>()
         for (item in cartItems.filter { it.shared }) {
-            val split = splitEqually(itemCents(item), item.joinerIds, item.boughtBy)
+            val split = splitEqually(itemCents(item), item.joinerIds, item.paidBy.ifEmpty { item.boughtBy })
             for ((person, cents) in split) {
                 total[person] = (total[person] ?: 0L) + cents
             }

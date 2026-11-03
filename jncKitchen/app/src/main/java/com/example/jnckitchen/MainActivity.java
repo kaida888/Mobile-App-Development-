@@ -29,6 +29,7 @@ import com.example.jnckitchen.ui.common.PlaceholderFragment;
 import com.example.jnckitchen.ui.cook.CookFragment;
 import com.example.jnckitchen.ui.fridge.FridgeFragment;
 import com.example.jnckitchen.ui.house.HouseFragment;
+import com.example.jnckitchen.ui.shop.ShopFragment;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -37,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int FRIDGE_TAB = 1;
     private static final int COOK_TAB = 2;
     private static final int HOUSE_TAB = 4;
+    private static final int SHOP_TAB = 3;
     private static final String KEY_TAB = "current_tab";
 
     private int currentTab = FRIDGE_TAB;
@@ -123,17 +125,22 @@ public class MainActivity extends AppCompatActivity {
         if (index == FRIDGE_TAB) return new FridgeFragment();
         if (index == COOK_TAB) return new CookFragment();
         if (index == HOUSE_TAB) return new HouseFragment();
+        if (index == SHOP_TAB) return new ShopFragment();
         return PlaceholderFragment.newInstance(TAB_TITLES[index]);
     }
 
     // This lifts the selected tab and gives it the yellow background.
     private void highlightTab() {
-        float lift = -8 * getResources().getDisplayMetrics().density;
+        float density = getResources().getDisplayMetrics().density;
+        float lift = -8 * density;
+        int shadow = (int) (4 * density);
         for (int i = 0; i < TAB_IDS.length; i++) {
             View tab = findViewById(TAB_IDS[i]);
             boolean selected = i == currentTab;
             tab.setBackgroundResource(selected ? R.drawable.bg_tab_on : 0);
             tab.setTranslationY(selected ? lift : 0);
+            // The icon and name sit in the middle of the yellow part, above its shadow.
+            tab.setPadding(0, 0, 0, selected ? shadow : 0);
         }
     }
 

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Text sizes for the Fridge, Cook and Shop screens -->
+    <style name="Text.Datou.Field">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="Text.Datou.Step">
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">4sp</item>
+    </style>
+    <style name="Text.Datou.Body.Small">
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="Text.Datou.Label.Small">
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Text.Datou.Label.Large">
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="Text.Datou.Name.Small">
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Text.Datou.Name.Large">
+        <item name="android:textSize">18sp</item>
+    </style>
+    <style name="Text.Datou.Sub.Small">
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Text.Datou.Sub.Large">
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Text.Datou.Avatar.Medium">
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="Text.Datou.Avatar.Large">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Buttons. The bottom padding is bigger, so the text sits in the middle above the shadow. -->
+    <style name="Widget.Datou.Button.Sky" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">46dp</item>
+        <item name="android:background">@drawable/bg_button_sky</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">@dimen/space_16</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingEnd">@dimen/space_16</item>
+        <item name="android:paddingBottom">11dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/cocoa</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Datou.Button.Small" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">38dp</item>
+        <item name="android:background">@drawable/bg_button_white</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textColor">@color/cocoa</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

@@ -12,7 +12,9 @@
     android:paddingEnd="@dimen/space_16">
 
     <TextView
-        style="@style/Text.Datou.H1"
+        style="@style/Text.Datou.Title"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="0dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/cook_title" />
@@ -33,7 +35,7 @@
         <LinearLayout
             style="@style/Widget.Datou.InputRow"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:minHeight="48dp"
             android:layout_weight="1">
 
             <ImageView
@@ -48,8 +50,7 @@
                 android:hint="@string/cook_search_hint"
                 android:imeOptions="actionSearch"
                 android:importantForAutofill="no"
-                android:inputType="text"
-                android:textSize="15sp" />
+                android:inputType="text" />
         </LinearLayout>
 
         <ImageButton
@@ -90,31 +91,23 @@
         android:visibility="gone">
 
         <ImageView
-            android:layout_width="136dp"
-            android:layout_height="147dp"
+            android:layout_width="@dimen/login_mascot_width"
+            android:layout_height="@dimen/login_mascot_height"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_mascot_wave" />
 
         <TextView
             android:id="@+id/cook_empty_text"
             style="@style/Text.Datou.H2"
-            android:layout_width="256dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_16"
             android:gravity="center" />
 
         <androidx.appcompat.widget.AppCompatButton
+            style="@style/Widget.Datou.Button.Sky"
             android:id="@+id/cook_empty_action"
             android:layout_width="wrap_content"
-            android:layout_height="46dp"
-            android:layout_marginTop="@dimen/space_16"
-            android:background="@drawable/bg_button_sky"
-            android:paddingStart="@dimen/space_16"
-            android:paddingEnd="@dimen/space_16"
-            android:stateListAnimator="@null"
-            android:textAllCaps="false"
-            android:textColor="@color/cocoa"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="@dimen/space_16" />
     </LinearLayout>
 </LinearLayout>

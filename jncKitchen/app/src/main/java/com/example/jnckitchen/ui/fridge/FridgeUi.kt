@@ -12,6 +12,8 @@ import com.example.jnckitchen.R
 import com.example.jnckitchen.data.FridgeCategories
 import com.example.jnckitchen.data.Item
 import com.example.jnckitchen.fridge.FridgeShelves
+import com.example.jnckitchen.notifications.ExpiryChecker
+import com.example.jnckitchen.notifications.ExpiryStatus
 import com.example.jnckitchen.ui.common.Choice
 import com.example.jnckitchen.ui.common.People
 import com.example.jnckitchen.ui.common.dp
@@ -21,13 +23,9 @@ import com.example.jnckitchen.ui.common.showAvatar
 import com.example.jnckitchen.ui.common.showChecks
 import com.example.jnckitchen.ui.common.showChoices
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import java.util.concurrent.TimeUnit
-
-// The items that count as "expiring soon" expire in this many days or less.
-const val EXPIRING_SOON_DAYS = 3
+import java.util.TimeZone
 
 // How the Fridge screen lists the items.
 enum class FridgeView { MEMBER, CATEGORY, EXPIRING }
@@ -44,7 +42,7 @@ class FridgeFilter {
         categories.addAll(FridgeCategories.IDS)
     }
 
-    fun apply(items: List<Item>) = items.filter { it.category in categories }
+    fun apply(items: List<Item>) = FridgeShelves.filterByCategories(items, categories)
 }
 
 @ColorRes
@@ -70,21 +68,13 @@ fun categoryIcon(category: String): Int = when (category) {
 fun formatDate(date: Date): String = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(date)
 
 // This gives the days until an item expires, counted in whole days. (null = no expiry date)
-fun daysLeft(item: Item): Int? {
-    val expiry = item.expiryDate?.toDate() ?: return null
-    return TimeUnit.MILLISECONDS.toDays(startOfDay(expiry) - startOfDay(Date())).toInt()
-}
+fun daysLeft(item: Item): Int? = ExpiryChecker.daysLeft(item, System.currentTimeMillis(), TimeZone.getDefault())
 
-private fun startOfDay(date: Date): Long = Calendar.getInstance().run {
-    time = date
-    set(Calendar.HOUR_OF_DAY, 12)
-    set(Calendar.MINUTE, 0)
-    set(Calendar.SECOND, 0)
-    set(Calendar.MILLISECOND, 0)
-    timeInMillis
+// (expired food counts too, it needs someone to look at it)
+fun isExpiringSoon(item: Item): Boolean {
+    val status = ExpiryChecker.labelFor(item, System.currentTimeMillis()).status
+    return status != ExpiryStatus.FRESH && status != ExpiryStatus.NO_DATE
 }
-
-fun isExpiringSoon(item: Item): Boolean = daysLeft(item)?.let { it <= EXPIRING_SOON_DAYS } ?: false
 
 fun Context.expiryLabel(item: Item): String {
     val days = daysLeft(item) ?: return getString(R.string.fridge_no_date)
@@ -101,7 +91,7 @@ fun expiryColor(item: Item): Int {
     val days = daysLeft(item) ?: return R.color.pistachio
     return when {
         days <= 1 -> R.color.coral
-        days <= EXPIRING_SOON_DAYS -> R.color.soon
+        isExpiringSoon(item) -> R.color.soon
         else -> R.color.pistachio
     }
 }
@@ -170,9 +160,9 @@ fun Context.openFridgeFilter(
 ) {
     openSheet(R.layout.sheet_fridge_filter) { sheet, dialog ->
         val views = listOf(
-            Choice(FridgeView.MEMBER.name, getString(R.string.fridge_view_member)),
-            Choice(FridgeView.CATEGORY.name, getString(R.string.fridge_view_category)),
-            Choice(FridgeView.EXPIRING.name, getString(R.string.fridge_expiring_first))
+            Choice(FridgeView.MEMBER.name, getString(R.string.fridge_view_member), onColor = R.color.butter),
+            Choice(FridgeView.CATEGORY.name, getString(R.string.fridge_view_category), onColor = R.color.lavender),
+            Choice(FridgeView.EXPIRING.name, getString(R.string.fridge_expiring_first), onColor = R.color.peach)
         )
         val categories = FridgeCategories.IDS.map {
             Choice(it, FridgeCategories.LABELS.getValue(it), onColor = categoryColor(it))
@@ -208,9 +198,6 @@ fun Context.openFridgeFilter(
 }
 
 // This draws the Filter button, coloured in when a filter is on.
-fun View.showFilterChip(chosenCategories: Int, active: Boolean) {
-    background = context.outlined(if (active) R.color.blush else R.color.card, radiusDp = 18f)
-    findViewById<TextView>(R.id.filter_chip_label).text =
-        if (chosenCategories < FridgeCategories.IDS.size) context.getString(R.string.fridge_filter_count, chosenCategories)
-        else context.getString(R.string.fridge_filter)
+fun View.showFilterChip(active: Boolean) {
+    setBackgroundResource(if (active) R.drawable.bg_button_blush else R.drawable.bg_button_white)
 }
