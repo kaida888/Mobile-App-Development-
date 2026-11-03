@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_you">You</string>
+    <string name="chat_hint">Message %1$s</string>
+    <string name="chat_send">Send message</string>
+    <string name="chat_empty">No messages yet. Say hi!</string>
+    <string-array name="chat_quick">
+        <item>On my way!</item>
+        <item>Who\'s home?</item>
+        <item>Dinner\'s ready!</item>
+        <item>Can you buy milk?</item>
+        <item>Thank you!</item>
+        <item>Running late</item>
+        <item>Please wash up</item>
+        <item>Good night!</item>
+    </string-array>
+</resources>
