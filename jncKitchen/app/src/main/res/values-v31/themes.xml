@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Android 12+ shows its own splash first, so it uses the same soft pink as ours. -->
+    <style name="Theme.JncKitchen" parent="Base.Theme.JncKitchen">
+        <item name="android:windowSplashScreenBackground">@color/gingham_base</item>
+    </style>
+</resources>
