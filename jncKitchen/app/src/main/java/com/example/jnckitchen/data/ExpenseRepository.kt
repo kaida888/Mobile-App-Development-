@@ -14,7 +14,7 @@ import com.example.jnckitchen.expenses.ExpenseCalculator
  * This class only stores and loads expenses. Working out "who owes whom"
  * from this list is Cat's job.
  */
-// Settle up lives at households/{householdId}/settlements/{settlementId}. (Cat)
+// settle up: households/{householdId}/settlements (Cat)
 class ExpenseRepository(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
@@ -47,13 +47,12 @@ class ExpenseRepository(
         expenses(householdId).document(expenseId).delete().await()
     }
 
-    // This is the live list of settlements. The Split page gives it to ExpenseCalculator.calculateBalances
-    // together with the expenses.
+    // settlements (live), the split page needs these + the expenses
     fun observeSettlements(householdId: String): Flow<List<Settlement>> =
         settlements(householdId).asFlow(Settlement::class.java)
 
-    // This is the "Settle up" button on a row. ("from" paid "to" back the amount of the row)
-    // Only the two people in the row can do it. It gives back the new settlement ID (for Undo).
+    // settle up button, only the 2 people in the row can do it
+    // returns the id for undo
     suspend fun settleUp(householdId: String, debt: Debt): String {
         val me = uid()
         require(me == debt.from || me == debt.to) { "Only the two people in this row can settle it" }
@@ -69,9 +68,7 @@ class ExpenseRepository(
         return ref.id
     }
 
-    // This is "Settled · Undo". It doesn't delete the settlement, it marks it as undone,
-    // so the row comes back on the Split page.
-    // (settlementId is the ID that settleUp gave back)
+    // settled · undo, doesnt delete it, just sets undone
     suspend fun undoSettle(householdId: String, settlementId: String) {
         val me = uid()
         val ref = settlements(householdId).document(settlementId)

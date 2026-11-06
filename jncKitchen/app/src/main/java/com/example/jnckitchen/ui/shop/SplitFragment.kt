@@ -22,7 +22,6 @@ import com.example.jnckitchen.ui.common.goBack
 import com.example.jnckitchen.ui.common.launchAction
 import com.example.jnckitchen.ui.common.money
 import com.example.jnckitchen.ui.common.openSheet
-import com.example.jnckitchen.ui.common.outlined
 import com.example.jnckitchen.ui.common.showAvatar
 import com.example.jnckitchen.ui.common.showChoices
 import com.example.jnckitchen.ui.common.showJoiners

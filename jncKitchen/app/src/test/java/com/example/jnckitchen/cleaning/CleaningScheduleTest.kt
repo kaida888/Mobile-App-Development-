@@ -9,38 +9,38 @@ import org.junit.Test
 import java.util.Calendar
 import java.util.TimeZone
 
-// These are the tests for CleaningSchedule. (right click this file -> Run to check them)
+// tests for CleaningSchedule (right click -> Run)
 class CleaningScheduleTest {
 
-    // The tests use a fixed time zone, so they work on any computer.
+    // fixed time zone so it works on any computer
     private val zone = TimeZone.getTimeZone("Asia/Shanghai")
 
-    // This makes a time in our test time zone. (month is 1-12 here)
+    // makes a time in the test time zone (month 1-12)
     private fun time(year: Int, month: Int, day: Int, hour: Int = 9, minute: Int = 0): Long =
         Calendar.getInstance(zone).apply {
             clear()
             set(year, month - 1, day, hour, minute)
         }.timeInMillis
 
-    private val saturday = time(2026, 11, 7)    // (Saturday 7 Nov 2026, in week 2026-W45)
-    private val friday = time(2026, 11, 6)      // (Friday 6 Nov 2026, also week 2026-W45)
+    private val saturday = time(2026, 11, 7)  // sat 7 nov 2026, week 2026-W45
+    private val friday = time(2026, 11, 6)  // fri 6 nov 2026, same week
 
-    // This makes one task.
+    // makes one task
     private fun task(name: String, vararg people: String, doneWeek: String = "") =
         CleaningTask(id = name, name = name, assigneeIds = people.toList(), doneWeek = doneWeek)
 
-    // ---------- Weeks ----------
+    // --- weeks ---
 
-    // This checks the week codes. (weeks start on Monday, and the year can change in the middle)
+    // week codes (monday start, year can change mid week)
     @Test
     fun weekKeys() {
-        assertEquals("2026-W44", CleaningSchedule.weekKey(time(2026, 11, 1), zone))   // (Sunday)
-        assertEquals("2026-W45", CleaningSchedule.weekKey(time(2026, 11, 2), zone))   // (Monday, a new week)
-        assertEquals("2026-W53", CleaningSchedule.weekKey(time(2027, 1, 1), zone))    // (1 Jan 2027 is still in the last week of 2026)
+        assertEquals("2026-W44", CleaningSchedule.weekKey(time(2026, 11, 1), zone))  // sunday
+        assertEquals("2026-W45", CleaningSchedule.weekKey(time(2026, 11, 2), zone))  // monday = new week
+        assertEquals("2026-W53", CleaningSchedule.weekKey(time(2027, 1, 1), zone))  // 1 jan 2027 is still the last week of 2026
         assertEquals("2027-W01", CleaningSchedule.weekKey(time(2027, 1, 4), zone))
     }
 
-    // This checks that a task done last week counts as not done this week. (the weekly reset)
+    // done last week = not done this week
     @Test
     fun doneResetsEveryWeek() {
         assertTrue(CleaningSchedule.isDoneThisWeek(task("Wash dishes", doneWeek = "2026-W45"), saturday, zone))
@@ -48,27 +48,27 @@ class CleaningScheduleTest {
         assertFalse(CleaningSchedule.isDoneThisWeek(task("Wash dishes"), saturday, zone))
     }
 
-    // This checks the progress, like "2/4 tasks done".
+    // progress like 2/4
     @Test
     fun progressCountsThisWeekOnly() {
         val tasks = listOf(
             task("Wash dishes", "N", doneWeek = "2026-W45"),
             task("Wipe the stove", "C", doneWeek = "2026-W45"),
-            task("Clear the fridge", "J", doneWeek = "2026-W44"),   // (done last week, so not this week)
+            task("Clear the fridge", "J", doneWeek = "2026-W44"),  // done last week
             task("Take out the trash", "R")
         )
         assertEquals(2 to 4, CleaningSchedule.progress(tasks, saturday, zone))
     }
 
-    // ---------- Who does what ----------
+    // --- who does what ---
 
-    // This checks that several people can pick one task, and one person can pick several tasks.
+    // more people per task, more tasks per person
     @Test
     fun openTasksForOnePerson() {
         val tasks = listOf(
-            task("Wipe the stove", "C", "N"),                       // (2 people on one task)
+            task("Wipe the stove", "C", "N"),  // 2 people
             task("Wash dishes", "C"),
-            task("Mop the floor", "C", doneWeek = "2026-W45"),      // (already done this week)
+            task("Mop the floor", "C", doneWeek = "2026-W45"),  // already done
             task("Take out the trash", "R")
         )
         val mine = CleaningSchedule.openTasksFor(tasks, "C", saturday, zone).map { it.name }
@@ -76,14 +76,14 @@ class CleaningScheduleTest {
         assertEquals(listOf("Wipe the stove"), CleaningSchedule.openTasksFor(tasks, "N", saturday, zone).map { it.name })
     }
 
-    // This checks the Unassigned list.
+    // unassigned list
     @Test
     fun unassignedTasks() {
         val tasks = listOf(task("Wash dishes"), task("Wipe the stove", "C"))
         assertEquals(listOf("Wash dishes"), CleaningSchedule.unassigned(tasks).map { it.name })
     }
 
-    // This checks the "who" text under a task. (one, two or three people, nobody, or someone who left)
+    // who text (1, 2, 3 people, nobody, someone who left)
     @Test
     fun assigneeLabels() {
         val names = mapOf("N" to "Nicole", "R" to "Rere", "C" to "Cat")
@@ -94,29 +94,29 @@ class CleaningScheduleTest {
         assertEquals("Former member", CleaningSchedule.assigneeLabel(task("Wash dishes", "X"), names))
     }
 
-    // This checks the ticks in "Who's doing this?".
+    // ticks in who's doing this
     @Test
     fun isAssignedTicks() {
         assertTrue(CleaningSchedule.isAssigned(task("Wash dishes", "N", "C"), "C"))
         assertFalse(CleaningSchedule.isAssigned(task("Wash dishes", "N"), "C"))
     }
 
-    // ---------- Cleaning day ----------
+    // --- cleaning day ---
 
-    // This checks the cleaning day, including small letters and an unknown day.
+    // cleaning day, small letters + unknown day
     @Test
     fun cleaningDay() {
         assertTrue(CleaningSchedule.isCleaningDay("SATURDAY", saturday, zone))
         assertTrue(CleaningSchedule.isCleaningDay(" saturday ", saturday, zone))
         assertFalse(CleaningSchedule.isCleaningDay("SATURDAY", friday, zone))
-        assertTrue(CleaningSchedule.isCleaningDay("FUNDAY", saturday, zone))     // (unknown -> Saturday)
+        assertTrue(CleaningSchedule.isCleaningDay("FUNDAY", saturday, zone))  // unknown -> saturday
         assertEquals("FRIDAY", CleaningSchedule.dayName(friday, zone))
         assertEquals("SUNDAY", CleaningSchedule.dayName(time(2026, 11, 8), zone))
     }
 
-    // ---------- Reminder ----------
+    // --- reminder ---
 
-    // This checks the reminder text on the cleaning day.
+    // reminder text on cleaning day
     @Test
     fun reminderOnCleaningDay() {
         val tasks = listOf(task("Wipe the stove", "C"), task("Wash dishes", "C"), task("Take out the trash", "R"))
@@ -125,26 +125,26 @@ class CleaningScheduleTest {
         assertEquals("Wash dishes, Wipe the stove", reminder?.message)
     }
 
-    // This checks the text for only one task.
+    // text for 1 task
     @Test
     fun reminderForOneTask() {
         val reminder = CleaningSchedule.buildReminder(listOf(task("Wash dishes", "C")), "C", "SATURDAY", saturday, zone)
         assertEquals("You have 1 kitchen task today", reminder?.title)
     }
 
-    // This checks that there's no reminder on other days, or when everything is done.
+    // no reminder on other days or when all done
     @Test
     fun noReminderWhenNotNeeded() {
         val tasks = listOf(task("Wash dishes", "C"))
-        assertNull(CleaningSchedule.buildReminder(tasks, "C", "SATURDAY", friday, zone))      // (not the cleaning day)
-        assertNull(CleaningSchedule.buildReminder(tasks, "R", "SATURDAY", saturday, zone))    // (Rere picked no tasks)
+        assertNull(CleaningSchedule.buildReminder(tasks, "C", "SATURDAY", friday, zone))  // not cleaning day
+        assertNull(CleaningSchedule.buildReminder(tasks, "R", "SATURDAY", saturday, zone))  // Rere has no tasks
         val done = listOf(task("Wash dishes", "C", doneWeek = "2026-W45"))
-        assertNull(CleaningSchedule.buildReminder(done, "C", "SATURDAY", saturday, zone))     // (already done)
+        assertNull(CleaningSchedule.buildReminder(done, "C", "SATURDAY", saturday, zone))  // already done
     }
 
-    // ---------- Task names ----------
+    // --- task names ---
 
-    // This checks the task names that users type.
+    // typed task names
     @Test
     fun taskNames() {
         assertEquals("Wash dishes", CleaningSchedule.cleanName("  Wash   dishes "))
@@ -153,7 +153,7 @@ class CleaningScheduleTest {
         assertEquals(60, CleaningSchedule.cleanName("a".repeat(60))?.length)
     }
 
-    // This checks the wait time until the next 9 AM.
+    // wait time until 9 AM
     @Test
     fun waitsUntilNext9am() {
         val hour = 60L * 60 * 1000

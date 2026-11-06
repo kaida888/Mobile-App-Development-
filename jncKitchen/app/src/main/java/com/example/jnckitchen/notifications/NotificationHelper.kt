@@ -14,25 +14,24 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.jnckitchen.MainActivity
 
-// This is the helper for showing notifications on the phone.
-// The push notifications and the reminders (expiry, cleaning) all use this.
+// shows notifications on the phone
+// used by the reminders and push notifications
 object NotificationHelper {
 
-    // The ID of our notification channel. (Android 8+ needs every notification to be in a channel)
+    // our channel id (android 8+ needs one)
     const val CHANNEL_ID = "household_reminders"
 
-    // The names of the extra info inside a notification, so the app knows what to open when it's tapped.
-    // ("destination" is also the name to use in the data of a push message from the Firebase console)
+    // extras so the app knows what to open when tapped
+    // ("destination" is also the key for pushes from the firebase console)
     const val EXTRA_DESTINATION = "destination"
     const val EXTRA_NOTIFICATION_ID = "notificationId"
 
-    // This creates the channel. It's safe to call every time the app starts.
-    // (if the channel already exists, Android just ignores it)
+    // makes the channel, safe to call every time
     fun createChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Household reminders",                       // The name the user sees in the phone settings
+                "Household reminders",  // shown in the phone settings
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
                 description = "Reminders about food, cleaning and the household"
@@ -42,8 +41,8 @@ object NotificationHelper {
         }
     }
 
-    // This checks if we are allowed to show notifications.
-    // (only Android 13+ asks the user, older phones always allow it)
+    // are we allowed to show notifications?
+    // (only android 13+ asks)
     fun hasPermission(context: Context): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
         return ContextCompat.checkSelfPermission(
@@ -51,9 +50,9 @@ object NotificationHelper {
         ) == PackageManager.PERMISSION_GRANTED
     }
 
-    // This shows one notification. Tapping it opens the app on the [destination] screen.
-    // notificationId is the saved notification on the Notifications page, so it can be marked as read.
-    // (the permission is checked first, so the warning is turned off on purpose)
+    // shows one notification, tapping opens [destination]
+    // notificationId = the saved one, so it can be marked read
+    // permission is checked first so the warning is off on purpose
     @SuppressLint("MissingPermission")
     fun show(
         context: Context,
@@ -64,7 +63,7 @@ object NotificationHelper {
     ) {
         if (!hasPermission(context)) return
 
-        // The ID is different every time, so a new notification doesn't replace the old one.
+        // new id every time so it doesnt replace the old one
         val id = System.currentTimeMillis().toInt()
 
         val openApp = Intent(context, MainActivity::class.java).apply {
@@ -72,18 +71,18 @@ object NotificationHelper {
             putExtra(EXTRA_DESTINATION, destination)
             if (notificationId != null) putExtra(EXTRA_NOTIFICATION_ID, notificationId)
         }
-        // (the ID as request code, so each notification keeps its own destination)
+        // id as request code so each keeps its own destination
         val pendingIntent = PendingIntent.getActivity(
             context, id, openApp, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_popup_reminder)  // (a built-in icon for now, can be changed later)
+            .setSmallIcon(android.R.drawable.ic_popup_reminder)  // built in icon for now
             .setContentTitle(title)
             .setContentText(message)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(message))  // (shows the full text if it's long)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(message))  // full text if its long
             .setContentIntent(pendingIntent)
-            .setAutoCancel(true)                                 // (it disappears after tapping it)
+            .setAutoCancel(true)  // goes away after tapping
             .build()
 
         NotificationManagerCompat.from(context).notify(id, notification)

@@ -11,10 +11,9 @@ import com.google.firebase.firestore.WriteBatch
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.tasks.await
 
-// This is the Personal cart and the Shared cart.
-// Cart items live at households/{householdId}/cartItems/{itemId}.
-// No real money is moved here. When a Shared cart item is ticked as bought, an expense is made for it
-// (the person chosen in Paid by paid), so the split still counts after "Clear bought items".
+// personal cart + shared cart: households/{householdId}/cartItems
+// ticking a shared item makes an expense, so the split still counts
+// after clear bought items
 class CartRepository(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
@@ -28,25 +27,24 @@ class CartRepository(
 
     private fun uid(): String = auth.currentUser?.uid ?: error("Not signed in")
 
-    // This is the live Personal cart of the signed-in user. (only their own items)
+    // my personal cart (live)
     fun observePersonalCart(householdId: String): Flow<List<CartItem>> =
         cart(householdId)
             .whereEqualTo("shared", false)
             .whereEqualTo("ownerId", uid())
             .asFlow(CartItem::class.java)
 
-    // This is the live Shared cart of the household.
+    // the shared cart (live)
     fun observeSharedCart(householdId: String): Flow<List<CartItem>> =
         cart(householdId)
             .whereEqualTo("shared", true)
             .asFlow(CartItem::class.java)
 
-    // This adds an item to the signed-in user's Personal cart. (no price or joiners)
+    // adds to my personal cart (no price)
     suspend fun addPersonalItem(householdId: String, name: String, unitSize: Double, unit: String, quantity: Int): String =
         add(householdId, CartItem(name = name, shared = false, unitSize = unitSize, unit = unit, quantity = quantity))
 
-    // This adds an item to the Shared cart, with the price for one item and who's joining.
-    // (joinerIds is usually everyone in the household, the screen can untick people)
+    // adds to the shared cart with price + who's joining
     suspend fun addSharedItem(
         householdId: String, name: String, unitSize: Double, unit: String,
         quantity: Int, price: Double, joinerIds: List<String>, paidBy: String = ""
@@ -62,8 +60,8 @@ class CartRepository(
         )
     }
 
-    // This changes how many to buy. (the - / + buttons, it never goes below 1)
-    // If it's a Shared item that's already bought, its expense is changed too.
+    // - / + buttons, never below 1
+    // if its bought, update the expense too
     suspend fun setQuantity(householdId: String, item: CartItem, quantity: Int) {
         val updated = item.copy(quantity = quantity.coerceAtLeast(1))
         val batch = db.batch()
@@ -72,8 +70,8 @@ class CartRepository(
         batch.commit().await()
     }
 
-    // This changes who's joining a Shared cart item.
-    // If it's already bought, its expense is changed too.
+    // who's joining a shared item
+    // if its bought, update the expense too
     suspend fun setJoiners(householdId: String, item: CartItem, joinerIds: List<String>) {
         require(joinerIds.isNotEmpty()) { "Choose who's joining" }
         val updated = item.copy(joinerIds = joinerIds.distinct())
@@ -83,8 +81,8 @@ class CartRepository(
         batch.commit().await()
     }
 
-    // This changes who paid for a Shared cart item.
-    // If it's already bought, its expense is changed too.
+    // who paid for a shared item
+    // if its bought, update the expense too
     suspend fun setPaidBy(householdId: String, item: CartItem, paidBy: String) {
         require(item.id.isNotEmpty()) { "Item has no id" }
         require(paidBy.isNotEmpty()) { "Choose who paid" }
@@ -95,8 +93,8 @@ class CartRepository(
         batch.commit().await()
     }
 
-    // This changes the price for one item. (like after "Add missing to cart", which starts at 0)
-    // If it's a Shared item that's already bought, its expense is made, changed or removed too.
+    // price for 1 item (add missing to cart starts at 0)
+    // if its bought, make/update/remove the expense
     suspend fun setPrice(householdId: String, item: CartItem, price: Double) {
         require(item.id.isNotEmpty()) { "Item has no id" }
         require(price >= 0) { "Price can't be negative" }
@@ -123,9 +121,9 @@ class CartRepository(
         batch.commit().await()
     }
 
-    // This ticks an item as bought, or un-ticks it.
-    // For a Shared item with a price, ticking it also makes an expense (paidBy paid, or the signed-in user if no one was chosen),
-    // and un-ticking it deletes that expense again. Both happen together.
+    // tick or untick an item
+    // shared + has price -> ticking makes an expense, unticking deletes it
+    // both in one batch
     suspend fun setChecked(householdId: String, item: CartItem, checked: Boolean) {
         require(item.id.isNotEmpty()) { "Item has no id" }
         val itemRef = cart(householdId).document(item.id)
@@ -149,20 +147,19 @@ class CartRepository(
         batch.commit().await()
     }
 
-    // This deletes an item. The screen should keep the item, so the Undo button can give it to restoreItem.
+    // deletes it (screen keeps a copy for undo)
     suspend fun deleteItem(householdId: String, itemId: String) {
         cart(householdId).document(itemId).delete().await()
     }
 
-    // This puts a deleted item back with the same ID. (for the Undo button)
+    // undo, same id
     suspend fun restoreItem(householdId: String, item: CartItem) {
         require(item.id.isNotEmpty()) { "Item has no id" }
         cart(householdId).document(item.id).set(item).await()
     }
 
-    // This is "Put it in the fridge?" -> Yes.
-    // It makes a fridge item with the same name and amounts (Shared cart -> Shared shelf,
-    // Personal cart -> the owner's shelf), and marks the cart item as "In fridge". Both happen together.
+    // "put it in the fridge?" -> yes
+    // makes a fridge item (shared cart -> shared shelf) and marks it in fridge
     suspend fun moveToFridge(
         householdId: String, item: CartItem,
         category: String = "other", expiryDate: Timestamp? = null
@@ -187,9 +184,9 @@ class CartRepository(
         return fridgeRef.id
     }
 
-    // This is the "Add missing to cart" button on a recipe.
-    // It adds what's missing (and the rest of what's not enough) to the signed-in user's Personal cart.
-    // Food that's already waiting in the cart is skipped. It gives back how many were added (0 = nothing new).
+    // add missing to cart button on a recipe
+    // adds whats missing (or the rest if not enough) to my personal cart
+    // skips stuff already in the cart, returns how many got added
     suspend fun addMissingToCart(householdId: String, match: RecipeMatch): Int {
         val me = uid()
         val myCart = cart(householdId)
@@ -201,7 +198,7 @@ class CartRepository(
         val lines = MissingToCart.cartLines(match, myCart)
         if (lines.isEmpty()) return 0
 
-        // All the lines are saved together. (so it's never half added)
+        // all in one batch
         val batch = db.batch()
         for (line in lines) {
             val item = CartItem(
@@ -214,16 +211,15 @@ class CartRepository(
         return lines.size
     }
 
-    // This removes the ticked items from the signed-in user's Personal cart. ("Clear bought items")
+    // clear bought items (personal)
     suspend fun clearBoughtPersonal(householdId: String) =
         clearChecked(cart(householdId).whereEqualTo("shared", false).whereEqualTo("ownerId", uid()))
 
-    // This removes the ticked items from the Shared cart. ("Clear bought items")
+    // clear bought items (shared)
     suspend fun clearBoughtShared(householdId: String) =
         clearChecked(cart(householdId).whereEqualTo("shared", true))
 
-    // This rewrites the expense of a bought Shared item after its quantity or joiners change.
-    // (the payer and the date stay the same)
+    // updates the expense after quantity/joiners/payer change
     private fun updateExpenseIfBought(householdId: String, item: CartItem, batch: WriteBatch) {
         if (!item.shared || !item.checked || item.expenseId.isEmpty()) return
         val expense = ExpenseCalculator.expenseForCartItem(item, item.paidBy.ifEmpty { item.boughtBy })
@@ -233,7 +229,7 @@ class CartRepository(
         )
     }
 
-    // This checks a new item and saves it.
+    // checks a new item and saves it
     private suspend fun add(householdId: String, item: CartItem): String {
         val name = item.name.trim()
         require(name.isNotEmpty()) { "Name is empty" }
@@ -245,7 +241,7 @@ class CartRepository(
         return ref.id
     }
 
-    // This deletes every ticked item in a cart, all at once.
+    // deletes all ticked items at once
     private suspend fun clearChecked(cartQuery: Query) {
         val ticked = cartQuery.whereEqualTo("checked", true).get().await()
         if (ticked.isEmpty) return

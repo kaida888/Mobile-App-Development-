@@ -5,10 +5,10 @@ import com.example.jnckitchen.data.Recipe
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-// These are the tests for RecipeFilter. (right click this file -> Run to check them)
+// tests for RecipeFilter (right click -> Run)
 class RecipeFilterTest {
 
-    // This is a small helper that makes a match with a fixed match %.
+    // helper, a match with a fixed %
     private fun match(name: String, percent: Int, categories: List<String> = emptyList(), vararg food: String) =
         RecipeMatch(
             recipe = Recipe(name = name, categories = categories, ingredients = food.map { Ingredient(it, 1.0, "pcs") }),
@@ -24,42 +24,42 @@ class RecipeFilterTest {
         match("Rendang", 0, listOf("rice"), "beef", "coconut milk")
     )
 
-    // This checks that without "Browse all", only 60% and up are shown.
+    // without browse all only 60% and up
     @Test
     fun onlyGoodMatchesByDefault() {
         val result = RecipeFilter.filterRecipes(list)
         assertEquals(listOf("Egg fried rice", "Soto ayam"), result.map { it.recipe.name })
     }
 
-    // This checks that "Browse all" shows everything, in the same order.
+    // browse all shows everything
     @Test
     fun browseAllShowsEverything() {
         val result = RecipeFilter.filterRecipes(list, browseAll = true)
         assertEquals(4, result.size)
     }
 
-    // This checks the category chips. (any ticked chip is enough)
+    // category chips (any ticked one is enough)
     @Test
     fun categoryChipsFilter() {
         val result = RecipeFilter.filterRecipes(list, categories = setOf("quick"), browseAll = true)
         assertEquals(listOf("Egg fried rice", "Pancakes"), result.map { it.recipe.name })
     }
 
-    // This checks the search by recipe name. (capitals don't matter)
+    // search by name
     @Test
     fun searchByName() {
         val result = RecipeFilter.searchRecipes(list, "  PANCAKE ")
         assertEquals(listOf("Pancakes"), result.map { it.recipe.name })
     }
 
-    // This checks the search by ingredient. ("Eggs" finds both "eggs" and "egg")
+    // search by ingredient ("Eggs" finds egg too)
     @Test
     fun searchByIngredient() {
         val result = RecipeFilter.searchRecipes(list, "Eggs")
         assertEquals(listOf("Egg fried rice", "Soto ayam"), result.map { it.recipe.name })
     }
 
-    // This checks that an empty search gives back the whole list.
+    // empty search = whole list
     @Test
     fun emptySearchShowsAll() {
         assertEquals(4, RecipeFilter.searchRecipes(list, "  ").size)
