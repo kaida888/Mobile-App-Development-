@@ -11,15 +11,15 @@ import org.junit.Test
 import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
-// These are the tests for RecipeMatcher. (right click this file -> Run to check them)
+// tests for RecipeMatcher (right click -> Run)
 class RecipeMatcherTest {
 
-    // This is a fixed "today", so the tests give the same result on any day.
+    // fixed today so it works any day
     private val now = 1_800_000_000_000L
     private val day = TimeUnit.DAYS.toMillis(1)
 
-    // These are small helpers so each test is shorter.
-    // (ownerId "" = the Shared shelf, "me" = my shelf, "nicole" = someone else's shelf)
+    // helpers to keep the tests short
+    // ownerId "" = Shared, "me" = my shelf, "nicole" = someone else
     private fun item(name: String, qty: Double, unit: String = "pcs", expiresInDays: Long? = null, ownerId: String = "") =
         Item(
             name = name,
@@ -38,7 +38,7 @@ class RecipeMatcherTest {
     private fun suggest(items: List<Item>, recipes: List<Recipe>) =
         RecipeMatcher.suggestRecipes(items, recipes, myId = "me", nowMillis = now, timeZone = TimeZone.getTimeZone("UTC"))
 
-    // This checks that a recipe can be cooked when everything is in the fridge.
+    // can cook when everything is there
     @Test
     fun canCookWhenEverythingIsInTheFridge() {
         val result = suggest(
@@ -50,7 +50,7 @@ class RecipeMatcherTest {
         assertEquals(100, result[0].matchPercent)
     }
 
-    // This checks that having too little goes to "notEnough".
+    // too little = notEnough
     @Test
     fun tooLittleCountsAsNotEnough() {
         val result = suggest(
@@ -59,10 +59,10 @@ class RecipeMatcherTest {
         )
         assertEquals(listOf("egg"), result[0].notEnough.map { it.name })
         assertFalse(result[0].canCook)
-        assertEquals(100, result[0].matchPercent)   // (the egg is in the fridge, there's just not enough)
+        assertEquals(100, result[0].matchPercent)  // egg is there, just not enough
     }
 
-    // This checks the "You have 2/3 ingredients" numbers. (not enough still counts as found)
+    // "You have 2/3" numbers (not enough still counts)
     @Test
     fun foundCountIncludesNotEnough() {
         val result = suggest(
@@ -74,8 +74,8 @@ class RecipeMatcherTest {
         assertEquals(66, result[0].matchPercent)
     }
 
-    // This checks that food that "Expires today" is still used, even if its date is saved as midnight.
-    // (it's only skipped from tomorrow, the same as the "Expired" label in the fridge)
+    // expires today still counts even if saved as midnight
+    // (only skipped from tomorrow, like the fridge label)
     @Test
     fun expiresTodayStillCounts() {
         val midnightToday = now - now % day
@@ -89,7 +89,7 @@ class RecipeMatcherTest {
         assertEquals(listOf("tofu"), result[0].expiringSoonUsed)
     }
 
-    // This checks that "Eggs" and "egg" are the same. (capitals, plurals, extra spaces)
+    // "Eggs" = "egg" (capitals, plurals, spaces)
     @Test
     fun pluralsAndCapitalsMatch() {
         val result = suggest(
@@ -99,7 +99,7 @@ class RecipeMatcherTest {
         assertTrue(result[0].canCook)
     }
 
-    // This checks that expired food is not counted.
+    // expired food doesnt count
     @Test
     fun expiredFoodIsIgnored() {
         val result = suggest(
@@ -110,7 +110,7 @@ class RecipeMatcherTest {
         assertFalse(result[0].canCook)
     }
 
-    // This checks that every recipe comes back, even the weak ones. (RecipeFilter hides them later)
+    // every recipe comes back (RecipeFilter hides weak ones)
     @Test
     fun everyRecipeComesBack() {
         val result = suggest(
@@ -123,18 +123,18 @@ class RecipeMatcherTest {
         assertEquals(listOf("Omelette", "Cake"), result.map { it.recipe.name })
     }
 
-    // This checks that only my shelf and the Shared shelf are counted, not someone else's.
+    // only my shelf + Shared count
     @Test
     fun onlyMyShelfAndSharedCount() {
         val result = suggest(
             listOf(item("egg", 2.0, ownerId = "nicole"), item("milk", 500.0, "ml", ownerId = "me"), item("rice", 500.0, "g")),
             listOf(recipe("Rice milk egg", ing("egg", 1.0), ing("milk", 100.0, "ml"), ing("rice", 100.0, "g")))
         )
-        assertEquals(listOf("egg"), result[0].missing.map { it.name })   // (Nicole's eggs don't count)
+        assertEquals(listOf("egg"), result[0].missing.map { it.name })  // Nicole's eggs dont count
         assertEquals(listOf("milk", "rice"), result[0].have.map { it.name })
     }
 
-    // This checks "what to buy": missing = the full amount, not enough = only the rest.
+    // what to buy: missing = all, not enough = the rest
     @Test
     fun toBuyHasOnlyWhatsNeeded() {
         val result = suggest(
@@ -142,10 +142,10 @@ class RecipeMatcherTest {
             listOf(recipe("Pancakes", ing("flour", 0.2, "kg"), ing("egg", 2.0), ing("milk", 300.0, "ml")))
         )
         val toBuy = result[0].toBuy.map { "${it.name} ${it.quantity} ${it.unit}" }
-        assertEquals(listOf("flour 80.0 g", "milk 300.0 ml"), toBuy)   // (0.2 kg = 200 g, we have 120 g)
+        assertEquals(listOf("flour 80.0 g", "milk 300.0 ml"), toBuy)  // 0.2 kg = 200 g, we have 120 g
     }
 
-    // This checks the order: can cook now -> expiring soon -> higher match %
+    // order: can cook -> expiring soon -> higher %
     @Test
     fun sortsCookableFirstThenExpiringSoonThenMatchPercent() {
         val result = suggest(
@@ -155,27 +155,27 @@ class RecipeMatcherTest {
                 item("rice", 500.0, "g")
             ),
             listOf(
-                recipe("Fried rice", ing("rice", 300.0, "g"), ing("egg", 2.0), ing("onion", 1.0)), // (66%)
-                recipe("Spinach soup", ing("spinach", 1.0), ing("onion", 1.0)),                      // (50%, but the spinach expires soon)
-                recipe("Boiled eggs", ing("egg", 2.0))                                                // (can cook now)
+                recipe("Fried rice", ing("rice", 300.0, "g"), ing("egg", 2.0), ing("onion", 1.0)),  // 66%
+                recipe("Spinach soup", ing("spinach", 1.0), ing("onion", 1.0)),  // 50% but spinach expires soon
+                recipe("Boiled eggs", ing("egg", 2.0))  // can cook
             )
         )
         assertEquals(listOf("Boiled eggs", "Spinach soup", "Fried rice"), result.map { it.recipe.name })
         assertEquals(listOf("spinach"), result[1].expiringSoonUsed)
     }
 
-    // This checks that kg and l are changed to g and ml before comparing.
+    // kg and l get changed to g and ml
     @Test
     fun unitsAreConverted() {
         val result = suggest(
             listOf(item("rice", 0.5, "kg"), item("milk", 1.0, "l")),
             listOf(recipe("Rice pudding", ing("rice", 300.0, "g"), ing("milk", 1200.0, "ml")))
         )
-        assertEquals(listOf("rice"), result[0].have.map { it.name })      // (0.5 kg = 500 g, enough)
-        assertEquals(listOf("milk"), result[0].notEnough.map { it.name }) // (1 l = 1000 ml, not enough)
+        assertEquals(listOf("rice"), result[0].have.map { it.name })  // 500 g, enough
+        assertEquals(listOf("milk"), result[0].notEnough.map { it.name })  // 1000 ml, not enough
     }
 
-    // This checks that the same food in 2 items is added up.
+    // same food in 2 items gets added up
     @Test
     fun sameFoodInSeveralItemsIsAddedUp() {
         val result = suggest(
@@ -185,7 +185,7 @@ class RecipeMatcherTest {
         assertTrue(result[0].canCook)
     }
 
-    // This checks that inside the "can cook" group, the food that expires first comes first.
+    // in can cook, the one expiring first is on top
     @Test
     fun soonestExpiringFoodComesFirst() {
         val result = suggest(
@@ -195,9 +195,9 @@ class RecipeMatcherTest {
                 item("rice", 500.0, "g")
             ),
             listOf(
-                recipe("Plain rice", ing("rice", 200.0, "g")),           // (nothing expires)
-                recipe("Boiled eggs", ing("egg", 2.0)),                  // (eggs expire in 3 days)
-                recipe("Warm milk", ing("milk", 200.0, "ml"))            // (milk expires in 1 day)
+                recipe("Plain rice", ing("rice", 200.0, "g")),  // nothing expires
+                recipe("Boiled eggs", ing("egg", 2.0)),  // eggs in 3 days
+                recipe("Warm milk", ing("milk", 200.0, "ml"))  // milk in 1 day
             )
         )
         assertEquals(listOf("Warm milk", "Boiled eggs", "Plain rice"), result.map { it.recipe.name })

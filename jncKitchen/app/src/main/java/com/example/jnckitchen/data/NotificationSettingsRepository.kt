@@ -7,9 +7,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 
-// This is the on/off switches for notifications in Edit household.
-// They are saved for each person at users/{uid}.notificationSettings,
-// so turning off your reminders doesn't turn them off for everyone.
+// notification switches in edit household
+// saved per person in users/{uid}.notificationSettings
 class NotificationSettingsRepository(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
@@ -17,7 +16,7 @@ class NotificationSettingsRepository(
 
     private fun me() = db.collection("users").document(auth.currentUser?.uid ?: error("Not signed in"))
 
-    // This is the live settings of the signed-in user. (everything is on until the user changes it)
+    // my settings (live), all on by default
     fun observeSettings(): Flow<NotificationSettings> = callbackFlow {
         val registration = me().addSnapshotListener { snap, error ->
             if (error != null) {
@@ -29,16 +28,16 @@ class NotificationSettingsRepository(
         awaitClose { registration.remove() }
     }
 
-    // The "Kitchen cleaning reminders" switch.
+    // cleaning reminders switch
     suspend fun setCleaningReminders(on: Boolean) = setSwitch("cleaningReminders", on)
 
-    // The "Expiry alerts" switch.
+    // expiry alerts switch
     suspend fun setExpiryAlerts(on: Boolean) = setSwitch("expiryAlerts", on)
 
-    // The "Nudges" switch.
+    // nudges switch
     suspend fun setNudges(on: Boolean) = setSwitch("nudges", on)
 
-    // This changes only one switch, and keeps the others the same.
+    // only changes one switch
     private suspend fun setSwitch(name: String, on: Boolean) {
         me().update("notificationSettings.$name", on).await()
     }

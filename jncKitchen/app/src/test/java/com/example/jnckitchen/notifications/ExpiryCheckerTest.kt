@@ -10,44 +10,44 @@ import org.junit.Test
 import java.util.Calendar
 import java.util.TimeZone
 
-// These are the tests for ExpiryChecker. (right click this file -> Run to check them)
+// tests for ExpiryChecker (right click -> Run)
 class ExpiryCheckerTest {
 
-    // The tests use a fixed time zone and a fixed "now", so they work on any computer and any day.
+    // fixed time zone + fixed now so it works any day
     private val zone = TimeZone.getTimeZone("Asia/Shanghai")
-    private val now = time(2026, 11, 2, 9, 0)    // (2 Nov 2026, 9:00 AM)
+    private val now = time(2026, 11, 2, 9, 0)  // 2 nov 2026 9 AM
 
-    // This makes a time in our test time zone. (month is 1-12 here)
+    // makes a time in the test time zone (month 1-12)
     private fun time(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
         Calendar.getInstance(zone).apply {
             clear()
             set(year, month - 1, day, hour, minute)
         }.timeInMillis
 
-    // This makes one fridge item that expires at the given time.
+    // one item that expires at that time
     private fun item(name: String, expiresAt: Long?, qty: Double = 1.0) =
         Item(name = name, quantity = qty, expiryDate = expiresAt?.let { Timestamp(it / 1000, 0) })
 
-    // ---------- Reminders ----------
+    // --- reminders ---
 
-    // This checks that only food expiring today or in 1, 2 or 3 days is found.
+    // only today, 1, 2 or 3 days
     @Test
     fun findsReminderDaysOnly() {
         val items = listOf(
-            item("Milk", time(2026, 11, 2, 23, 0)),      // (today)
-            item("Bread", time(2026, 11, 3, 8, 0)),      // (tomorrow)
-            item("Yogurt", time(2026, 11, 4, 8, 0)),     // (in 2 days)
-            item("Eggs", time(2026, 11, 5, 8, 0)),       // (in 3 days)
-            item("Cheese", time(2026, 11, 6, 8, 0)),     // (in 4 days, too early)
-            item("Juice", time(2026, 11, 1, 20, 0)),     // (already expired yesterday)
-            item("Rice", null)                           // (no expiry date)
+            item("Milk", time(2026, 11, 2, 23, 0)),  // today
+            item("Bread", time(2026, 11, 3, 8, 0)),  // tomorrow
+            item("Yogurt", time(2026, 11, 4, 8, 0)),  // 2 days
+            item("Eggs", time(2026, 11, 5, 8, 0)),  // 3 days
+            item("Cheese", time(2026, 11, 6, 8, 0)),  // 4 days, too early
+            item("Juice", time(2026, 11, 1, 20, 0)),  // expired yesterday
+            item("Rice", null)  // no date
         )
         val found = ExpiryChecker.findExpiringSoon(items, now, zone).map { it.name }
         assertEquals(listOf("Milk", "Bread", "Yogurt", "Eggs"), found)
     }
 
-    // This checks that it counts by date, not by hours.
-    // (11 PM -> 1 AM the next day is only 2 hours, but it's still "tomorrow")
+    // counts by date not hours
+    // (11 PM -> 1 AM is still tomorrow)
     @Test
     fun countsByCalendarDay() {
         val lateNow = time(2026, 11, 2, 23, 0)
@@ -55,14 +55,14 @@ class ExpiryCheckerTest {
         assertEquals("Milk (tomorrow)", reminder?.message)
     }
 
-    // This checks that empty items are skipped. (nothing left, so no need to remind)
+    // empty items are skipped
     @Test
     fun emptyItemsAreSkipped() {
         val reminder = ExpiryChecker.buildReminder(listOf(item("Milk", time(2026, 11, 2, 20, 0), qty = 0.0)), now, zone)
         assertNull(reminder)
     }
 
-    // This checks the text for one item.
+    // text for 1 item
     @Test
     fun oneItemText() {
         val reminder = ExpiryChecker.buildReminder(listOf(item("Milk", time(2026, 11, 2, 20, 0))), now, zone)
@@ -70,7 +70,7 @@ class ExpiryCheckerTest {
         assertEquals("Milk (today)", reminder?.message)
     }
 
-    // This checks the summary for several items. (the most urgent first, then by name)
+    // summary for more items (most urgent first)
     @Test
     fun summaryForSeveralItems() {
         val items = listOf(
@@ -83,7 +83,7 @@ class ExpiryCheckerTest {
         assertEquals("Milk (today), Bread (tomorrow), Eggs (in 3 days)", reminder?.message)
     }
 
-    // This checks that a long list is cut off. (max 5 names, then "and X more")
+    // long list gets cut (max 5, then "and X more")
     @Test
     fun longListIsShortened() {
         val items = (1..7).map { item("Food$it", time(2026, 11, 5, 10, 0)) }
@@ -92,66 +92,66 @@ class ExpiryCheckerTest {
         assertEquals("Food1 (in 3 days), Food2 (in 3 days), Food3 (in 3 days), Food4 (in 3 days), Food5 (in 3 days), and 2 more", reminder?.message)
     }
 
-    // This checks the text for food that expires in 2 days.
+    // text for 2 days
     @Test
     fun twoDaysText() {
         val reminder = ExpiryChecker.buildReminder(listOf(item("Yogurt", time(2026, 11, 4, 8, 0))), now, zone)
         assertEquals("Yogurt (in 2 days)", reminder?.message)
     }
 
-    // This checks that nothing is shown when no food is on a reminder day.
+    // nothing to remind = null
     @Test
     fun noReminderWhenNothingExpires() {
-        val items = listOf(item("Rice", null), item("Cheese", time(2026, 11, 6, 8, 0)))  // (no date, and 4 days is too early)
+        val items = listOf(item("Rice", null), item("Cheese", time(2026, 11, 6, 8, 0)))  // no date + 4 days
         assertNull(ExpiryChecker.buildReminder(items, now, zone))
     }
 
-    // ---------- Expired food ----------
+    // --- expired food ---
 
-    // This checks when expired food is reminded: the day after, then every 7 days.
+    // expired: the day after, then every 7 days
     @Test
     fun expiredIsRemindedDayAfterThenWeekly() {
         val items = listOf(
-            item("A", time(2026, 11, 1, 20, 0)),    // (1 day ago -> yes)
-            item("B", time(2026, 10, 31, 20, 0)),   // (2 days ago -> no)
-            item("C", time(2026, 10, 27, 20, 0)),   // (6 days ago -> no)
-            item("D", time(2026, 10, 25, 20, 0)),   // (8 days ago -> yes)
-            item("E", time(2026, 10, 18, 20, 0))    // (15 days ago -> yes)
+            item("A", time(2026, 11, 1, 20, 0)),  // 1 day -> yes
+            item("B", time(2026, 10, 31, 20, 0)),  // 2 days -> no
+            item("C", time(2026, 10, 27, 20, 0)),  // 6 days -> no
+            item("D", time(2026, 10, 25, 20, 0)),  // 8 days -> yes
+            item("E", time(2026, 10, 18, 20, 0))  // 15 days -> yes
         )
         val found = ExpiryChecker.findExpiredToRemind(items, now, zone).map { it.name }
-        assertEquals(listOf("E", "D", "A"), found)   // (the oldest first)
+        assertEquals(listOf("E", "D", "A"), found)  // oldest first
     }
 
-    // This checks the summary when there's expired food and food that expires soon.
+    // expired + expiring soon together
     @Test
     fun summaryWithExpiredAndSoon() {
         val items = listOf(
-            item("Milk", time(2026, 11, 2, 20, 0)),     // (today)
-            item("Juice", time(2026, 11, 1, 20, 0)),    // (expired yesterday)
-            item("Eggs", time(2026, 11, 5, 10, 0))      // (in 3 days)
+            item("Milk", time(2026, 11, 2, 20, 0)),  // today
+            item("Juice", time(2026, 11, 1, 20, 0)),  // expired yesterday
+            item("Eggs", time(2026, 11, 5, 10, 0))  // 3 days
         )
         val reminder = ExpiryChecker.buildReminder(items, now, zone)
         assertEquals("2 items expire soon, 1 item already expired", reminder?.title)
         assertEquals("Juice (expired), Milk (today), Eggs (in 3 days)", reminder?.message)
     }
 
-    // This checks the text when only expired food is reminded.
+    // only expired food
     @Test
     fun onlyExpiredText() {
         val reminder = ExpiryChecker.buildReminder(listOf(item("Yogurt", time(2026, 10, 25, 20, 0))), now, zone)
         assertEquals("1 item already expired", reminder?.title)
-        assertEquals("Yogurt (expired)", reminder?.message)   // (no number of days)
+        assertEquals("Yogurt (expired)", reminder?.message)  // no number of days
     }
 
-    // This checks that expired food that's used up (amount 0) is not reminded.
+    // used up expired food isnt reminded
     @Test
     fun usedUpExpiredFoodIsSkipped() {
         assertNull(ExpiryChecker.buildReminder(listOf(item("Juice", time(2026, 11, 1, 20, 0), qty = 0.0)), now, zone))
     }
 
-    // ---------- Labels ----------
+    // --- labels ---
 
-    // This checks the label for food that already expired.
+    // expired label
     @Test
     fun expiredLabels() {
         val yesterday = ExpiryChecker.labelFor(item("Juice", time(2026, 11, 1, 20, 0)), now, zone)
@@ -159,18 +159,18 @@ class ExpiryCheckerTest {
         assertEquals("Expired", yesterday.text)
 
         val threeDaysAgo = ExpiryChecker.labelFor(item("Juice", time(2026, 10, 30, 20, 0)), now, zone)
-        assertEquals("Expired", threeDaysAgo.text)   // (no number of days)
+        assertEquals("Expired", threeDaysAgo.text)  // no number of days
     }
 
-    // This checks that food expiring later today is NOT expired yet. (it's "today")
+    // expiring later today is not expired yet
     @Test
     fun laterTodayIsNotExpired() {
-        val label = ExpiryChecker.labelFor(item("Milk", time(2026, 11, 2, 8, 0)), now, zone)  // (8 AM, now is 9 AM)
+        val label = ExpiryChecker.labelFor(item("Milk", time(2026, 11, 2, 8, 0)), now, zone)  // 8 AM, now is 9 AM
         assertEquals(ExpiryStatus.TODAY, label.status)
         assertEquals("Expires today", label.text)
     }
 
-    // This checks the labels for food that is not expired.
+    // labels for not expired food
     @Test
     fun notExpiredLabels() {
         assertEquals("Expires tomorrow", ExpiryChecker.labelFor(item("A", time(2026, 11, 3, 8, 0)), now, zone).text)
@@ -181,7 +181,7 @@ class ExpiryCheckerTest {
         assertEquals(ExpiryStatus.NO_DATE, ExpiryChecker.labelFor(item("Rice", null), now, zone).status)
     }
 
-    // This checks the short isExpired helper.
+    // isExpired
     @Test
     fun isExpiredHelper() {
         assertTrue(ExpiryChecker.isExpired(item("Juice", time(2026, 11, 1, 20, 0)), now, zone))
@@ -189,14 +189,14 @@ class ExpiryCheckerTest {
         assertFalse(ExpiryChecker.isExpired(item("Rice", null), now, zone))
     }
 
-    // ---------- Timing ----------
+    // --- timing ---
 
-    // This checks the wait time until the next 9 AM.
+    // wait time until 9 AM
     @Test
     fun waitsUntilNext9am() {
         val hour = 60L * 60 * 1000
-        assertEquals(1 * hour, ExpiryChecker.millisUntilReminder(time(2026, 11, 2, 8, 0), zone))    // (8 AM -> 1 hour)
-        assertEquals(23 * hour, ExpiryChecker.millisUntilReminder(time(2026, 11, 2, 10, 0), zone))  // (10 AM -> 9 AM tomorrow)
-        assertEquals(24 * hour, ExpiryChecker.millisUntilReminder(time(2026, 11, 2, 9, 0), zone))   // (exactly 9 AM -> tomorrow)
+        assertEquals(1 * hour, ExpiryChecker.millisUntilReminder(time(2026, 11, 2, 8, 0), zone))  // 8 AM -> 1 hour
+        assertEquals(23 * hour, ExpiryChecker.millisUntilReminder(time(2026, 11, 2, 10, 0), zone))  // 10 AM -> 9 AM tomorrow
+        assertEquals(24 * hour, ExpiryChecker.millisUntilReminder(time(2026, 11, 2, 9, 0), zone))  // exactly 9 AM -> tomorrow
     }
 }

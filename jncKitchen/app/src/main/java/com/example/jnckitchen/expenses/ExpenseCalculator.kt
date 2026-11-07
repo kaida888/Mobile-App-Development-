@@ -5,34 +5,34 @@ import com.example.jnckitchen.data.Expense
 import com.example.jnckitchen.data.Settlement
 import kotlin.math.roundToLong
 
-// This is one row on the Split page. ("from" owes "to")
+// one row on the split page ("from" owes "to")
 data class Debt(
-    val from: String,        // The user ID of the person who owes
-    val to: String,          // The user ID of the person who gets the money
-    val amountCents: Long    // The amount in cents (fen), so there are no rounding errors
+    val from: String,  // who owes
+    val to: String,  // who gets the money
+    val amountCents: Long  // in cents so no rounding problems
 ) {
-    // The amount as a normal number for showing on screen. (2550 -> 25.5)
+    // for showing, 2550 -> 25.5
     val amount: Double get() = amountCents / 100.0
 }
 
-// This is the "You owe ¥24 / You are owed ¥60" box on the Shop page and Home.
+// the you owe / you are owed box
 data class MyBalance(
-    val oweCents: Long,      // The total I owe other people
-    val owedCents: Long      // The total other people owe me
+    val oweCents: Long,  // what I owe
+    val owedCents: Long  // what people owe me
 ) {
     val owe: Double get() = oweCents / 100.0
     val owed: Double get() = owedCents / 100.0
 }
 
-// This calculates the split and who owes whom.
-// Every expense has its own amount for each person in "shares". (like Jea 30, Rere 20)
-// It doesn't connect to Firebase, the expenses and settlements are given from the repository.
+// split bill + who owes who
+// each expense has an amount per person in shares
+// no firebase here so it can be tested
 object ExpenseCalculator {
 
-    // This splits an amount equally between the joiners, in cents.
-    // The leftover cent goes to the payer, so the total still matches the receipt.
-    // (¥10 between 3 people paid by A -> A 3.34, B 3.33, C 3.33)
-    // If the payer isn't joining, the leftover cents go to the first joiners instead.
+    // splits equally in cents
+    // leftover cent goes to the payer so the total matches the receipt
+    // ex: 10 yuan / 3 paid by A -> A 3.34, B 3.33, C 3.33
+    // if the payer isnt joining, the first joiners get it
     fun splitEqually(totalCents: Long, joinerIds: List<String>, payerId: String): Map<String, Long> {
         val joiners = joinerIds.distinct()
         if (joiners.isEmpty() || totalCents <= 0) return emptyMap()
@@ -53,9 +53,9 @@ object ExpenseCalculator {
         return shares
     }
 
-    // This is the per-person line under the Shared cart. ("Nicole ¥35.25 · Rere ¥23.25 · ...")
-    // Each item's price x quantity is split equally between the people joining it, then added up per person.
-    // Personal cart items are skipped.
+    // the line under the shared cart (Nicole 35.25 · Rere 23.25...)
+    // price x quantity split between the joiners, added up per person
+    // personal items are skipped
     fun calculateCartShares(cartItems: List<CartItem>): Map<String, Double> {
         val total = mutableMapOf<String, Long>()
         for (item in cartItems.filter { it.shared }) {
@@ -67,12 +67,12 @@ object ExpenseCalculator {
         return total.mapValues { it.value / 100.0 }
     }
 
-    // This is the total of the Shared cart. ("Total ¥96")
+    // shared cart total
     fun cartTotal(cartItems: List<CartItem>): Double =
         cartItems.filter { it.shared }.sumOf { itemCents(it) } / 100.0
 
-    // This makes the expense for a Shared cart item that was ticked as bought.
-    // The person who ticked it is the one who paid.
+    // expense for a ticked shared item
+    // payerId = whoever paid
     fun expenseForCartItem(item: CartItem, payerId: String): Expense {
         val cents = itemCents(item)
         return Expense(
@@ -84,30 +84,30 @@ object ExpenseCalculator {
         )
     }
 
-    // This is the Split page: who owes whom, one row per pair of people.
-    // (if Nicole owes Rere 30 and Rere owes Nicole 6, it's just one row: Nicole owes Rere 24)
-    // Settled rows are taken away, unless the settlement was undone.
+    // split page: one row per pair
+    // ex: Nicole owes Rere 30, Rere owes Nicole 6 -> Nicole owes Rere 24
+    // settlements count too (unless undone)
     fun calculateBalances(expenses: List<Expense>, settlements: List<Settlement> = emptyList()): List<Debt> {
-        // owes[a to b] = how much a owes b in total, before taking away what b owes a
+        // owes[a to b] = how much a owes b
         val owes = mutableMapOf<Pair<String, String>, Long>()
 
         for (expense in expenses) {
-            if (expense.paidBy.isEmpty() || expense.shares.isEmpty()) continue   // (skip expenses that are not filled in)
+            if (expense.paidBy.isEmpty() || expense.shares.isEmpty()) continue  // skip empty ones
             for ((person, amount) in expense.shares) {
-                if (person == expense.paidBy) continue   // (the payer doesn't owe themselves)
+                if (person == expense.paidBy) continue  // payer doesnt owe themselves
                 val key = person to expense.paidBy
                 owes[key] = (owes[key] ?: 0L) + toCents(amount)
             }
         }
 
-        // A settlement means "fromUser paid toUser back", so it counts like toUser now owes fromUser.
+        // settlement = fromUser paid back, so flip it
         for (settlement in settlements) {
             if (settlement.undone) continue
             val key = settlement.toUser to settlement.fromUser
             owes[key] = (owes[key] ?: 0L) + toCents(settlement.amount)
         }
 
-        // This puts both directions of each pair together and keeps only the difference.
+        // put both directions together and keep the difference
         val rows = mutableListOf<Debt>()
         val people = owes.keys.flatMap { listOf(it.first, it.second) }.distinct().sorted()
         for (i in people.indices) {
@@ -124,24 +124,24 @@ object ExpenseCalculator {
         return rows.sortedByDescending { it.amountCents }
     }
 
-    // This adds up my rows for the "You owe / You are owed" box.
+    // adds up my rows for the box
     fun myBalance(rows: List<Debt>, myId: String): MyBalance =
         MyBalance(
             oweCents = rows.filter { it.from == myId }.sumOf { it.amountCents },
             owedCents = rows.filter { it.to == myId }.sumOf { it.amountCents }
         )
 
-    // This gives each person's balance in cents.
-    // (positive = other people owe them money, negative = they owe other people)
+    // balance per person in cents
+    // + = people owe them, - = they owe
     fun balances(expenses: List<Expense>): Map<String, Long> {
         val balance = mutableMapOf<String, Long>()
         for (expense in expenses) {
-            if (expense.paidBy.isEmpty() || expense.shares.isEmpty()) continue   // (skip expenses that are not filled in)
+            if (expense.paidBy.isEmpty() || expense.shares.isEmpty()) continue  // skip empty ones
 
             for ((person, amount) in expense.shares) {
                 val share = toCents(amount)
-                // The person owes their share, and the payer gets it back.
-                // (if the payer also has a share, these two cancel out for them)
+                // person owes their share, payer gets it back
+                // (cancels out if the payer has a share too)
                 balance[person] = (balance[person] ?: 0L) - share
                 balance[expense.paidBy] = (balance[expense.paidBy] ?: 0L) + share
             }
@@ -149,14 +149,13 @@ object ExpenseCalculator {
         return balance.filterValues { it != 0L }
     }
 
-    // This checks if the shares add up to the full amount.
-    // (the expense screen should use this to stop saving a wrong split)
+    // checks if the shares add up to the total
     fun sharesAddUp(expense: Expense): Boolean =
         expense.shares.values.sumOf { toCents(it) } == toCents(expense.amount)
 
-    // This is the price of one cart line in cents. (price each x quantity)
+    // price x quantity in cents
     private fun itemCents(item: CartItem): Long = toCents(item.price) * item.quantity
 
-    // This changes money to cents. (25.5 -> 2550, the rounding fixes Double problems like 0.1 + 0.2)
+    // money -> cents, 25.5 -> 2550 (rounding fixes 0.1 + 0.2 stuff)
     internal fun toCents(amount: Double): Long = (amount * 100).roundToLong()
 }

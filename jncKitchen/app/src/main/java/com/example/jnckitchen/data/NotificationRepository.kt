@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 
-// This is the Notifications page. Every notification is saved for each person at
-// users/{uid}/notifications/{id}, so the page can list them after they were swiped away.
+// notifications page: users/{uid}/notifications
+// saved so they still show after being swiped away
 class NotificationRepository(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
@@ -20,7 +20,7 @@ class NotificationRepository(
         db.collection("users").document(auth.currentUser?.uid ?: error("Not signed in"))
             .collection("notifications")
 
-    // This is the live list for the Notifications page, newest first. (only the last [limit] ones)
+    // newest first, only the last [limit] (live)
     fun observeNotifications(limit: Long = 50): Flow<List<AppNotification>> = callbackFlow {
         val registration = myInbox()
             .orderBy("createdAt", Query.Direction.DESCENDING)
@@ -30,13 +30,13 @@ class NotificationRepository(
                     close(error)
                     return@addSnapshotListener
                 }
-                // ESTIMATE = a notification that is still saving gets the phone's time for now.
+                // ESTIMATE = still saving ones use the phone time
                 trySend(snap?.toObjects(AppNotification::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE).orEmpty())
             }
         awaitClose { registration.remove() }
     }
 
-    // This is the live number on the bell. (how many are still unread)
+    // unread count for the bell (live)
     fun observeUnreadCount(): Flow<Int> = callbackFlow {
         val registration = myInbox()
             .whereEqualTo("read", false)
@@ -50,25 +50,25 @@ class NotificationRepository(
         awaitClose { registration.remove() }
     }
 
-    // This saves a new notification and gives back its ID.
-    // (no await on purpose: it also works offline and saves when the internet is back)
+    // saves a notification and returns its id
+    // no await so it also works offline
     fun save(type: String, title: String, body: String, destination: String): String {
         val ref = myInbox().document()
         ref.set(AppNotification(type = type, title = title, body = body, destination = destination))
         return ref.id
     }
 
-    // This marks one notification as read. (when it's tapped)
+    // marks one as read when tapped
     suspend fun markAsRead(notificationId: String) {
         myInbox().document(notificationId).update("read", true).await()
     }
 
-    // This is the same as markAsRead, but without waiting. (easy to call from Java, like MainActivity)
+    // same but no waiting (easier to call from java)
     fun markAsReadInBackground(notificationId: String) {
         myInbox().document(notificationId).update("read", true)
     }
 
-    // This is the "Mark all as read" button. (the bell number goes back to 0)
+    // mark all as read button
     suspend fun markAllAsRead() {
         val unread = myInbox().whereEqualTo("read", false).get().await()
         if (unread.isEmpty) return

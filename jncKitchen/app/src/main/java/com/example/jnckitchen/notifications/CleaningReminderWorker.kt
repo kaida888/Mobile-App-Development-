@@ -16,50 +16,50 @@ import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 import java.util.concurrent.TimeUnit
 
-// This is the background job for the cleaning reminder. It runs every day around 9 AM.
-// On the household's cleaning day, it reminds each person about the tasks they picked and haven't done yet.
-// (only if their "Kitchen cleaning reminders" toggle is on)
-// It runs on every member's phone, so no server is needed.
+// background job for the cleaning reminder, every day around 9 AM
+// on cleaning day it reminds people about the tasks they havent done
+// (only if their cleaning reminders switch is on)
+// runs on each phone, no server needed
 class CleaningReminderWorker(
     context: Context,
     params: WorkerParameters
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        // If nobody is logged in, there are no tasks to check.
+        // not logged in = nothing to check
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return Result.success()
 
         return try {
             val db = FirebaseFirestore.getInstance()
             val now = System.currentTimeMillis()
 
-            // This finds the user's household, and checks if they turned this reminder off.
-            // (the "Kitchen cleaning reminders" toggle, it's on when it was never set)
+            // find the household + check if cleaning reminders are off
+            // (on if never set)
             val user = db.collection("users").document(uid).get().await()
             val wantsReminder = user.getBoolean("notificationSettings.cleaningReminders") ?: true
             if (!wantsReminder) return Result.success()
             val householdId = user.getString("householdId")
             if (householdId.isNullOrEmpty()) return Result.success()
 
-            // This finds the household's cleaning day.
+            // get the cleaning day
             val household = db.collection("households").document(householdId).get().await()
             val cleaningDay = household.getString("cleaningDay") ?: CleaningSchedule.DEFAULT_DAY
 
-            // On other days there's nothing to do. (so it doesn't load the tasks for nothing)
+            // not cleaning day -> stop here, no need to load tasks
             if (!CleaningSchedule.isCleaningDay(cleaningDay, now)) return Result.success()
 
             val tasks = db.collection("households").document(householdId)
                 .collection("cleaningTasks").get().await()
                 .toObjects(CleaningTask::class.java)
 
-            // (it's also saved for the Notifications page, and tapping it opens the Cleaning Schedule)
+            // also saved for the notifications page
             val reminder = CleaningSchedule.buildReminder(tasks, uid, cleaningDay, now)
             if (reminder != null) {
                 NotificationCenter.notify(applicationContext, "cleaning", reminder.title, reminder.message, Destinations.CLEANING)
             }
             Result.success()
         } catch (error: Exception) {
-            // (like no internet, it tries again a bit later)
+            // ex: no internet, try again later
             Log.w(TAG, "Cleaning check failed", error)
             Result.retry()
         }
@@ -69,8 +69,8 @@ class CleaningReminderWorker(
         private const val TAG = "CleaningReminder"
         private const val WORK_NAME = "cleaning_reminder"
 
-        // This plans the daily check. It's safe to call every time the app starts.
-        // (KEEP = if it's already planned, Android keeps the old plan and doesn't make a second one)
+        // plans the daily check, safe to call every time
+        // KEEP = dont make a second one
         fun schedule(context: Context) {
             val request = PeriodicWorkRequestBuilder<CleaningReminderWorker>(1, TimeUnit.DAYS)
                 .setInitialDelay(
@@ -87,8 +87,8 @@ class CleaningReminderWorker(
             )
         }
 
-        // This is only for testing on the phone: it shows a cleaning reminder right now with fake tasks.
-        // (today is used as the cleaning day, so the reminder always shows)
+        // only for testing, shows a reminder now with fake tasks
+        // (uses today as cleaning day so it always shows)
         fun showTestReminder(context: Context) {
             val now = System.currentTimeMillis()
             val fakeTasks = listOf(
