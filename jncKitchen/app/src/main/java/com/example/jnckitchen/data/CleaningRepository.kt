@@ -44,25 +44,10 @@ class CleaningRepository(
         tasks(householdId).document(task.id).set(task).await()
     }
 
-    // I pick a task (more people can pick the same one)
-    suspend fun pickTask(householdId: String, taskId: String) {
-        tasks(householdId).document(taskId).update("assigneeIds", FieldValue.arrayUnion(uid())).await()
-    }
-
-    // takes me off a task
-    suspend fun leaveTask(householdId: String, taskId: String) {
-        tasks(householdId).document(taskId).update("assigneeIds", FieldValue.arrayRemove(uid())).await()
-    }
-
     // adds/removes one person (who's doing this? sheet)
     suspend fun setAssigned(householdId: String, taskId: String, userId: String, assigned: Boolean) {
         val change = if (assigned) FieldValue.arrayUnion(userId) else FieldValue.arrayRemove(userId)
         tasks(householdId).document(taskId).update("assigneeIds", change).await()
-    }
-
-    // sets everyone at once (empty = Unassigned)
-    suspend fun setAssignees(householdId: String, taskId: String, userIds: List<String>) {
-        tasks(householdId).document(taskId).update("assigneeIds", userIds.distinct()).await()
     }
 
     // done for this week, or not

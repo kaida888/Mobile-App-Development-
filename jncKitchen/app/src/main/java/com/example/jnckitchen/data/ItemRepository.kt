@@ -20,10 +20,6 @@ class ItemRepository(
     fun observeItems(householdId: String): Flow<List<Item>> =
         items(householdId).asFlow(Item::class.java)
 
-    // one shelf only ("" = Shared)
-    fun observeShelf(householdId: String, ownerId: String): Flow<List<Item>> =
-        items(householdId).whereEqualTo("ownerId", ownerId).asFlow(Item::class.java)
-
     // adds an item, checks it first
     // boughtDate = today if empty
     suspend fun addItem(householdId: String, item: Item): String {

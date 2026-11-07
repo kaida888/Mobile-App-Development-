@@ -31,13 +31,6 @@ object FridgeShelves {
     fun filterByCategories(items: List<Item>, categories: Set<String>): List<Item> =
         if (categories.isEmpty()) items else items.filter { it.category in categories }
 
-    // groups by category (view by category)
-    // empty categories are skipped
-    fun byCategory(items: List<Item>): Map<String, List<Item>> =
-        com.example.jnckitchen.data.FridgeCategories.IDS
-            .associateWith { cat -> items.filter { it.category == cat } }
-            .filterValues { it.isNotEmpty() }
-
     // expiring first
     // no expiry date goes last
     fun expiringFirst(items: List<Item>): List<Item> =

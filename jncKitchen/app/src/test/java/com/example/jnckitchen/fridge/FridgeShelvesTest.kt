@@ -3,6 +3,7 @@ package com.example.jnckitchen.fridge
 import com.example.jnckitchen.data.CartItem
 import com.example.jnckitchen.data.FridgeCategories
 import com.example.jnckitchen.data.Item
+import com.example.jnckitchen.expenses.ExpenseCalculator
 import com.google.firebase.Timestamp
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -60,7 +61,6 @@ class FridgeShelvesTest {
         val items = listOf(item("Carrot", category = "vegetables"), item("Milk", category = "dairy"), item("Cabbage", category = "vegetables"))
         assertEquals(listOf("Carrot", "Cabbage"), FridgeShelves.filterByCategories(items, setOf("vegetables")).map { it.name })
         assertEquals(3, FridgeShelves.filterByCategories(items, emptySet()).size)
-        assertEquals(listOf("vegetables", "dairy"), FridgeShelves.byCategory(items).keys.toList())
         assertEquals("other", FridgeCategories.normalize("Snacks"))
         assertEquals("meat", FridgeCategories.normalize(" Meat "))
     }
@@ -84,8 +84,8 @@ class FridgeShelvesTest {
             CartItem(name = "Soy sauce", shared = true, price = 12.0, quantity = 1),
             CartItem(name = "Cabbage", shared = true, price = 6.0, quantity = 1)
         )
-        assertEquals(96.0, CartMath.total(shared), 0.0001)
-        assertEquals(0.3, CartMath.total(listOf(CartItem(price = 0.1, quantity = 3))), 0.0001)  // no 0.30000000000000004
+        assertEquals(96.0, ExpenseCalculator.cartTotal(shared), 0.0001)
+        assertEquals(0.3, ExpenseCalculator.cartTotal(listOf(CartItem(shared = true, price = 0.1, quantity = 3))), 0.0001)  // no 0.30000000000000004
     }
 
     // items to buy + put in fridge list
