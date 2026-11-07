@@ -76,13 +76,6 @@ class CleaningScheduleTest {
         assertEquals(listOf("Wipe the stove"), CleaningSchedule.openTasksFor(tasks, "N", saturday, zone).map { it.name })
     }
 
-    // unassigned list
-    @Test
-    fun unassignedTasks() {
-        val tasks = listOf(task("Wash dishes"), task("Wipe the stove", "C"))
-        assertEquals(listOf("Wash dishes"), CleaningSchedule.unassigned(tasks).map { it.name })
-    }
-
     // who text (1, 2, 3 people, nobody, someone who left)
     @Test
     fun assigneeLabels() {
@@ -92,13 +85,6 @@ class CleaningScheduleTest {
         assertEquals("Nicole, Rere & Cat", CleaningSchedule.assigneeLabel(task("Wash dishes", "N", "R", "C"), names))
         assertEquals("Unassigned", CleaningSchedule.assigneeLabel(task("Wash dishes"), names))
         assertEquals("Former member", CleaningSchedule.assigneeLabel(task("Wash dishes", "X"), names))
-    }
-
-    // ticks in who's doing this
-    @Test
-    fun isAssignedTicks() {
-        assertTrue(CleaningSchedule.isAssigned(task("Wash dishes", "N", "C"), "C"))
-        assertFalse(CleaningSchedule.isAssigned(task("Wash dishes", "N"), "C"))
     }
 
     // --- cleaning day ---

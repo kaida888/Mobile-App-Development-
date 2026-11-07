@@ -56,9 +56,6 @@ object CleaningSchedule {
             .filter { userId in it.assigneeIds && !isDoneThisWeek(it, nowMillis, timeZone) }
             .sortedBy { it.name.lowercase() }
 
-    // is this person on the task?
-    fun isAssigned(task: CleaningTask, userId: String): Boolean = userId in task.assigneeIds
-
     // who text under a task, ex: "Nicole & Cat"
     // memberNames = userId -> name
     // people who left show as Former member
@@ -70,10 +67,6 @@ object CleaningSchedule {
             else -> names.dropLast(1).joinToString(", ") + " & " + names.last()
         }
     }
-
-    // tasks nobody picked
-    fun unassigned(tasks: List<CleaningTask>): List<CleaningTask> =
-        tasks.filter { it.assigneeIds.isEmpty() }
 
     // is today cleaning day?
     // unknown day = saturday

@@ -115,16 +115,6 @@ class ExpenseCalculatorTest {
         assertEquals(60.0, box.owed, 0.001)
     }
 
-    // balances add up to 0
-    @Test
-    fun balancesAddUpToZero() {
-        val balances = ExpenseCalculator.balances(listOf(expense("A", "A" to 3.33, "B" to 3.33, "C" to 3.34)))
-        assertEquals(667L, balances["A"])
-        assertEquals(-333L, balances["B"])
-        assertEquals(-334L, balances["C"])
-        assertEquals(0L, balances.values.sum())
-    }
-
     // shares add up to the total?
     @Test
     fun sharesAddUpCheck() {

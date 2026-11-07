@@ -131,24 +131,6 @@ object ExpenseCalculator {
             owedCents = rows.filter { it.to == myId }.sumOf { it.amountCents }
         )
 
-    // balance per person in cents
-    // + = people owe them, - = they owe
-    fun balances(expenses: List<Expense>): Map<String, Long> {
-        val balance = mutableMapOf<String, Long>()
-        for (expense in expenses) {
-            if (expense.paidBy.isEmpty() || expense.shares.isEmpty()) continue  // skip empty ones
-
-            for ((person, amount) in expense.shares) {
-                val share = toCents(amount)
-                // person owes their share, payer gets it back
-                // (cancels out if the payer has a share too)
-                balance[person] = (balance[person] ?: 0L) - share
-                balance[expense.paidBy] = (balance[expense.paidBy] ?: 0L) + share
-            }
-        }
-        return balance.filterValues { it != 0L }
-    }
-
     // checks if the shares add up to the total
     fun sharesAddUp(expense: Expense): Boolean =
         expense.shares.values.sumOf { toCents(it) } == toCents(expense.amount)
