@@ -2,7 +2,6 @@ package com.example.jnckitchen.data
 
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.tasks.await
 
 /**
  * Recipes are shared by everyone and read-only in the app
@@ -16,7 +15,4 @@ class RecipeRepository(
 
     fun observeRecipes(): Flow<List<Recipe>> =
         db.collection("recipes").asFlow(Recipe::class.java)
-
-    suspend fun getRecipes(): List<Recipe> =
-        db.collection("recipes").get().await().toObjects(Recipe::class.java)
 }
