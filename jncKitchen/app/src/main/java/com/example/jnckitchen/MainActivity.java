@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.os.Build;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
@@ -50,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
 
     private int currentTab = HOME_TAB;
 
-    // NEW: This asks the user for the notification permission. (only needed on Android 13+)
+    // This asks the user for the notification permission. (only needed on Android 13+)
     // (if the user says no, the app still works, it just doesn't show notifications)
     private final ActivityResultLauncher<String> notificationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
@@ -94,14 +93,14 @@ public class MainActivity extends AppCompatActivity {
             updateTabBar();
         }
 
-        // NEW: This sets up the notifications when the app starts.
+        // This sets up the notifications when the app starts.
         setUpNotifications();
 
-        // NEW: This checks if the app was opened by tapping a notification.
+        // This checks if the app was opened by tapping a notification.
         handleNotificationTap(getIntent());
     }
 
-    // NEW: This runs when a notification is tapped while the app is already open.
+    // This runs when a notification is tapped while the app is already open.
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
@@ -159,7 +158,7 @@ public class MainActivity extends AppCompatActivity {
         ViewCompat.requestApplyInsets(findViewById(R.id.main));
     }
 
-    // NEW: This creates the notification channel, asks for permission, and saves the token.
+    // This creates the notification channel, asks for permission, and saves the token.
     private void setUpNotifications() {
         NotificationHelper.INSTANCE.createChannel(this);
 
@@ -170,14 +169,14 @@ public class MainActivity extends AppCompatActivity {
 
         MyFirebaseMessagingService.Companion.fetchAndSaveToken();
 
-        // NEW: This plans the daily cleaning check (9 AM, only reminds on the cleaning day).
+        // This plans the daily cleaning check (9 AM, only reminds on the cleaning day).
         CleaningReminderWorker.Companion.schedule(this);
 
-        // NEW: This plans the daily expiry check (around 9 AM).
+        // This plans the daily expiry check (around 9 AM).
         ExpiryReminderWorker.Companion.schedule(this);
     }
 
-    // NEW: This opens the right screen when a notification is tapped, and marks it as read.
+    // This opens the right screen when a notification is tapped, and marks it as read.
     // destination is like "fridge", "cleaning", "split" or "home". (see Destinations)
     // This opens the screen for a notification, like the Fridge tab for "fridge".
     public void openDestination(String destination) {

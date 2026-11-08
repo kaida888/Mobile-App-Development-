@@ -1,9 +1,8 @@
 package com.example.jnckitchen.data
 
-// These are the fixed choices the screens show. The ids are saved in Firestore,
-// and the labels are what the user sees.
+// fixed choices for the screens. ids get saved, labels are shown
 
-// The categories for food in the fridge. (Add item screen, Filter, View by category)
+// fridge categories
 object FridgeCategories {
     val IDS = listOf("vegetables", "fruits", "meat", "dairy", "drinks", "other")
     val LABELS = mapOf(
@@ -11,14 +10,14 @@ object FridgeCategories {
         "dairy" to "Dairy", "drinks" to "Drinks", "other" to "Other"
     )
 
-    // This cleans a category. (unknown or empty -> "other")
+    // unknown or empty -> "other"
     fun normalize(category: String): String {
         val clean = category.trim().lowercase()
         return if (clean in IDS) clean else "other"
     }
 }
 
-// The categories for recipes. (the Cook filter: Quick, Rice, Noodles, Soup, Dessert, Beverage)
+// recipe categories for the cook filter
 object RecipeCategories {
     val IDS = listOf("quick", "rice", "noodles", "soup", "dessert", "beverage")
     val LABELS = mapOf(
@@ -27,7 +26,7 @@ object RecipeCategories {
     )
 }
 
-// The statuses a member can pick in "Set your status".
+// statuses for "set your status"
 object MemberStatuses {
     val IDS = listOf("studying", "cooking", "gaming", "jamming", "sleeping", "out")
     val LABELS = mapOf(

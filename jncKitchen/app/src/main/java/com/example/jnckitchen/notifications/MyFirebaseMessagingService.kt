@@ -8,20 +8,20 @@ import com.google.firebase.messaging.FirebaseMessaging
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 
-// This is the service that receives push notifications from Firebase Cloud Messaging.
-// It is registered in AndroidManifest.xml, so Android starts it by itself.
+// gets push notifications from firebase cloud messaging
+// registered in AndroidManifest so android starts it
 class MyFirebaseMessagingService : FirebaseMessagingService() {
 
-    // This runs when Firebase gives this phone a new token.
-    // (the token is like the phone's address for push notifications, it can change sometimes)
+    // new token from firebase
+    // (token = the phones push address, can change)
     override fun onNewToken(token: String) {
         Log.d(TAG, "New FCM token: $token")
         saveToken(token)
     }
 
-    // This runs when a push notification arrives while the app is open.
-    // (when the app is closed, Android shows the notification by itself)
-    // The screen to open comes from the message's data: "destination" (like "fridge").
+    // push arrives while the app is open
+    // (when closed android shows it by itself)
+    // "destination" in the data = screen to open
     override fun onMessageReceived(message: RemoteMessage) {
         val title = message.notification?.title ?: message.data["title"] ?: "jncKitchen"
         val body = message.notification?.body ?: message.data["body"] ?: return
@@ -30,11 +30,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     companion object {
-        // The tag for Logcat. (filter "FCM" in Logcat to find the token)
+        // logcat tag (filter "FCM" to see the token)
         private const val TAG = "FCM"
 
-        // This gets the current token and saves it.
-        // MainActivity calls this when the app starts, and it should also be called after login.
+        // gets the token and saves it
+        // called when the app starts, should also be after login
         fun fetchAndSaveToken() {
             FirebaseMessaging.getInstance().token
                 .addOnSuccessListener { token ->
@@ -46,13 +46,13 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 }
         }
 
-        // This saves the token to users/{uid}.fcmToken in Firestore.
-        // (if nobody is logged in yet, it does nothing, so we call it again after login)
+        // saves it to users/{uid}.fcmToken
+        // does nothing if not logged in yet
         private fun saveToken(token: String) {
             val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
             FirebaseFirestore.getInstance()
                 .collection("users").document(uid)
-                .set(mapOf("fcmToken" to token), SetOptions.merge())  // (merge = only change fcmToken, keep the other fields)
+                .set(mapOf("fcmToken" to token), SetOptions.merge())  // merge = only change fcmToken
                 .addOnFailureListener { error ->
                     Log.w(TAG, "Could not save the FCM token", error)
                 }

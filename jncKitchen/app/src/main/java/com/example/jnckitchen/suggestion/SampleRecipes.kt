@@ -3,15 +3,15 @@ package com.example.jnckitchen.suggestion
 import com.example.jnckitchen.data.Ingredient
 import com.example.jnckitchen.data.Recipe
 
-// These are 12 starter recipes for testing the matcher.
-// (the real recipes are in the Firebase console, added with seed-recipes.js)
-// Every recipe is for 1 serving. (the team decided this)
-// The ingredient names are lowercase and singular so they match the fridge items.
-// The units are only g, ml, or pcs. (0.5 pcs means half, like half an onion)
-// The cooking time is in minutes, and the calories are for 1 serving (kcal).
-// (both are rough estimates, they can be changed later)
-// The categories are quick, rice, noodles, soup, dessert or beverage (see RecipeCategories).
-// There are no photos yet, imageUrl stays empty until we have them.
+// 12 starter recipes for testing the matcher
+// (the real ones are in firestore, added with seed-recipes.js)
+// all for 1 serving (team decided)
+// ingredient names are lowercase + singular
+// units: g, ml or pcs (0.5 pcs = half)
+// time in minutes, calories per serving
+// (rough guesses)
+// categories: quick, rice, noodles, soup, dessert, beverage
+// no photos yet
 object SampleRecipes {
 
     val all: List<Recipe> = listOf(

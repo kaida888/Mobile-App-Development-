@@ -17,7 +17,6 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.jnckitchen.R
-import com.example.jnckitchen.data.AuthRepository
 import com.example.jnckitchen.data.CleaningRepository
 import com.example.jnckitchen.data.HouseholdId
 import com.example.jnckitchen.data.HouseholdRepository

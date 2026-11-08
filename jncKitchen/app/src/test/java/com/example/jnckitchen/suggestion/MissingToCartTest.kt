@@ -6,10 +6,10 @@ import com.example.jnckitchen.data.Recipe
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-// These are the tests for MissingToCart. (right click this file -> Run to check them)
+// tests for MissingToCart (right click -> Run)
 class MissingToCartTest {
 
-    // This is a small helper that makes a match with only "toBuy" filled in.
+    // helper, a match with only toBuy
     private fun matchToBuy(vararg toBuy: Ingredient) =
         RecipeMatch(
             recipe = Recipe(name = "Test"), have = emptyList(), notEnough = emptyList(), missing = emptyList(),
@@ -19,7 +19,7 @@ class MissingToCartTest {
 
     private fun show(lines: List<CartLine>) = lines.map { "${it.name} ${it.unitSize} ${it.unit} x${it.quantity}" }
 
-    // This checks how each kind of amount becomes a cart line.
+    // amounts -> cart lines
     @Test
     fun amountsBecomeCartLines() {
         val lines = MissingToCart.cartLines(
@@ -33,7 +33,7 @@ class MissingToCartTest {
         assertEquals(listOf("egg 1.0 pcs x3", "rice 500.0 g x1", "salt 1.0 pcs x1"), show(lines))
     }
 
-    // This checks that food already waiting in the cart is skipped. ("Eggs" = "egg")
+    // skips stuff already in the cart ("Eggs" = "egg")
     @Test
     fun skipsWhatsAlreadyInTheCart() {
         val lines = MissingToCart.cartLines(
@@ -43,7 +43,7 @@ class MissingToCartTest {
         assertEquals(listOf("milk"), lines.map { it.name })
     }
 
-    // This checks that an item that already went into the fridge doesn't block it.
+    // stuff already in the fridge doesnt block it
     @Test
     fun itemInFridgeDoesNotBlock() {
         val lines = MissingToCart.cartLines(

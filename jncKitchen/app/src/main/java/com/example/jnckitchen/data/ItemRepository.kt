@@ -6,9 +6,8 @@ import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.tasks.await
 
-// This is the fridge. Items live at households/{householdId}/items/{itemId}.
-// Each item sits on one member's shelf (ownerId) or on the Shared shelf (ownerId = "").
-// The screens call these functions, they never touch Firestore directly.
+// the fridge: households/{householdId}/items
+// ownerId = whose shelf, "" = Shared
 class ItemRepository(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
@@ -17,16 +16,12 @@ class ItemRepository(
     private fun items(householdId: String) =
         db.collection("households").document(householdId).collection("items")
 
-    // This is the live list of everything in the fridge. (it updates on every phone)
+    // gets all the items in the fridge (live)
     fun observeItems(householdId: String): Flow<List<Item>> =
         items(householdId).asFlow(Item::class.java)
 
-    // This is the live list of one shelf. (ownerId = a user ID, or "" for the Shared shelf)
-    fun observeShelf(householdId: String, ownerId: String): Flow<List<Item>> =
-        items(householdId).whereEqualTo("ownerId", ownerId).asFlow(Item::class.java)
-
-    // This adds an item. The category, name and amounts are checked first.
-    // (boughtDate is today if the screen didn't set one)
+    // adds an item, checks it first
+    // boughtDate = today if empty
     suspend fun addItem(householdId: String, item: Item): String {
         val clean = check(item)
         val ref = items(householdId).document()
@@ -39,31 +34,31 @@ class ItemRepository(
         return ref.id
     }
 
-    // This saves changes to an item. (the Edit item screen)
+    // saves the edited item
     suspend fun updateItem(householdId: String, item: Item) {
         require(item.id.isNotEmpty()) { "Item has no id" }
         items(householdId).document(item.id).set(check(item)).await()
     }
 
-    // This changes only how many are left. (like after cooking, or the - / + buttons)
-    // (0 or less deletes the item, because it's used up)
+    // changes how many are left
+    // 0 or less = used up, so delete it
     suspend fun setQuantity(householdId: String, itemId: String, quantity: Double) {
         if (quantity <= 0) deleteItem(householdId, itemId)
         else items(householdId).document(itemId).update("quantity", quantity).await()
     }
 
-    // This deletes an item. The screen should keep the item, so the Undo button can give it to restoreItem.
+    // deletes it (screen keeps a copy for undo)
     suspend fun deleteItem(householdId: String, itemId: String) {
         items(householdId).document(itemId).delete().await()
     }
 
-    // This puts a deleted item back with the same ID. (for the Undo button)
+    // undo, puts it back with the same id
     suspend fun restoreItem(householdId: String, item: Item) {
         require(item.id.isNotEmpty()) { "Item has no id" }
         items(householdId).document(item.id).set(item).await()
     }
 
-    // This checks and cleans an item before saving it.
+    // checks + cleans the item before saving
     private fun check(item: Item): Item {
         val name = item.name.trim()
         require(name.isNotEmpty()) { "Name is empty" }

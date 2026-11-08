@@ -7,25 +7,25 @@ import org.junit.Test
 import java.util.Calendar
 import java.util.TimeZone
 
-// These are the tests for NotificationFormat. (right click this file -> Run to check them)
+// tests for NotificationFormat (right click -> Run)
 class NotificationFormatTest {
 
-    // The tests use a fixed time zone and a fixed "now", so they work on any computer and any day.
+    // fixed time zone + fixed now
     private val zone = TimeZone.getTimeZone("Asia/Shanghai")
-    private val now = time(2026, 11, 2, 19, 41)    // (Monday 2 Nov 2026, 19:41, like the design)
+    private val now = time(2026, 11, 2, 19, 41)  // mon 2 nov 2026 19:41 like the design
 
-    // This makes a time in our test time zone. (month is 1-12 here)
+    // makes a time in the test time zone (month 1-12)
     private fun time(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
         Calendar.getInstance(zone).apply {
             clear()
             set(year, month - 1, day, hour, minute)
         }.timeInMillis
 
-    // This makes one notification at the given time.
+    // one notification at that time
     private fun note(title: String, at: Long?, read: Boolean = false) =
         AppNotification(id = title, title = title, read = read, createdAt = at?.let { Timestamp(it / 1000, 0) })
 
-    // This checks the time text, like on the Notifications page in the design.
+    // time text like the design
     @Test
     fun timeLabels() {
         assertEquals("9:00", NotificationFormat.timeLabel(time(2026, 11, 2, 9, 0), now, zone))
@@ -36,7 +36,7 @@ class NotificationFormatTest {
         assertEquals("Now", NotificationFormat.timeLabel(null, now, zone))
     }
 
-    // This checks the "Today" and "Earlier" sections.
+    // today and earlier sections
     @Test
     fun todayAndEarlier() {
         val list = listOf(
@@ -49,14 +49,14 @@ class NotificationFormatTest {
         assertEquals(listOf("Milk expires in 2 days"), earlier.map { it.title })
     }
 
-    // This checks the number on the bell. (only unread ones count)
+    // bell number (only unread)
     @Test
     fun unreadCount() {
         val list = listOf(note("A", now), note("B", now, read = true), note("C", now))
         assertEquals(2, NotificationFormat.unreadCount(list))
     }
 
-    // This checks which screen each type opens.
+    // which screen each type opens
     @Test
     fun destinations() {
         assertEquals(Destinations.FRIDGE, NotificationFormat.destinationFor("expiry"))
