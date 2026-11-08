@@ -31,7 +31,7 @@ import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 import kotlin.random.Random
 
-// The Cleaning Duty screen: this week's kitchen tasks and who is doing them.
+// the Cleaning Duty screen: this week's kitchen tasks and who is doing them
 class CleaningFragment : Fragment(R.layout.fragment_cleaning) {
 
     private val repository = CleaningRepository()
@@ -103,7 +103,7 @@ class CleaningFragment : Fragment(R.layout.fragment_cleaning) {
         }
         row.findViewById<View>(R.id.task_tick).setOnClickListener {
             val (doneNow, total) = CleaningSchedule.progress(tasks, System.currentTimeMillis())
-            // Ticking the last open task makes confetti.
+            // ticking the last open task makes confetti
             if (!done && doneNow == total - 1) confetti()
             launchAction { repository.setDone(householdId, task.id, !done) }
         }
@@ -116,7 +116,7 @@ class CleaningFragment : Fragment(R.layout.fragment_cleaning) {
         return row
     }
 
-    // Shows up to three people as overlapping pictures, or a person icon if nobody picked the task.
+    // shows up to three people as overlapping pictures, or a person icon if nobody picked the task
     private fun LinearLayout.showAssignees(task: CleaningTask) {
         removeAllViews()
         if (task.assigneeIds.isEmpty()) {
@@ -135,7 +135,7 @@ class CleaningFragment : Fragment(R.layout.fragment_cleaning) {
         }
     }
 
-    // A short burst of coloured pieces falling over the screen.
+    // a short burst of coloured pieces falling over the screen
     private fun confetti() {
         val root = requireActivity().findViewById<ViewGroup>(android.R.id.content)
         val colors = listOf(R.color.butter, R.color.pistachio, R.color.sky, R.color.blush, R.color.lavender)
@@ -165,7 +165,7 @@ class CleaningFragment : Fragment(R.layout.fragment_cleaning) {
     private fun displayName(member: User) =
         if (member.id == myId) getString(R.string.house_you, member.name) else member.name
 
-    // Several people can share a task, so this works like tick boxes.
+    // several people can share a task, so this works like tick boxes
     private fun openWho(task: CleaningTask) {
         requireContext().openSheet(R.layout.sheet_cleaning_who) { sheet, dialog ->
             sheet.findViewById<TextView>(R.id.who_task).text = task.name
@@ -177,7 +177,7 @@ class CleaningFragment : Fragment(R.layout.fragment_cleaning) {
         }
     }
 
-    // This fills a list with tick-box rows, one for each member, and keeps picked up to date.
+    // fills a list with tick-box rows, one for each member, and keeps picked up to date
     private fun LinearLayout.showMembers(picked: MutableSet<String>, onToggle: (String, Boolean) -> Unit = { _, _ -> }) {
         removeAllViews()
         members.sortedWith(compareBy({ it.id != myId }, { it.name.lowercase() })).forEach { member ->

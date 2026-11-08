@@ -24,7 +24,7 @@ import com.example.jnckitchen.ui.common.outlined
 import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 
-// The household group chat.
+// the household group chat
 class ChatFragment : Fragment(R.layout.fragment_chat) {
 
     private var householdId = ""

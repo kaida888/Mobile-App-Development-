@@ -28,11 +28,12 @@ import com.example.jnckitchen.ui.common.openSheet
 import com.example.jnckitchen.ui.common.outlined
 import com.example.jnckitchen.ui.common.withHousehold
 import com.example.jnckitchen.ui.household.HouseholdSetupActivity
+import com.example.jnckitchen.ui.household.spacedCode
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
-// Rename the household, share its invite code, set notifications, or leave.
+// rename the household, share its invite code, set notifications, or leave
 class EditHouseholdFragment : Fragment(R.layout.fragment_edit_household) {
 
     private var household = HouseholdId()
@@ -67,7 +68,7 @@ class EditHouseholdFragment : Fragment(R.layout.fragment_edit_household) {
         view.findViewById<TextView>(R.id.edit_household_count).text =
             resources.getQuantityString(R.plurals.house_members, household.memberIds.size, household.memberIds.size)
         view.findViewById<TextView>(R.id.edit_household_code).apply {
-            text = spaced(household.inviteCode)
+            text = spacedCode(household.inviteCode)
             contentDescription = getString(R.string.invite_code_description, household.inviteCode)
         }
 
@@ -76,7 +77,6 @@ class EditHouseholdFragment : Fragment(R.layout.fragment_edit_household) {
         switches.removeAllViews()
         switches.addSwitch(R.string.notify_expiry, R.string.notify_expiry_sub, settings.expiryAlerts) { repository.setExpiryAlerts(it) }
         switches.addSwitch(R.string.notify_cleaning, R.string.notify_cleaning_sub, settings.cleaningReminders) { repository.setCleaningReminders(it) }
-        switches.addSwitch(R.string.notify_nudges, R.string.notify_nudges_sub, settings.nudges) { repository.setNudges(it) }
     }
 
     private fun LinearLayout.addSwitch(
@@ -128,7 +128,7 @@ class EditHouseholdFragment : Fragment(R.layout.fragment_edit_household) {
                 confirm.isEnabled = false
                 launchAction {
                     try {
-                        // This has to come first, because only members can change the tasks.
+                        // has to come first, because only members can change the tasks
                         CleaningRepository().unassignFromAllTasks(household.id, userId)
                         HouseholdRepository().leaveHousehold(household.id)
                         dialog.dismiss()
@@ -162,8 +162,4 @@ class EditHouseholdFragment : Fragment(R.layout.fragment_edit_household) {
             .putExtra(Intent.EXTRA_TEXT, getString(R.string.share_invite, household.name, household.inviteCode))
         startActivity(Intent.createChooser(send, getString(R.string.action_share_code)))
     }
-
-    // Shows K7M2QX as K7M 2QX so it is easier to read out.
-    private fun spaced(code: String) =
-        if (code.length == 6) code.take(3) + " " + code.drop(3) else code
 }

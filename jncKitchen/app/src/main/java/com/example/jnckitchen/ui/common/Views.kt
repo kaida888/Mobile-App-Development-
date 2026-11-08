@@ -21,34 +21,34 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 
 fun Context.dp(value: Float): Int = (value * resources.displayMetrics.density).toInt()
 
-// This makes a rounded box with a cocoa outline, in any colour.
+// makes a rounded box with a cocoa outline, in any colour
 fun Context.outlined(@ColorRes fill: Int, strokeDp: Float = 2.5f, radiusDp: Float = 16f) = GradientDrawable().apply {
     setColor(ContextCompat.getColor(this@outlined, fill))
     setStroke(dp(strokeDp), ContextCompat.getColor(this@outlined, R.color.cocoa))
     cornerRadius = dp(radiusDp).toFloat()
 }
 
-// This makes a circle with a cocoa outline, in any colour.
+// makes a circle with a cocoa outline, in any colour
 fun Context.outlinedCircle(@ColorRes fill: Int, strokeDp: Float = 2f) = GradientDrawable().apply {
     shape = GradientDrawable.OVAL
     setColor(ContextCompat.getColor(this@outlinedCircle, fill))
     setStroke(dp(strokeDp), ContextCompat.getColor(this@outlinedCircle, R.color.cocoa))
 }
 
-// This keeps a view's content inside rounded top corners, even while it scrolls.
+// keeps a view's content inside rounded top corners, even while it scrolls
 fun View.clipTopCorners(radiusDp: Float) {
     val radius = context.dp(radiusDp)
     outlineProvider = object : ViewOutlineProvider() {
         override fun getOutline(view: View, outline: Outline) {
-            // (the bottom is drawn past the view, so only the top corners are rounded)
+            // the bottom is drawn past the view, so only the top corners are rounded
             outline.setRoundRect(0, 0, view.width, view.height + radius, radius.toFloat())
         }
     }
     clipToOutline = true
 }
 
-// This shows a recipe's photo across the whole width of its box, at the photo's own shape.
-// (so nothing gets cropped or stretched)
+// shows a recipe's photo across the whole width of its box, at the photo's own shape
+// so nothing gets cropped or stretched
 fun ImageView.showRecipePhoto(@DrawableRes photoId: Int) {
     setImageResource(photoId)
     setPadding(0, 0, 0, 0)
@@ -63,13 +63,13 @@ fun ImageView.showRecipePhoto(@DrawableRes photoId: Int) {
     }
 }
 
-// This shows a person as the first letter of their name in a coloured circle.
+// shows a person as the first letter of their name in a coloured circle
 fun TextView.showAvatar(name: String, @ColorRes color: Int) {
     text = name.take(1).uppercase()
     background = context.outlinedCircle(color)
 }
 
-// The people in a household. Everyone keeps the same colour on every screen.
+// the people in a household, everyone keeps the same colour on every screen
 class People(members: List<User>) {
     val all: List<User> = members.sortedBy { it.id }
 
@@ -83,7 +83,7 @@ class People(members: List<User>) {
     }
 }
 
-// One button in a row of choices.
+// one button in a row of choices
 class Choice(
     val key: String,
     val label: String,
@@ -93,7 +93,7 @@ class Choice(
     @ColorRes val onColor: Int = R.color.blush
 )
 
-// This fills a vertical LinearLayout with rows of equal-width pieces.
+// fills a vertical LinearLayout with rows of equal-width pieces
 private fun LinearLayout.showRows(
     choices: List<Choice>,
     columns: Int,
@@ -111,7 +111,7 @@ private fun LinearLayout.showRows(
             row.addView(piece)
         }
         repeat(columns - rowChoices.size) {
-            // (an invisible copy of a choice, so the row stays the right height)
+            // an invisible copy of a choice, so the row stays the right height
             val space = LayoutInflater.from(context).inflate(layout, row, false)
             space.visibility = View.INVISIBLE
             row.addView(space)
@@ -119,7 +119,7 @@ private fun LinearLayout.showRows(
     }
 }
 
-// This shows choice buttons where the picked ones are coloured in.
+// shows choice buttons where the picked ones are coloured in
 fun LinearLayout.showChoices(
     choices: List<Choice>,
     columns: Int,
@@ -136,7 +136,7 @@ fun LinearLayout.showChoices(
             }
         }
         if (choice.avatarName != null) {
-            // (a little more room, so the name stays clear of the outline)
+            // a little more room, so the name stays clear of the outline
             view.setPadding(context.dp(8f), context.dp(8f), context.dp(8f), context.dp(8f))
             view.findViewById<TextView>(R.id.choice_avatar).apply {
                 showAvatar(choice.avatarName, choice.avatarColor)
@@ -150,7 +150,7 @@ fun LinearLayout.showChoices(
     }
 }
 
-// This shows tick boxes.
+// shows tick boxes
 fun LinearLayout.showChecks(
     choices: List<Choice>,
     columns: Int,
@@ -172,7 +172,7 @@ fun LinearLayout.showChecks(
     }
 }
 
-// This opens a bottom sheet with the app's rounded look, fully open.
+// opens a bottom sheet with the app's rounded look, fully open
 fun Context.openSheet(@LayoutRes layout: Int, setUp: (View, BottomSheetDialog) -> Unit) {
     val dialog = BottomSheetDialog(this)
     val view = LayoutInflater.from(this).inflate(layout, null)

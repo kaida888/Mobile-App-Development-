@@ -29,7 +29,7 @@ import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 import kotlin.math.roundToLong
 
-// This is the Split page: who owes whom, Settle up, and Add expense. (screens 10e, 10f)
+// split page: who owes whom, Settle up, and Add expense
 class SplitFragment : Fragment(R.layout.fragment_split) {
 
     private val repository = ExpenseRepository()
@@ -39,7 +39,7 @@ class SplitFragment : Fragment(R.layout.fragment_split) {
     private var people = People(emptyList())
     private var householdId = ""
     private var myId = ""
-    private val justSettled = mutableListOf<Pair<Debt, String>>()   // The row and its settlement ID, for Undo
+    private val justSettled = mutableListOf<Pair<Debt, String>>() // the row and its settlement ID, for Undo
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -98,7 +98,7 @@ class SplitFragment : Fragment(R.layout.fragment_split) {
             debt.to -> getString(R.string.split_owes_you, fromName, money(debt.amount))
             else -> getString(R.string.split_owes, fromName, toName, money(debt.amount))
         }
-        // Only the two people in a row can settle it.
+        // only the two people in a row can settle it
         if (mine) {
             row.findViewById<TextView>(R.id.balance_action).apply {
                 visibility = View.VISIBLE

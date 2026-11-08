@@ -38,7 +38,7 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Already signed in, so skip this screen.
+        // already signed in, so skip this screen
         if (auth.isSignedIn) {
             openApp()
             return
@@ -96,7 +96,7 @@ class LoginActivity : AppCompatActivity() {
                 auth.signInWithGoogle(idToken)
                 openApp()
             } catch (e: GetCredentialCancellationException) {
-                setBusy(false) // The user closed the Google sheet, so this is not an error.
+                setBusy(false) // the user closed the Google sheet, so this is not an error
             } catch (e: GetCredentialException) {
                 setBusy(false)
                 showError(R.string.error_google)
@@ -127,7 +127,7 @@ class LoginActivity : AppCompatActivity() {
 
     private fun togglePassword(button: ImageButton) {
         val hidden = password.inputType and InputType.TYPE_TEXT_VARIATION_PASSWORD == InputType.TYPE_TEXT_VARIATION_PASSWORD
-        val font = password.typeface // Changing the input type resets it to monospace.
+        val font = password.typeface // changing the input type resets it to monospace
         password.inputType = InputType.TYPE_CLASS_TEXT or
             if (hidden) InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD else InputType.TYPE_TEXT_VARIATION_PASSWORD
         password.typeface = font
@@ -135,13 +135,13 @@ class LoginActivity : AppCompatActivity() {
         button.contentDescription = getString(if (hidden) R.string.hide_password else R.string.show_password)
     }
 
-    // People without a household choose or create one first.
+    // people without a household choose or create one first
     private fun openApp() {
         lifecycleScope.launch {
             val user = try {
                 auth.getCurrentUser()
             } catch (e: Exception) {
-                null // Can't tell right now, so don't send someone back to setup by mistake.
+                null // can't tell right now, so don't send someone back to setup by mistake
             }
             val next = if (user != null && user.householdId.isEmpty()) {
                 HouseholdSetupActivity::class.java

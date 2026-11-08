@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Text sizes for the Fridge, Cook and Shop screens -->
+    <!-- text sizes for fridge, cook and shop -->
     <style name="Text.Datou.Field">
         <item name="android:textSize">16sp</item>
     </style>
@@ -36,7 +36,7 @@
         <item name="android:textSize">16sp</item>
     </style>
 
-    <!-- Buttons. The bottom padding is bigger, so the text sits in the middle above the shadow. -->
+    <!-- buttons, the bottom padding is bigger so the text sits above the shadow -->
     <style name="Widget.Datou.Button.Sky" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

@@ -6,7 +6,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.example.jnckitchen.R
 
-// This is a simple message screen, for a tab that isn't built yet or someone without a household.
+// simple message screen, for a tab that isn't built yet or someone without a household
 class PlaceholderFragment : Fragment(R.layout.fragment_placeholder) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

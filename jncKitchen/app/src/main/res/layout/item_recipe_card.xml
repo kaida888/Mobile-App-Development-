@@ -9,7 +9,6 @@
     android:orientation="vertical"
     android:paddingBottom="3dp">
 
-    <!-- TODO: show the recipe's photo (imageUrl) once the recipes have them. -->
     <FrameLayout
         android:id="@+id/recipe_photo"
         android:layout_width="match_parent"

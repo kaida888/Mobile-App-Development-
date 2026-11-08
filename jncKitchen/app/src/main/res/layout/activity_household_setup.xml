@@ -150,7 +150,7 @@
                 android:layout_weight="1"
                 android:minHeight="@dimen/space_24" />
 
-            <!-- Lets people with no household switch to another account. -->
+            <!-- lets people with no household switch to another account -->
             <TextView
                 android:id="@+id/setup_log_out"
                 style="@style/Text.Datou.Link"

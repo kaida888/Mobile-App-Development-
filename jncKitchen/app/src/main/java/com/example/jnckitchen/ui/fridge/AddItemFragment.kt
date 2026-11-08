@@ -31,7 +31,7 @@ import java.util.Calendar
 import java.util.Date
 import java.util.concurrent.TimeUnit
 
-// This is the Add item and Edit item screen. (screen 8c)
+// add item and Edit item screen
 class AddItemFragment : Fragment(R.layout.fragment_add_item), FullScreen {
 
     private val itemId by lazy { arguments?.getString(ARG_ITEM) }
@@ -99,7 +99,7 @@ class AddItemFragment : Fragment(R.layout.fragment_add_item), FullScreen {
         }
     }
 
-    // This puts an existing item into the form.
+    // puts an existing item into the form
     private fun fillIn(item: Item) {
         original = item
         name.setText(item.name)
@@ -226,7 +226,7 @@ class AddItemFragment : Fragment(R.layout.fragment_add_item), FullScreen {
         }
     }
 
-    // This deletes the item, and keeps it so the Undo button can put it back.
+    // deletes the item, and keeps it so the Undo button can put it back
     private fun delete() {
         val item = original ?: return
         val activity = requireActivity() as AppCompatActivity

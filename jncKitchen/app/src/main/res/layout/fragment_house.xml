@@ -16,7 +16,7 @@
         android:paddingEnd="@dimen/space_16"
         android:scrollbars="none">
 
-        <!-- The bottom padding lets the last card scroll clear of the chat button. -->
+        <!-- the bottom padding lets the last card scroll clear of the chat button -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

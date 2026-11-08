@@ -39,7 +39,7 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var create: View
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri == null) return@registerForActivityResult // The user cancelled.
+        if (uri == null) return@registerForActivityResult // the user cancelled
         lifecycleScope.launch {
             try {
                 val photo = withContext(Dispatchers.IO) {
@@ -93,7 +93,7 @@ class RegisterActivity : AppCompatActivity() {
                 showError(messageFor(e))
                 return@launch
             }
-            // The account exists now, so a failed avatar save shouldn't stop them from continuing.
+            // the account exists now, so a failed avatar save shouldn't stop them from continuing
             try {
                 ProfileRepository().updateProfile(avatar = avatar.value)
             } catch (e: Exception) {
@@ -123,7 +123,7 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun togglePassword(button: ImageButton) {
         val hidden = password.inputType and InputType.TYPE_TEXT_VARIATION_PASSWORD == InputType.TYPE_TEXT_VARIATION_PASSWORD
-        val font = password.typeface // Changing the input type resets it to monospace.
+        val font = password.typeface // changing the input type resets it to monospace
         password.inputType = InputType.TYPE_CLASS_TEXT or
             if (hidden) InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD else InputType.TYPE_TEXT_VARIATION_PASSWORD
         password.typeface = font
@@ -131,7 +131,7 @@ class RegisterActivity : AppCompatActivity() {
         button.contentDescription = getString(if (hidden) R.string.hide_password else R.string.show_password)
     }
 
-    // A new account has no household yet.
+    // a new account has no household yet
     private fun openApp() {
         startActivity(
             Intent(this, HouseholdSetupActivity::class.java)

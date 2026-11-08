@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import com.example.jnckitchen.MainActivity
 import com.example.jnckitchen.R
 import com.example.jnckitchen.data.CartRepository
 import com.example.jnckitchen.data.Ingredient
@@ -34,7 +35,7 @@ import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 
-// This is one recipe: its ingredients, steps and the two main buttons. (screens 9c, 9d, 9h)
+// one recipe: its ingredients, steps and the two main buttons
 class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScreen {
 
     private val recipeId by lazy { requireArguments().getString(ARG_RECIPE).orEmpty() }
@@ -74,7 +75,7 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
         render()
     }
 
-    // This checks the recipe against the fridge for the chosen number of servings.
+    // checks the recipe against the fridge for the chosen number of servings
     private fun currentMatch(): RecipeMatch? {
         val base = recipe ?: return null
         if (servings == 0) servings = base.servings.coerceAtLeast(RecipeServings.MIN_SERVINGS)
@@ -88,7 +89,7 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
 
         page.findViewById<TextView>(R.id.detail_name).text = current.name
         val photoId = requireContext().recipePhoto(current)
-        // The whole photo shows across the banner. Without one, the pot stays small in the middle.
+        // the whole photo shows across the banner, without one, the pot stays small in the middle
         if (photoId != 0) page.findViewById<ImageView>(R.id.ivRecipeImage).showRecipePhoto(photoId)
         page.findViewById<TextView>(R.id.detail_time).apply {
             text = getString(R.string.cook_minutes, current.cookingMinutes)
@@ -158,7 +159,7 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
         }
     }
 
-    // This asks who's joining before anything goes in the Shared cart. (everyone is ticked at first)
+    // asks who's joining before anything goes in the Shared cart. (everyone is ticked at first)
     private fun chooseJoiners() {
         launchAction {
             val people = People(MemberRepository().observeMembers(householdId).first())
@@ -169,7 +170,6 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
     }
 
     // joinerIds = who's joining in the Shared cart (null = the signed-in user's Personal cart)
-    // TODO: open the cart on the Shop tab after this, once that screen is built.
     private fun addMissing(joinerIds: List<String>?, paidBy: String = "") {
         val match = currentMatch() ?: return
         launchAction {
@@ -179,17 +179,18 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
             val message = if (added == 0) getString(R.string.cook_already_in_cart)
             else resources.getQuantityString(R.plurals.cook_added_count, added, added)
             Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+            (requireActivity() as MainActivity).openCart(joinerIds != null)
         }
     }
 
-    // The price starts at 0. The Shared cart can change it later.
+    // the price starts at 0, the Shared cart can change it later
     private suspend fun addMissingToSharedCart(match: RecipeMatch, joinerIds: List<String>, paidBy: String): Int {
         val lines = MissingToCart.cartLines(match, cart.observeSharedCart(householdId).first())
         lines.forEach { cart.addSharedItem(householdId, it.name, it.unitSize, it.unit, it.quantity, 0.0, joinerIds, paidBy) }
         return lines.size
     }
 
-    // This takes the food out of the fridge and keeps a copy, so the Undo button can put it back.
+    // takes the food out of the fridge and keeps a copy, so the Undo button can put it back
     private fun cooked() {
         val match = currentMatch() ?: return
         val uses = CookedPlan.uses(match, items, myId)
@@ -215,7 +216,7 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
             arguments = Bundle().apply { putString(ARG_RECIPE, recipeId) }
         }
 
-        // This writes an amount like "2 pcs" or "1.5 tbsp". (no amount = nothing, like "salt to taste")
+        // writes an amount like "2 pcs" or "1.5 tbsp". (no amount = nothing, like "salt to taste")
         private fun amountText(ingredient: Ingredient): String {
             if (ingredient.quantity <= 0) return ""
             val amount = ingredient.quantity
@@ -225,7 +226,7 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail), FullScre
     }
 }
 
-// What the last "I cooked this!" changed, for the Undo button on the next screen.
+// what the last "I cooked this!" changed, for the Undo button on the next screen
 object LastCooked {
     var householdId = ""
     var originals = emptyList<Item>()

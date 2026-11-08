@@ -28,6 +28,7 @@ import com.example.jnckitchen.ui.common.PlaceholderFragment;
 import com.example.jnckitchen.ui.cook.CookFragment;
 import com.example.jnckitchen.ui.fridge.FridgeFragment;
 import com.example.jnckitchen.ui.house.HouseFragment;
+import com.example.jnckitchen.ui.shop.CartFragment;
 import com.example.jnckitchen.ui.shop.ShopFragment;
 import com.example.jnckitchen.ui.home.HomeFragment;
 import com.example.jnckitchen.ui.home.NotificationsFragment;
@@ -43,14 +44,14 @@ public class MainActivity extends AppCompatActivity {
     public static final int FRIDGE_TAB = 1;
     public static final int COOK_TAB = 2;
     public static final int HOUSE_TAB = 4;
-    private static final int SHOP_TAB = 3;
+    public static final int SHOP_TAB = 3;
     private static final int HOME_TAB = 0;
     private static final String KEY_TAB = "current_tab";
 
     private int currentTab = HOME_TAB;
 
-    // This asks the user for the notification permission. (only needed on Android 13+)
-    // (if the user says no, the app still works, it just doesn't show notifications)
+    // asks the user for the notification permission. (only needed on Android 13+)
+    // if the user says no, the app still works, it just doesn't show notifications
     private final ActivityResultLauncher<String> notificationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
             });
@@ -58,12 +59,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Dark status bar icons, because this app always has a light look.
+        // dark status bar icons, because this app always has a light look
         EdgeToEdge.enable(this,
                 SystemBarStyle.Companion.light(Color.TRANSPARENT, Color.TRANSPARENT),
                 SystemBarStyle.Companion.light(Color.TRANSPARENT, Color.TRANSPARENT));
         setContentView(R.layout.activity_main);
-        // The green tab bar reaches the screen edges, so it pads its tabs instead of the whole page.
+        // the green tab bar reaches the screen edges, so it pads its tabs instead of the whole page
         View tabBar = findViewById(R.id.tab_bar);
         View tabRow = findViewById(R.id.tab_row);
         View container = findViewById(R.id.main_container);
@@ -93,14 +94,14 @@ public class MainActivity extends AppCompatActivity {
             updateTabBar();
         }
 
-        // This sets up the notifications when the app starts.
+        // sets up the notifications when the app starts
         setUpNotifications();
 
-        // This checks if the app was opened by tapping a notification.
+        // checks if the app was opened by tapping a notification
         handleNotificationTap(getIntent());
     }
 
-    // This runs when a notification is tapped while the app is already open.
+    // runs when a notification is tapped while the app is already open
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
@@ -114,7 +115,7 @@ public class MainActivity extends AppCompatActivity {
         outState.putInt(KEY_TAB, currentTab);
     }
 
-    // This opens a tab and closes any screens that were open on top of the old one.
+    // opens a tab and closes any screens that were open on top of the old one
     public void selectTab(int index) {
         currentTab = index;
         getSupportFragmentManager().popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
@@ -126,7 +127,6 @@ public class MainActivity extends AppCompatActivity {
         ViewCompat.requestApplyInsets(findViewById(R.id.main));
     }
 
-    // TODO: return the real screens here as they get built.
     private Fragment screenFor(int index) {
         if (index == FRIDGE_TAB) return new FridgeFragment();
         if (index == COOK_TAB) return new CookFragment();
@@ -136,7 +136,7 @@ public class MainActivity extends AppCompatActivity {
         return PlaceholderFragment.newInstance(TAB_TITLES[index]);
     }
 
-    // This lifts the selected tab and gives it the yellow background.
+    // lifts the selected tab and gives it the yellow background
     private void highlightTab() {
         float density = getResources().getDisplayMetrics().density;
         float lift = -8 * density;
@@ -146,19 +146,19 @@ public class MainActivity extends AppCompatActivity {
             boolean selected = i == currentTab;
             tab.setBackgroundResource(selected ? R.drawable.bg_tab_on : 0);
             tab.setTranslationY(selected ? lift : 0);
-            // The icon and name sit in the middle of the yellow part, above its shadow.
+            // the icon and name sit in the middle of the yellow part, above its shadow
             tab.setPadding(0, 0, 0, selected ? shadow : 0);
         }
     }
 
-    // This hides the tab bar on full screens, like Add item.
+    // hides the tab bar on full screens, like Add item
     private void updateTabBar() {
         Fragment current = getSupportFragmentManager().findFragmentById(R.id.main_container);
         findViewById(R.id.tab_bar).setVisibility(current instanceof FullScreen ? View.GONE : View.VISIBLE);
         ViewCompat.requestApplyInsets(findViewById(R.id.main));
     }
 
-    // This creates the notification channel, asks for permission, and saves the token.
+    // creates the notification channel, asks for permission, and saves the token
     private void setUpNotifications() {
         NotificationHelper.INSTANCE.createChannel(this);
 
@@ -169,16 +169,14 @@ public class MainActivity extends AppCompatActivity {
 
         MyFirebaseMessagingService.Companion.fetchAndSaveToken();
 
-        // This plans the daily cleaning check (9 AM, only reminds on the cleaning day).
+        // plans the daily cleaning check (9 AM, only reminds on the cleaning day)
         CleaningReminderWorker.Companion.schedule(this);
 
-        // This plans the daily expiry check (around 9 AM).
+        // plans the daily expiry check (around 9 AM)
         ExpiryReminderWorker.Companion.schedule(this);
     }
 
-    // This opens the right screen when a notification is tapped, and marks it as read.
-    // destination is like "fridge", "cleaning", "split" or "home". (see Destinations)
-    // This opens the screen for a notification, like the Fridge tab for "fridge".
+    // opens the screen for a notification, destination is like "fridge" or "split" (see Destinations)
     public void openDestination(String destination) {
         switch (destination) {
             case Destinations.FRIDGE: selectTab(FRIDGE_TAB); break;
@@ -192,7 +190,13 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    // This opens a screen on top of the current tab, so Back returns to the tab.
+    // opens the Personal or Shared cart on the Shop tab, like after "Add missing to cart"
+    public void openCart(boolean shared) {
+        selectTab(SHOP_TAB);
+        openOnTop(CartFragment.Companion.newInstance(shared));
+    }
+
+    // opens a screen on top of the current tab, so Back returns to the tab
     private void openOnTop(Fragment screen) {
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.main_container, screen)

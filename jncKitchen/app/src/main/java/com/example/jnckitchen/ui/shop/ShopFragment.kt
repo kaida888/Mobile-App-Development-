@@ -21,7 +21,7 @@ import com.example.jnckitchen.ui.common.withHousehold
 import com.example.jnckitchen.ui.fridge.itemCount
 import kotlinx.coroutines.flow.combine
 
-// This is the Shop tab: the way in to the two carts and Split. (screen 10a)
+// shop tab: the way in to the two carts and Split
 class ShopFragment : Fragment(R.layout.fragment_shop) {
 
     private var personal = emptyList<CartItem>()

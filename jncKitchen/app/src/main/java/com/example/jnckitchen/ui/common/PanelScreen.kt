@@ -8,8 +8,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.jnckitchen.R
 
-// Sets up a screen with the gingham background and a panel that stays clear of
-// the status bar, navigation bar and keyboard.
+// sets up a screen with the gingham background and a panel that stays clear of
+// the status bar, navigation bar and keyboard
 fun AppCompatActivity.setUpPanelScreen(layout: Int, scrollView: Int) {
     enableEdgeToEdge(
         statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),

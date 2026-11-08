@@ -5,8 +5,8 @@ import android.content.Context
 import androidx.annotation.DrawableRes
 import com.example.jnckitchen.data.Recipe
 
-// Finds a recipe's photo in res/drawable, like cheese_omelette.jpg for "Cheese omelette".
-// It tries imageUrl first (a drawable name such as "cheese_omelette"), then the recipe name. 0 = no photo.
+// finds a recipe's photo in res/drawable, like cheese_omelette.jpg for "Cheese omelette"
+// it tries imageUrl first (a drawable name such as "cheese_omelette"), then the recipe name, 0 = no photo
 @SuppressLint("DiscouragedApi")
 @DrawableRes
 fun Context.recipePhoto(recipe: Recipe): Int =
