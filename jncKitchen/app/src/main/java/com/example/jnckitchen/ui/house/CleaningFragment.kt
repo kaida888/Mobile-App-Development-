@@ -4,8 +4,10 @@ import android.graphics.Paint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -27,6 +29,7 @@ import com.example.jnckitchen.ui.common.openSheet
 import com.example.jnckitchen.ui.common.outlined
 import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
+import kotlin.random.Random
 
 // The Cleaning Duty screen: this week's kitchen tasks and who is doing them.
 class CleaningFragment : Fragment(R.layout.fragment_cleaning) {
@@ -99,6 +102,9 @@ class CleaningFragment : Fragment(R.layout.fragment_cleaning) {
             paintFlags = if (done) paintFlags or Paint.STRIKE_THRU_TEXT_FLAG else paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
         }
         row.findViewById<View>(R.id.task_tick).setOnClickListener {
+            val (doneNow, total) = CleaningSchedule.progress(tasks, System.currentTimeMillis())
+            // Ticking the last open task makes confetti.
+            if (!done && doneNow == total - 1) confetti()
             launchAction { repository.setDone(householdId, task.id, !done) }
         }
 
@@ -126,6 +132,29 @@ class CleaningFragment : Fragment(R.layout.fragment_cleaning) {
             addView(avatar, LinearLayout.LayoutParams(context.dp(32f), context.dp(32f)).apply {
                 if (index > 0) marginStart = -context.dp(10f)
             })
+        }
+    }
+
+    // A short burst of coloured pieces falling over the screen.
+    private fun confetti() {
+        val root = requireActivity().findViewById<ViewGroup>(android.R.id.content)
+        val colors = listOf(R.color.butter, R.color.pistachio, R.color.sky, R.color.blush, R.color.lavender)
+        val width = root.width.coerceAtLeast(1)
+        repeat(28) { index ->
+            val piece = View(requireContext())
+            piece.background = requireContext().outlined(colors[index % colors.size], strokeDp = 1.5f, radiusDp = 3f)
+            val size = requireContext().dp(10f + Random.nextInt(6))
+            root.addView(piece, FrameLayout.LayoutParams(size, (size * 1.4f).toInt()))
+            piece.x = Random.nextInt(width).toFloat()
+            piece.y = -size * 2f
+            piece.rotation = Random.nextInt(360).toFloat()
+            piece.animate()
+                .translationY(root.height + size * 2f)
+                .rotationBy(360f + Random.nextInt(360))
+                .setStartDelay(Random.nextLong(250))
+                .setDuration(1400L + Random.nextLong(600))
+                .withEndAction { root.removeView(piece) }
+                .start()
         }
     }
 

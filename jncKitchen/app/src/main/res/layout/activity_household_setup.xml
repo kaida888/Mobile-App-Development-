@@ -150,6 +150,19 @@
                 android:layout_weight="1"
                 android:minHeight="@dimen/space_24" />
 
+            <!-- Lets people with no household switch to another account. -->
+            <TextView
+                android:id="@+id/setup_log_out"
+                style="@style/Text.Datou.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:paddingStart="@dimen/space_16"
+                android:paddingEnd="@dimen/space_16"
+                android:text="@string/house_log_out" />
+
         </LinearLayout>
     </ScrollView>
 </FrameLayout>

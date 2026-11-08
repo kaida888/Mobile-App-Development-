@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.jnckitchen.R
 import com.example.jnckitchen.data.AuthRepository
+import com.example.jnckitchen.ui.auth.LoginActivity
 import com.example.jnckitchen.ui.common.setUpPanelScreen
 import kotlinx.coroutines.launch
 
@@ -19,6 +20,13 @@ class HouseholdSetupActivity : AppCompatActivity() {
 
         findViewById<android.view.View>(R.id.setup_create).setOnClickListener {
             startActivity(Intent(this, CreateHouseholdActivity::class.java))
+        }
+        findViewById<android.view.View>(R.id.setup_log_out).setOnClickListener {
+            AuthRepository().signOut()
+            startActivity(
+                Intent(this, LoginActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            )
         }
         findViewById<android.view.View>(R.id.setup_join).setOnClickListener {
             startActivity(Intent(this, JoinHouseholdActivity::class.java))
