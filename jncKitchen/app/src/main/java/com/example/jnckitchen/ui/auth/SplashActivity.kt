@@ -18,8 +18,8 @@ import com.example.jnckitchen.ui.common.outlinedCircle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// The first screen: the mascot and the app name. New people tap to continue to Login.
-// People who are already signed in go on by themselves after a moment.
+// the first screen: the mascot and the app name, new people tap to continue to Login
+// people who are already signed in go on by themselves after a moment
 class SplashActivity : AppCompatActivity() {
 
     private var opened = false
@@ -52,7 +52,7 @@ class SplashActivity : AppCompatActivity() {
         }
     }
 
-    // Three coloured dots that bounce one after another.
+    // three coloured dots that bounce one after another
     private fun bounceDots(row: LinearLayout) {
         listOf(R.color.pistachio, R.color.blush, R.color.butter).forEachIndexed { index, color ->
             val dot = View(this)
@@ -68,7 +68,7 @@ class SplashActivity : AppCompatActivity() {
         }
     }
 
-    // Login sends signed-in people straight on to the app.
+    // login sends signed-in people straight on to the app
     private fun next() {
         if (opened) return
         opened = true

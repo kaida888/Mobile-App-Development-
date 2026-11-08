@@ -18,9 +18,9 @@ import androidx.core.view.isVisible
 import com.example.jnckitchen.R
 import com.example.jnckitchen.util.ImageUtils
 
-// Choose a profile picture: your letter with a colour, a food avatar, or a gallery photo.
+// choose a profile picture: your letter with a colour, a food avatar, or a gallery photo
 // value gives the text to save in User.avatar:
-// "avatar_carrot", "avatar_letter_F9CEDC", or a compressed photo.
+// "avatar_carrot", "avatar_letter_F9CEDC", or a compressed photo
 class AvatarPicker @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
@@ -56,7 +56,7 @@ class AvatarPicker @JvmOverloads constructor(
         render()
     }
 
-    // On narrow phones the circles shrink so all the tiles still fit in one row.
+    // on narrow phones the circles shrink so all the tiles still fit in one row
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val perTile = MeasureSpec.getSize(widthMeasureSpec) / tiles.size
         val size = minOf(dp(40), perTile - dp(2))
@@ -71,7 +71,7 @@ class AvatarPicker @JvmOverloads constructor(
         letterView.text = name.trim().take(1).uppercase().ifEmpty { "N" }
     }
 
-    // Shows a saved User.avatar as the current choice.
+    // shows a saved User.avatar as the current choice
     fun setValue(avatar: String) {
         val key = avatar.removePrefix("avatar_")
         when {
@@ -106,7 +106,7 @@ class AvatarPicker @JvmOverloads constructor(
 
         letterView.apply {
             gravity = Gravity.CENTER
-            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18f) // Part of the picture, so it ignores font scale.
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18f) // part of the picture, so it ignores font scale
             typeface = ResourcesCompat.getFont(context, R.font.nunito_bold)
             setTextColor(cocoa)
             text = "N"

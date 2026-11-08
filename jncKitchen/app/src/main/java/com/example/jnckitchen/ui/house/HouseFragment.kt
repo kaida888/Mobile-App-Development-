@@ -41,7 +41,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// The House tab: your profile, the household members and the cleaning progress.
+// the House tab: your profile, the household members and the cleaning progress
 class HouseFragment : Fragment(R.layout.fragment_house) {
 
     private var me = User()
@@ -50,7 +50,7 @@ class HouseFragment : Fragment(R.layout.fragment_house) {
     private var onPhotoPicked: ((String) -> Unit)? = null
 
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri == null) return@registerForActivityResult // The user cancelled.
+        if (uri == null) return@registerForActivityResult // the user cancelled
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val photo = withContext(Dispatchers.IO) {
@@ -119,7 +119,7 @@ class HouseFragment : Fragment(R.layout.fragment_house) {
 
         val rows = view.findViewById<LinearLayout>(R.id.house_member_rows)
         rows.removeAllViews()
-        // You come first, then everyone else by name.
+        // you come first, then everyone else by name
         members.sortedWith(compareBy({ it.id != me.id }, { it.name.lowercase() })).forEach { member ->
             rows.addView(memberRow(member, rows))
         }
@@ -152,12 +152,12 @@ class HouseFragment : Fragment(R.layout.fragment_house) {
             }
             val list = sheet.findViewById<LinearLayout>(R.id.status_choices)
             list.showChoices(choices, 3, { it == me.status }) { id ->
-                // Tapping your current status clears it.
+                // tapping your current status clears it
                 val next = if (id == me.status) "" else id
                 launchAction { MemberRepository().setStatus(next) }
                 dialog.dismiss()
             }
-            // Taller than the shared choice buttons, so the icons have room.
+            // taller than the shared choice buttons, so the icons have room
             val gap = list.context.dp(12f)
             list.children.forEach { row ->
                 (row as ViewGroup).children.forEach { it.setPadding(0, gap, 0, gap) }

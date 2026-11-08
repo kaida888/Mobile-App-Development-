@@ -16,8 +16,8 @@ import androidx.core.view.isVisible
 import com.example.jnckitchen.R
 import com.example.jnckitchen.util.ImageUtils
 
-// Shows a saved User.avatar: "avatar_carrot", "avatar_letter_F9CEDC", or a compressed photo.
-// Anything empty or unknown falls back to the first letter of the name.
+// shows a saved User.avatar: "avatar_carrot", "avatar_letter_F9CEDC", or a compressed photo
+// anything empty or unknown falls back to the first letter of the name
 class AvatarView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
@@ -72,7 +72,7 @@ class AvatarView @JvmOverloads constructor(
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        letter.setTextSize(TypedValue.COMPLEX_UNIT_PX, h * 0.42f) // Part of the picture, so it ignores font scale.
+        letter.setTextSize(TypedValue.COMPLEX_UNIT_PX, h * 0.42f) // part of the picture, so it ignores font scale
     }
 
     private companion object {

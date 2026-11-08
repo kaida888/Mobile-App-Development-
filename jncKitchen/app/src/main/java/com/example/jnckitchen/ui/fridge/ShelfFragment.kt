@@ -20,7 +20,7 @@ import com.example.jnckitchen.ui.common.showAvatar
 import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 
-// This is one shelf: a member's, the Shared one, or one category. (screens 8b, 8d, 8f, 8j)
+// one shelf: a member's, the Shared one, or one category
 class ShelfFragment : Fragment(R.layout.fragment_shelf) {
 
     private val ownerId by lazy { arguments?.getString(ARG_OWNER) }
@@ -55,7 +55,7 @@ class ShelfFragment : Fragment(R.layout.fragment_shelf) {
     }
 
     private fun render() {
-        if (view == null) return   // (the Filter sheet can still be open after this screen has closed)
+        if (view == null) return // the Filter sheet can still be open after this screen has closed
         val page = requireView()
         val onShelf = category?.let { cat -> items.filter { it.category == cat } }
             ?: items.filter { it.ownerId == ownerId }

@@ -26,11 +26,13 @@ import com.example.jnckitchen.data.Recipe
 import com.example.jnckitchen.data.RecipeRepository
 import com.example.jnckitchen.data.User
 import com.example.jnckitchen.expenses.ExpenseCalculator
+import com.example.jnckitchen.notifications.ExpiryChecker
 import com.example.jnckitchen.suggestion.RecipeMatcher
 import com.example.jnckitchen.ui.common.AvatarView
 import com.example.jnckitchen.ui.common.Choice
 import com.example.jnckitchen.ui.common.dp
 import com.example.jnckitchen.ui.common.launchAction
+import com.example.jnckitchen.ui.common.money
 import com.example.jnckitchen.ui.common.openScreen
 import com.example.jnckitchen.ui.common.openSheet
 import com.example.jnckitchen.ui.common.outlined
@@ -45,10 +47,10 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.util.Calendar
-import java.util.concurrent.TimeUnit
+import java.util.TimeZone
 import com.example.jnckitchen.MainActivity
 
-// The Home tab: a greeting, food to use up, recipes to cook and this week's money and chores.
+// the Home tab: a greeting, food to use up, recipes to cook and this week's money and chores
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private var myId = ""
@@ -86,7 +88,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                         getString(R.string.notifications_open, count)
                 }
             } catch (e: Exception) {
-                // The bell still opens the page without a count.
+                // the bell still opens the page without a count
             }
         }
 
@@ -137,7 +139,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             if (left == 0) getString(R.string.home_no_tasks) else getString(R.string.home_your_tasks, left)
     }
 
-    // Up to four overlapping member pictures beside the household name, then "+2" for the rest.
+    // up to four overlapping member pictures beside the household name, then "+2" for the rest
     private fun showAvatars(row: LinearLayout, members: List<User>) {
         row.removeAllViews()
         val size = row.context.dp(32f)
@@ -158,7 +160,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
-    // The "Who's home" sheet: everyone's status, and you can change yours here too.
+    // the "Who's home" sheet: everyone's status, and you can change yours here too
     private fun openWhosHome() {
         requireContext().openSheet(R.layout.sheet_home_who) { sheet, dialog ->
             val list = sheet.findViewById<LinearLayout>(R.id.who_members)
@@ -189,14 +191,16 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
-    // Food that expires within three days, soonest first.
+    // my shelf and shared food that expires in 3 days or less, soonest first
     private fun renderItems(list: LinearLayout, items: List<Item>) {
         list.removeAllViews()
+        val now = System.currentTimeMillis()
         val soon = items
-            .mapNotNull { item -> item.expiryDate?.let { item to daysLeft(it.toDate().time) } }
+            .filter { it.ownerId.isEmpty() || it.ownerId == myId }
+            .mapNotNull { item -> ExpiryChecker.daysLeft(item, now, TimeZone.getDefault())?.let { item to it } }
             .filter { it.second <= 3 }
             .sortedBy { it.second }
-            .take(5)
+            .take(3)
         if (soon.isEmpty()) return list.addEmpty(R.string.home_nothing_soon)
 
         soon.forEach { (item, days) ->
@@ -205,9 +209,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             row.findViewById<TextView>(R.id.home_item_when).apply {
                 text = when {
                     days < 0 -> getString(R.string.home_expired)
-                    days == 0L -> getString(R.string.home_today)
-                    days == 1L -> getString(R.string.home_tomorrow)
-                    else -> getString(R.string.home_in_days, days.toInt())
+                    days == 0 -> getString(R.string.home_today)
+                    days == 1 -> getString(R.string.home_tomorrow)
+                    else -> getString(R.string.home_in_days, days)
                 }
                 background = context.outlined(if (days < 0) R.color.coral else R.color.soon, radiusDp = 14f)
             }
@@ -215,7 +219,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
-    // The best recipes for what is in the fridge, as cards you swipe sideways (same matching as the Cook tab).
+    // the best recipes for what is in the fridge, as cards you swipe sideways (same matching as the Cook tab)
     private fun renderRecipes(list: LinearLayout, items: List<Item>, recipes: List<Recipe>) {
         list.removeAllViews()
         val matches = RecipeMatcher.suggestRecipes(items, recipes, myId).take(6)
@@ -225,7 +229,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             val recipe = match.recipe
             val card = LayoutInflater.from(requireContext()).inflate(R.layout.item_home_recipe, list, false)
             card.findViewById<View>(R.id.home_recipe_photo_box).apply {
-                // Rounds the photo's top corners to match the card.
+                // rounds the photo's top corners to match the card
                 clipToOutline = true
                 outlineProvider = object : ViewOutlineProvider() {
                     override fun getOutline(view: View, outline: Outline) {
@@ -242,8 +246,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             card.findViewById<TextView>(R.id.home_recipe_name).text = recipe.name
 
             card.findViewById<TextView>(R.id.home_recipe_info).text =
-                getString(R.string.home_ingredients, match.have.size, recipe.ingredients.size)
-            // Kept but invisible when nothing is missing, so every card stays the same height.
+                getString(R.string.home_ingredients, match.foundCount, match.totalCount)
+            // kept but invisible when nothing is missing, so every card stays the same height
             val missing = (match.missing + match.notEnough).map { it.name }
             card.findViewById<TextView>(R.id.home_recipe_missing).apply {
                 text = getString(R.string.home_missing, missing.joinToString(", "))
@@ -263,18 +267,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val pad = context.dp(16f)
         empty.setPadding(pad, pad, pad, pad)
         addView(empty)
-    }
-
-    // Shows 24.0 as ¥24 and 25.5 as ¥25.50.
-    private fun money(amount: Double): String =
-        if (amount % 1.0 == 0.0) "¥${amount.toLong()}" else "¥" + String.format("%.2f", amount)
-
-    // Counts whole days from today, so something expiring tonight is "Today".
-    private fun daysLeft(expiry: Long): Long {
-        val today = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-        }.timeInMillis
-        return Math.floorDiv(expiry - today, TimeUnit.DAYS.toMillis(1))
     }
 
     private fun greeting(): Int = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {

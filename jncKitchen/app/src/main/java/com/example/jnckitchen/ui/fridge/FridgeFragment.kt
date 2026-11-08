@@ -27,7 +27,7 @@ import com.example.jnckitchen.ui.common.showAvatar
 import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 
-// This is the Fridge tab: the shelves, the other views, and search. (screens 8a, 8e, 8g, 8h, 8i)
+// fridge tab: the shelves, the other views, and search
 class FridgeFragment : Fragment(R.layout.fragment_fridge) {
 
     private val filter = FridgeFilter()
@@ -88,7 +88,7 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
     }
 
     private fun render() {
-        if (view == null) return   // (the Filter sheet can still be open after this screen has closed)
+        if (view == null) return // the Filter sheet can still be open after this screen has closed
         val context = requireContext()
         val visible = filter.apply(items)
         val sub = context.itemCount(visible.size)
@@ -130,7 +130,7 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
     }
 
     private fun showCategories() {
-        // (no category ticked means all of them, like FridgeShelves.filterByCategories)
+        // no category ticked means all of them, like FridgeShelves.filterByCategories
         val chosen = FridgeCategories.IDS.filter { filter.categories.isEmpty() || it in filter.categories }
         val shelves = shelvesBox()
         chosen.forEach { category ->
@@ -145,7 +145,7 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
         }
     }
 
-    // This is the light blue box that holds the shelves.
+    // light blue box that holds the shelves
     private fun shelvesBox(): LinearLayout {
         val pad = requireContext().dp(16f)
         return LinearLayout(requireContext()).apply {
@@ -162,7 +162,7 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
         icon.visibility = View.VISIBLE
     }
 
-    // This adds one shelf, with up to 4 stickers and a coloured plank under them.
+    // adds one shelf, with up to 4 stickers and a coloured plank under them
     private fun LinearLayout.addShelfRow(
         title: String,
         plank: Int,
@@ -182,11 +182,11 @@ class FridgeFragment : Fragment(R.layout.fragment_fridge) {
             if (shelfItems.isEmpty()) "" else "· ${context.itemCount(shown.size)}"
         row.findViewById<View>(R.id.shelf_plank).background = context.outlined(plank, strokeDp = 2f, radiusDp = 0f)
 
-        // The dot warns when something on the shelf is about to expire.
+        // the dot warns when something on the shelf is about to expire
         val days = shown.mapNotNull { daysLeft(it) }.minOrNull()
         if (days != null && shown.any { isExpiringSoon(it) }) {
             row.findViewById<View>(R.id.shelf_dot).apply {
-                background = context.outlinedCircle(if (days <= 1) R.color.coral else R.color.soon)
+                background = context.outlinedCircle(if (days <= 0) R.color.coral else R.color.soon)
                 visibility = View.VISIBLE
             }
         }

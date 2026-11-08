@@ -61,7 +61,7 @@ class JoinHouseholdActivity : AppCompatActivity() {
         val code = input.text.toString()
         boxes.forEachIndexed { index, box ->
             box.text = code.getOrNull(index)?.uppercaseChar()?.toString().orEmpty()
-            box.isSelected = index == code.length // The next box to fill in.
+            box.isSelected = index == code.length // the next box to fill in
             box.isEnabled = index <= code.length
         }
         findViewById<View>(R.id.join_boxes_area).contentDescription =
@@ -99,7 +99,7 @@ class JoinHouseholdActivity : AppCompatActivity() {
         }
     }
 
-    // The code is checked by joining, so this shows the household after joining.
+    // the code is checked by joining, so this shows the household after joining
     private fun showJoined(household: HouseholdId) {
         joined = true
         getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(input.windowToken, 0)

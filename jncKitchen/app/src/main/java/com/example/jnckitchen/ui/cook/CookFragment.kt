@@ -33,7 +33,7 @@ import com.example.jnckitchen.ui.common.showRecipePhoto
 import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 
-// This is the Cook tab: the recipe list, search and filter. (screens 9a, 9b, 9f, 9g)
+// cook tab: the recipe list, search and filter
 class CookFragment : Fragment(R.layout.fragment_cook) {
 
     private var recipes = emptyList<Recipe>()
@@ -62,7 +62,7 @@ class CookFragment : Fragment(R.layout.fragment_cook) {
     }
 
     private fun render() {
-        if (view == null) return   // (the Filter sheet can still be open after this screen has closed)
+        if (view == null) return // the Filter sheet can still be open after this screen has closed
         val page = requireView()
         val matches = RecipeMatcher.suggestRecipes(items, recipes, myId)
         val shown = RecipeFilter.searchRecipes(RecipeFilter.filterRecipes(matches, categories, browseAll), query)
@@ -103,7 +103,7 @@ class CookFragment : Fragment(R.layout.fragment_cook) {
 
         card.findViewById<View>(R.id.recipe_photo).apply {
             setBackgroundResource(R.drawable.bg_recipe_photo)
-            // Rounds the photo's top corners to match the card.
+            // rounds the photo's top corners to match the card
             clipToOutline = true
             outlineProvider = object : ViewOutlineProvider() {
                 override fun getOutline(view: View, outline: Outline) {
@@ -124,7 +124,7 @@ class CookFragment : Fragment(R.layout.fragment_cook) {
             visibility = if (recipe.cookingMinutes > 0) View.VISIBLE else View.GONE
         }
 
-        // The pill fills up as you have more of the ingredients. (green when you have them all)
+        // the pill fills up as you have more of the ingredients. (green when you have them all)
         val pill = card.findViewById<View>(R.id.recipe_pill)
         val fill = card.findViewById<View>(R.id.recipe_pill_fill)
         pill.background = context.outlined(R.color.card, strokeDp = 2f, radiusDp = 12f)

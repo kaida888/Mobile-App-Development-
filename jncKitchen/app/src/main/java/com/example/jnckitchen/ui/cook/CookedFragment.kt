@@ -12,7 +12,7 @@ import com.example.jnckitchen.ui.common.goBack
 import com.example.jnckitchen.ui.common.launchAction
 import com.example.jnckitchen.ui.common.outlined
 
-// This is the success screen after "I cooked this!". (screen 9e)
+// success screen after "I cooked this!"
 class CookedFragment : Fragment(R.layout.fragment_cooked) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Text. Titles use Baloo 2; everything else gets Nunito from the theme. -->
+    <!-- text, titles use Baloo 2, everything else gets Nunito from the theme -->
     <style name="Text.Datou" parent="">
         <item name="android:textColor">@color/cocoa</item>
     </style>
@@ -41,7 +41,7 @@
         <item name="android:paddingBottom">4dp</item>
     </style>
 
-    <!-- Fields: wrap an icon and an Input in an InputRow. -->
+    <!-- fields: wrap an icon and an Input in an InputRow -->
     <style name="Widget.Datou.InputRow" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -67,7 +67,7 @@
         <item name="android:textSize">16sp</item>
     </style>
 
-    <!-- Buttons -->
+    <!-- buttons -->
     <style name="Widget.Datou.Button.Primary" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

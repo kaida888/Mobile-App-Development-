@@ -9,7 +9,7 @@ import androidx.core.view.updateLayoutParams
 import com.example.jnckitchen.R
 import java.util.Locale
 
-// This writes money like the prototype. (96.0 -> "¥96", 12.5 -> "¥12.50")
+// writes money like the prototype. (96.0 -> "¥96", 12.5 -> "¥12.50")
 fun money(amount: Double): String =
     if (Math.round(amount * 100) % 100 == 0L) "¥${Math.round(amount)}"
     else String.format(Locale.US, "¥%.2f", amount)
@@ -18,7 +18,7 @@ private fun People.choices() = all.map {
     Choice(it.id, it.name, avatarName = it.name, avatarColor = color(it.id), onColor = R.color.butter)
 }
 
-// The choice buttons for "Who's joining?". Everyone in the household can be picked.
+// the choice buttons for "Who's joining?", everyone in the household can be picked
 fun LinearLayout.showJoiners(people: People, joining: MutableSet<String>, onChange: () -> Unit = {}) {
     showChoices(people.choices(), 3, { it in joining }) {
         if (!joining.remove(it)) joining.add(it)
@@ -26,13 +26,13 @@ fun LinearLayout.showJoiners(people: People, joining: MutableSet<String>, onChan
     }
 }
 
-// The choice buttons for "Paid by". Only one person can be picked.
+// the choice buttons for "Paid by", only one person can be picked
 fun LinearLayout.showPayer(people: People, payer: () -> String, onPick: (String) -> Unit) {
     showChoices(people.choices(), 3, { it == payer() }, onPick)
 }
 
-// This is the small "Paid by" and "Who's joining?" sheet. It never goes past half the screen.
-// (a long member list scrolls inside it)
+// small "Paid by" and "Who's joining?" sheet, it never goes past half the screen
+// a long member list scrolls inside it
 fun Context.openJoinersSheet(
     people: People,
     startJoiners: Collection<String>,

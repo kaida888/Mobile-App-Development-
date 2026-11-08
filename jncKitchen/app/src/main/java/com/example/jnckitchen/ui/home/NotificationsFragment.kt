@@ -24,7 +24,7 @@ import com.example.jnckitchen.ui.common.outlinedCircle
 import com.example.jnckitchen.ui.house.EditHouseholdFragment
 import kotlinx.coroutines.launch
 
-// The Notifications page: today's and earlier notifications. Tapping one opens its screen.
+// the Notifications page: today's and earlier notifications, tapping one opens its screen
 class NotificationsFragment : Fragment(R.layout.fragment_notifications) {
 
     private val repository = NotificationRepository()

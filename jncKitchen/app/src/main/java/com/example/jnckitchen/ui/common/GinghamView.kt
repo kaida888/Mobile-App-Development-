@@ -8,7 +8,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import com.example.jnckitchen.R
 
-// The pink gingham background used behind the app's panels.
+// the pink gingham background used behind the app's panels
 class GinghamView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null

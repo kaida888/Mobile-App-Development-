@@ -20,7 +20,7 @@ import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 
 private const val MIN_PASSWORD = 8
 
-// Edit your name, picture and password. pickPhoto opens the gallery and hands back a compressed photo.
+// edit your name, picture and password, pickPhoto opens the gallery and hands back a compressed photo
 fun Fragment.openEditProfile(me: User, pickPhoto: ((String) -> Unit) -> Unit) {
     requireContext().openSheet(R.layout.sheet_edit_profile) { sheet, dialog ->
         dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
@@ -40,7 +40,7 @@ fun Fragment.openEditProfile(me: User, pickPhoto: ((String) -> Unit) -> Unit) {
         preview.bind(avatar, me.name)
         name.setText(me.name)
 
-        // Google accounts have no password to change.
+        // Google accounts have no password to change
         sheet.findViewById<View>(R.id.edit_password_section).isVisible =
             FirebaseAuth.getInstance().currentUser?.providerData.orEmpty()
                 .any { it.providerId == EmailAuthProvider.PROVIDER_ID }
@@ -76,7 +76,7 @@ fun Fragment.openEditProfile(me: User, pickPhoto: ((String) -> Unit) -> Unit) {
             save.isEnabled = false
             launchAction {
                 try {
-                    // The password goes first, so a wrong one saves nothing.
+                    // the password goes first, so a wrong one saves nothing
                     if (changingPassword) ProfileRepository().changePassword(currentText, newText)
                     ProfileRepository().updateProfile(nameText, avatar)
                     if (changingPassword) {

@@ -11,7 +11,7 @@ import com.example.jnckitchen.ui.auth.LoginActivity
 import com.example.jnckitchen.ui.common.setUpPanelScreen
 import kotlinx.coroutines.launch
 
-// People without a household choose here: create one, or join with a code.
+// people without a household choose here: create one, or join with a code
 class HouseholdSetupActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,7 +36,7 @@ class HouseholdSetupActivity : AppCompatActivity() {
             val name = try {
                 AuthRepository().getCurrentUser()?.name.orEmpty()
             } catch (e: Exception) {
-                "" // The greeting still works without a name.
+                "" // the greeting still works without a name
             }
             if (name.isNotBlank()) {
                 findViewById<TextView>(R.id.setup_title).text = getString(R.string.setup_title_name, name.trim())

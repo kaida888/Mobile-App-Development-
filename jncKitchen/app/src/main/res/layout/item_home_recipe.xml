@@ -29,7 +29,7 @@
         android:layout_height="3dp"
         android:background="@color/cocoa" />
 
-    <!-- Every line is one line tall, so all cards are the same size. -->
+    <!-- every line is one line tall, so all cards are the same size -->
     <TextView
         android:id="@+id/home_recipe_name"
         style="@style/Text.Datou.Name"
@@ -51,7 +51,7 @@
         android:layout_marginEnd="@dimen/space_16"
         android:singleLine="true" />
 
-    <!-- A long list fades out at the end. The full list is on the recipe page. -->
+    <!-- a long list fades out at the end, the full list is on the recipe page -->
     <TextView
         android:id="@+id/home_recipe_missing"
         style="@style/Text.Datou.Sub"

@@ -38,7 +38,7 @@ import com.example.jnckitchen.ui.common.showPayer
 import com.example.jnckitchen.ui.common.withHousehold
 import kotlinx.coroutines.flow.combine
 
-// This is the Personal cart or the Shared cart. (screens 10b, 10c, 10d, 10g)
+// personal cart or the Shared cart
 class CartFragment : Fragment(R.layout.fragment_cart) {
 
     private val shared by lazy { requireArguments().getBoolean(ARG_SHARED) }
@@ -48,8 +48,8 @@ class CartFragment : Fragment(R.layout.fragment_cart) {
     private var people = People(emptyList())
     private var householdId = ""
     private var myId = ""
-    private val notNow = mutableSetOf<String>()   // The items where "Not now" was tapped
-    private var savePrice: (() -> Unit)? = null   // Saves the price being typed (null = no price is being typed)
+    private val notNow = mutableSetOf<String>() // the items where "Not now" was tapped
+    private var savePrice: (() -> Unit)? = null // saves the price being typed (null = no price is being typed)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -87,7 +87,7 @@ class CartFragment : Fragment(R.layout.fragment_cart) {
     private fun render() {
         val page = view ?: return
         val context = requireContext()
-        // (the list stays still while a price is being typed, so the keyboard doesn't close)
+        // the list stays still while a price is being typed, so the keyboard doesn't close
         if (savePrice == null) {
             val list = page.findViewById<LinearLayout>(R.id.cart_list)
             list.removeAllViews()
@@ -135,7 +135,7 @@ class CartFragment : Fragment(R.layout.fragment_cart) {
         }
         row.findViewById<TextView>(R.id.row_amount).text = amountText(item)
 
-        // After it's ticked: ask about the fridge, or wait for a tap after "Not now".
+        // after it's ticked: ask about the fridge, or wait for a tap after "Not now"
         val waiting = item.id in CartMath.waitingForFridge(items).map { it.id }
         val asking = waiting && item.id !in notNow
         row.findViewById<View>(R.id.row_prompt).visibility = if (asking) View.VISIBLE else View.GONE
@@ -194,7 +194,7 @@ class CartFragment : Fragment(R.layout.fragment_cart) {
         addView(row)
     }
 
-    // This turns the price on a row into a small box to type in. (the price for one item)
+    // turns the price on a row into a small box to type in. (the price for one item)
     private fun editPrice(row: View, item: CartItem) {
         savePrice?.invoke()
         val priceText = row.findViewById<View>(R.id.row_price)
@@ -271,7 +271,7 @@ class CartFragment : Fragment(R.layout.fragment_cart) {
         }
     }
 
-    // This shows the small message with the Undo button above the list.
+    // shows the small message with the Undo button above the list
     private fun showNote(message: String, undo: suspend () -> Unit) {
         val page = view ?: return
         val note = page.findViewById<View>(R.id.cart_note)
@@ -308,7 +308,7 @@ class CartFragment : Fragment(R.layout.fragment_cart) {
                 sheet.findViewById<View>(R.id.add_cart_own_unit_row).visibility = if (it == OTHER_UNIT) View.VISIBLE else View.GONE
             }
 
-            // This is the line that says what each person pays.
+            // line that says what each person pays
             fun showResult() {
                 val total = (price.text.toString().toDoubleOrNull() ?: 0.0) * (quantity.text.toString().toIntOrNull() ?: 0)
                 result.text = when (joining.size) {
@@ -366,7 +366,7 @@ class CartFragment : Fragment(R.layout.fragment_cart) {
             arguments = Bundle().apply { putBoolean(ARG_SHARED, shared) }
         }
 
-        // This writes the size of one item, like "500 ml". (the quantity has its own buttons)
+        // writes the size of one item, like "500 ml". (the quantity has its own buttons)
         private fun amountText(item: CartItem): String =
             FridgeShelves.amountText(com.example.jnckitchen.data.Item(unitSize = item.unitSize, unit = item.unit, quantity = 1.0))
     }

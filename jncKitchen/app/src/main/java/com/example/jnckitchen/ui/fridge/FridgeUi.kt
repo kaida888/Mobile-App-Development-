@@ -27,10 +27,10 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-// How the Fridge screen lists the items.
+// how the Fridge screen lists the items
 enum class FridgeView { MEMBER, CATEGORY, EXPIRING }
 
-// What the Filter sheet has chosen.
+// what the Filter sheet has chosen
 class FridgeFilter {
     var view = FridgeView.MEMBER
     var expiringFirst = true
@@ -67,10 +67,10 @@ fun categoryIcon(category: String): Int = when (category) {
 
 fun formatDate(date: Date): String = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(date)
 
-// This gives the days until an item expires, counted in whole days. (null = no expiry date)
+// gives the days until an item expires, counted in whole days. (null = no expiry date)
 fun daysLeft(item: Item): Int? = ExpiryChecker.daysLeft(item, System.currentTimeMillis(), TimeZone.getDefault())
 
-// (expired food counts too, it needs someone to look at it)
+// expired food counts too, it needs someone to look at it
 fun isExpiringSoon(item: Item): Boolean {
     val status = ExpiryChecker.labelFor(item, System.currentTimeMillis()).status
     return status != ExpiryStatus.FRESH && status != ExpiryStatus.NO_DATE
@@ -85,20 +85,17 @@ fun Context.expiryLabel(item: Item): String {
     }
 }
 
-// Red for today or expired, orange for 2 or 3 days, green for later.
+// red for today or expired, orange for 1 to 3 days, green for later (same as ExpiryChecker)
 @ColorRes
-fun expiryColor(item: Item): Int {
-    val days = daysLeft(item) ?: return R.color.pistachio
-    return when {
-        days <= 1 -> R.color.coral
-        isExpiringSoon(item) -> R.color.soon
-        else -> R.color.pistachio
-    }
+fun expiryColor(item: Item): Int = when (ExpiryChecker.labelFor(item, System.currentTimeMillis()).status) {
+    ExpiryStatus.EXPIRED, ExpiryStatus.TODAY -> R.color.coral
+    ExpiryStatus.SOON -> R.color.soon
+    else -> R.color.pistachio
 }
 
 fun Context.itemCount(count: Int): String = resources.getQuantityString(R.plurals.fridge_items, count, count)
 
-// This adds one item card to a list. (the owner tag is only shown on lists that mix shelves)
+// adds one item card to a list. (the owner tag is only shown on lists that mix shelves)
 fun LinearLayout.addItemCard(item: Item, people: People?, onTap: (Item) -> Unit) {
     val card = LayoutInflater.from(context).inflate(R.layout.item_fridge_card, this, false)
     val line = item.boughtDate?.let {
@@ -122,7 +119,7 @@ fun LinearLayout.addItemCard(item: Item, people: People?, onTap: (Item) -> Unit)
     addView(card)
 }
 
-// This adds a message in the middle of a list.
+// adds a message in the middle of a list
 fun LinearLayout.addMessage(text: String) {
     val message = TextView(context, null, 0, R.style.Text_Datou_Body).apply {
         this.text = text
@@ -132,7 +129,7 @@ fun LinearLayout.addMessage(text: String) {
     addView(message)
 }
 
-// The drawing for a food item on a shelf. Each category has its own one.
+// the drawing for a food item on a shelf, each category has its own one
 @DrawableRes
 private fun stickerArt(category: String): Int = when (category) {
     "vegetables" -> R.drawable.food_vegetables
@@ -143,14 +140,14 @@ private fun stickerArt(category: String): Int = when (category) {
     else -> R.drawable.food_other
 }
 
-// This makes the small picture of a food item on a shelf.
+// makes the small picture of a food item on a shelf
 fun Context.sticker(item: Item): ImageView = ImageView(this).apply {
     setImageResource(stickerArt(item.category))
     contentDescription = item.name
     layoutParams = LinearLayout.LayoutParams(dp(44f), dp(44f)).apply { marginEnd = dp(8f) }
 }
 
-// This opens the Filter sheet. The list updates straight away when something is tapped.
+// opens the Filter sheet, the list updates straight away when something is tapped
 fun Context.openFridgeFilter(
     filter: FridgeFilter,
     showView: Boolean,
@@ -197,7 +194,7 @@ fun Context.openFridgeFilter(
     }
 }
 
-// This draws the Filter button, coloured in when a filter is on.
+// draws the Filter button, coloured in when a filter is on
 fun View.showFilterChip(active: Boolean) {
     setBackgroundResource(if (active) R.drawable.bg_button_blush else R.drawable.bg_button_white)
 }

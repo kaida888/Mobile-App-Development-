@@ -5,11 +5,11 @@ import com.example.jnckitchen.notifications.ExpiryChecker
 import com.example.jnckitchen.suggestion.RecipeMatch
 import com.example.jnckitchen.suggestion.RecipeMatcher
 
-// This is one fridge item that changes after cooking. (newQuantity 0 = it's used up)
+// one fridge item that changes after cooking. (newQuantity 0 = it's used up)
 data class FridgeUse(val item: Item, val newQuantity: Double)
 
-// This works out what "I cooked this!" takes out of the fridge.
-// It doesn't connect to Firebase, so it can be tested on the computer.
+// works out what "I cooked this!" takes out of the fridge
+// it doesn't connect to Firebase, so it can be tested on the computer
 object CookedPlan {
 
     fun uses(
@@ -18,25 +18,25 @@ object CookedPlan {
         myId: String,
         nowMillis: Long = System.currentTimeMillis()
     ): List<FridgeUse> {
-        // The same food the matcher counts: my shelf + the Shared shelf, without the expired ones.
-        // The food that expires first is used first.
+        // the same food the matcher counts: my shelf + the Shared shelf, without the expired ones
+        // the food that expires first is used first
         val usable = items
             .filter { it.ownerId.isEmpty() || it.ownerId == myId }
             .filter { it.quantity > 0 && !ExpiryChecker.isExpired(it, nowMillis) }
             .sortedBy { it.expiryDate?.toDate()?.time ?: Long.MAX_VALUE }
 
-        val left = mutableMapOf<String, Double>()   // Item ID -> the amount left, in the item's base unit
+        val left = mutableMapOf<String, Double>() // item ID -> the amount left, in the item's base unit
         for (ingredient in match.have + match.notEnough) {
             var needed = RecipeMatcher.toBaseUnit(ingredient.quantity, ingredient.unit).first
             val neededUnit = RecipeMatcher.toBaseUnit(ingredient.quantity, ingredient.unit).second
             val name = RecipeMatcher.normalizeName(ingredient.name)
-            if (needed <= 0) continue   // (like "salt to taste", there's no amount to take)
+            if (needed <= 0) continue // like "salt to taste", there's no amount to take
 
             for (item in usable) {
                 if (needed <= 0) break
                 if (RecipeMatcher.normalizeName(item.name) != name) continue
                 val (total, unit) = RecipeMatcher.toBaseUnit(item.totalAmount(), item.unit)
-                if (unit != neededUnit) continue   // (units can't be compared, like g and pcs)
+                if (unit != neededUnit) continue // units can't be compared, like g and pcs
                 val amount = left[item.id] ?: total
                 val taken = minOf(amount, needed)
                 left[item.id] = amount - taken

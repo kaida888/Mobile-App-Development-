@@ -8,7 +8,7 @@
     <dimen name="space_40">40dp</dimen>
     <dimen name="space_48">48dp</dimen>
 
-    <!-- Sizes for short screens. Tall screens use values-h800dp. -->
+    <!-- sizes for short screens, tall screens use values-h800dp -->
     <dimen name="panel_padding_top">24dp</dimen>
     <dimen name="panel_padding_bottom">24dp</dimen>
     <dimen name="panel_button_gap">24dp</dimen>

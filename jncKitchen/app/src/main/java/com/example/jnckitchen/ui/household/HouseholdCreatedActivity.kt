@@ -17,7 +17,7 @@ import com.example.jnckitchen.ui.common.setUpPanelScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// Shows the invite code right after creating a household.
+// shows the invite code right after creating a household
 class HouseholdCreatedActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,7 +29,7 @@ class HouseholdCreatedActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.created_name).text = name
         findViewById<TextView>(R.id.created_code).apply {
-            text = spaced(code)
+            text = spacedCode(code)
             contentDescription = getString(R.string.invite_code_description, code)
         }
 
@@ -81,12 +81,12 @@ class HouseholdCreatedActivity : AppCompatActivity() {
         startActivity(Intent.createChooser(send, getString(R.string.action_share_code)))
     }
 
-    // Shows K7M2QX as K7M 2QX so it is easier to read out.
-    private fun spaced(code: String) =
-        if (code.length == 6) code.take(3) + " " + code.drop(3) else code
-
     companion object {
         const val EXTRA_NAME = "name"
         const val EXTRA_CODE = "code"
     }
 }
+
+// shows K7M2QX as K7M 2QX so it is easier to read out (Edit household uses it too)
+internal fun spacedCode(code: String) =
+    if (code.length == 6) code.take(3) + " " + code.drop(3) else code
